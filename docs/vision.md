@@ -20,7 +20,7 @@ It is not built around one topic. A Feed about mountain roads and a Feed about e
 - **A fact is never guessed.** Where a wrong answer could hurt someone, such as a closed road, Fact Rules decide the Status Word and the Language Model only writes the text around it.
 - **Old data looks old.** Every Output says how old its data is. A Feed that stopped working can never look fresh.
 - **Useful without a Language Model.** Without a Key, or after a limit is reached, a Feed still publishes its Status Word and a plain text wherever Fact Rules can decide it.
-- **Costs stay small and known.** The Language Model is asked only when something changed, and spending stops at a limit the Operator sets.
+- **Costs stay small and known.** A small, low-cost Language Model is the default, it is asked only when something changed, and spending stops at a limit the Operator sets.
 - **Safe to share.** The repository is public and holds no Keys and no personal data.
 
 ## Scope

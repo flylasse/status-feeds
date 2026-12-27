@@ -1,0 +1,32 @@
+@startuml Use Cases Overview
+left to right direction
+
+actor "Operator" as operator
+actor "Reader" as reader
+actor "Source" as source
+actor "Language Model" as model
+
+rectangle "status-feeds" {
+    usecase "UC-001\nDefine a Feed" as UC001
+    usecase "UC-002\nTry a Feed" as UC002
+    usecase "UC-003\nPublish the Feeds" as UC003
+    usecase "UC-004\nKeep a Feed Current" as UC004
+    usecase "UC-005\nRead a Feed" as UC005
+    usecase "UC-006\nCheck the Roads to Tahoe" as UC006
+    usecase "UC-007\nCheck Spending" as UC007
+}
+
+operator --> UC001
+operator --> UC002
+operator --> UC003
+operator --> UC004
+operator --> UC007
+reader --> UC005
+reader --> UC006
+
+UC002 --> source
+UC002 --> model
+UC004 --> source
+UC004 --> model
+
+@enduml

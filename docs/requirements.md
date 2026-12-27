@@ -2,6 +2,8 @@
 
 Requirements catalog for status-feeds, derived from `docs/vision.md`. The roles are the **Operator** and the **Reader**. Domain terms follow `docs/glossary.md`.
 
+**Draft.** Nothing here is approved yet. The first candidates to cut have the priority Low; `docs/review.md` says what each cut would remove.
+
 Every number that status-feeds itself chooses is a setting with a default and a range. Only numbers set by an outside party are fixed, and each names its source.
 
 ## Functional Requirements
@@ -28,25 +30,26 @@ Every number that status-feeds itself chooses is a setting with a default and a 
 | FR-018 | Say Who Decided | As a Reader, I want the Output to say whether its Status Word came from Fact Rules or from the Language Model, and who wrote its text, so that I know how far to trust it. | High | Open |
 | FR-019 | Publish Without the Language Model | As a Reader, I want a Feed to publish Plain Text, and the Status Word its Fact Rules give or else `UNKNOWN`, when the Language Model has no Key, fails or has reached a limit so that I still get what is known. | High | Open |
 | FR-020 | No Text for Old Facts | As a Reader, I want text that was written before the facts of a Feed changed to be replaced at once so that the summary never contradicts the Status Word. | High | Open |
-| FR-021 | Show Disagreement | As a Reader, I want the Output to say so when its Sources contradict each other so that I can check for myself. | Medium | Open |
+| FR-021 | Show Disagreement | As a Reader, I want the Output to say so when its Sources contradict each other so that I can check for myself. | Low | Open |
 | FR-022 | Read a Feed by Web Address | As a Reader, I want the latest Output of a Feed at a fixed Feed Address, readable by any Reader App without signing in, so that I can see it wherever I like. | High | Open |
 | FR-023 | Same Common Fields Everywhere | As a Reader, I want every Output to have the same Common Fields (name, Status Word, headline, summary, who decided and wrote them, Data Time, age, Stale mark and Sources) so that one widget design can show any Feed. | High | Open |
 | FR-024 | Show the Age of the Data | As a Reader, I want the age of an Output and its Stale mark to be worked out at the moment I read it, against a Stale Limit the Operator sets per Feed (4 Run Intervals by default, 5 minutes to 7 days), so that a Feed that stopped working never looks fresh. | High | Open |
 | FR-025 | Show Which Sources Worked | As a Reader, I want the Output to list each Source with whether it answered and how old its Notices are so that I can see what the status is missing. | Medium | Open |
-| FR-026 | Point to the Official Source | As a Reader, I want the Output to carry the address of the page the Operator names as official for the topic so that I can check before I rely on it. | Medium | Open |
+| FR-026 | Point to the Official Source | As a Reader, I want the Output to carry the address of the page the Operator names as official for the topic so that I can check before I rely on it. | Low | Open |
 | FR-027 | Bridge a Short Outage | As a Reader, I want the last good Notices of a Source that stops answering to stay in use, with their old time, for the Keep Time (60 minutes by default, 0 to 24 hours) so that one missed answer does not change the status. | Medium | Open |
 | FR-028 | Contain a Failure | As an Operator, I want a failing Source or Feed to leave all other Sources and Feeds working so that one broken site does not stop the rest. | High | Open |
 | FR-029 | Ask Only When Something Changed | As an Operator, I want the Language Model to be asked only when the Notices of a Feed changed, at once for changed facts and otherwise after the Model Pause (15 minutes by default, 5 minutes to 24 hours), so that quiet days cost almost nothing. | High | Open |
-| FR-030 | Daily Limit on the Language Model | As an Operator, I want a daily limit per Feed on questions to the Language Model (20 by default, 0 to 500) so that one busy topic cannot use up the month's money. | High | Open |
-| FR-031 | Daily Limit on Paid Posts | As an Operator, I want a daily limit on the posts an Installation reads from X (60 by default, 0 to 1,000) so that a talkative account cannot run up a bill. | High | Open |
+| FR-030 | Daily Limit on the Language Model | As an Operator, I want a daily limit per Feed on questions to the Language Model (20 by default, 0 to 500) so that a mistake in one Feed cannot use up the month's money. | High | Open |
+| FR-031 | Daily Limit on Paid Posts | As an Operator, I want a daily limit on the posts an Installation reads from X (25 by default, 0 to 1,000) so that a talkative account cannot run up a bill. | High | Open |
 | FR-032 | Monthly Spending Limit | As an Operator, I want all paid use to stop for the rest of the month when the Monthly Spending Limit is reached (5 US dollars by default, 0 to 100) so that I know the most an Installation can cost me. | High | Open |
-| FR-033 | Show Spending | As an Operator, I want to see what each Feed has spent this month so that I can shorten a Prompt, slow a Feed or choose a cheaper Language Model. | Medium | Open |
+| FR-033 | Show Spending | As an Operator, I want to see what each Feed has spent this month so that I can shorten a Prompt, slow a Feed or choose another Language Model. | Low | Open |
 | FR-034 | List the Feeds | As a Reader, I want a list of the Feeds an Installation publishes, with their Feed Addresses, so that I can find what I can show. | Low | Open |
 | FR-035 | Private Feeds | As an Operator, I want Private Feeds so that I can watch a topic that is nobody else's business. | Low | Deferred |
 | FR-036 | Tahoe Roads per Direction | As a Reader, I want Tahoe Roads to show, for I-80 over Donner Summit and US-50 over Echo Summit and for each direction, whether the road is open, under chain control, held or closed, and between which places, so that I can decide when and which way to drive. | High | Open |
 | FR-037 | Tahoe Roads Facts From Caltrans' Signs | As a Reader, I want the chain levels, holds and closures of Tahoe Roads to come from Caltrans' chain control sign data through Fact Rules so that they are the official ones. | High | Open |
 | FR-038 | Tahoe Roads Closure Without a Sign | As a Reader, I want Tahoe Roads to show the Status Word `CHECK` for a direction when another official Source reports a full closure that no sign shows so that a gap in the sign data never reads as an open road. | High | Open |
 | FR-039 | Tahoe Roads Sources | As a Reader, I want the Tahoe Roads summary to combine the notices of Caltrans, the highway patrol's Truckee and South Lake Tahoe offices and the National Weather Service, and, when an X Key is present, the posts of the highway patrol, Caltrans and Tahoe Daily Snow, so that I get crashes, delays and coming storms in the same summary. | High | Open |
+| FR-040 | Low-Cost Language Model by Default | As an Operator, I want every Feed to use the Default Model, a small and low-cost Language Model, unless its Feed Settings name another so that I pay more only where better text is worth it. | High | Open |
 
 ## Non-Functional Requirements
 
@@ -63,6 +66,7 @@ Every number that status-feeds itself chooses is a setting with a default and a 
 | NFR-009 | Spending Stops in Time | Spending passes the Monthly Spending Limit by at most the cost of 1 question to the Language Model and 1 request to X. | Security | High | Open |
 | NFR-010 | Light on the Sources | A Source is asked at most once per Run, and a request that gets no answer ends after 15 seconds by default (5 to 60 seconds). | Performance | Medium | Open |
 | NFR-011 | Short Text | A headline has at most 60 characters and a summary at most 280 by default; each Feed can set 20 to 120 and 80 to 1,000. | Usability | Medium | Open |
+| NFR-012 | Cost of One Feed | With the Default Model, a Feed the size of Tahoe Roads that uses its whole default daily limit every day costs at most 0.50 US dollars a month. | Performance | Medium | Open |
 
 ## Constraints
 
@@ -75,4 +79,5 @@ Every number that status-feeds itself chooses is a setting with a default and a 
 | C-005 | X Only Through Its Paid Interface | Posts on X are read only through X's own interface, which charges for each post returned. | Business | X API pricing | High | Open |
 | C-006 | Open Sources Only | A Source is read only where its site allows automated reading and without a person's sign-in. | Operational | | High | Open |
 | C-007 | Specification First | status-feeds is developed with the AI Unified Process, and code follows only from an approved specification. | Business | | High | Open |
-| C-008 | AIUP Copy Unchanged | The copy of the AI Unified Process Marketplace in `vendor/` stays unchanged and keeps its licence and attribution files. | Regulatory | Apache License 2.0, section 4 | High | Open |
+| C-008 | AIUP Copy Unchanged | The copy of the AI Unified Process Marketplace in `vendor/` stays unchanged and keeps its license and attribution files. | Regulatory | Apache License 2.0, section 4 | High | Open |
+| C-009 | First Language Model Service | The first release uses Anthropic's service, with Claude Haiku 5.5 as the Default Model (0.10 US dollars per million tokens read and 0.50 per million written, on December 27, 2026). | Technical | Anthropic pricing | High | Open |
