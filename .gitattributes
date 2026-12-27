@@ -1,0 +1,4 @@
+* text=auto eol=lf
+
+# The AIUP copy is byte for byte the Marketplace's own: git never changes its line endings.
+vendor/aiup-marketplace/** -text

@@ -1,0 +1,38 @@
+{
+ "type": "Feature",
+ "properties": {
+  "updateTime": "2026-12-27T18:31:36+00:00",
+  "periods": [
+   {
+    "number": 1,
+    "name": "Today",
+    "startTime": "2026-12-27T10:00:00-08:00",
+    "detailedForecast": "Mostly sunny. High near 47, with temperatures falling to around 36 in the afternoon. South wind around 2 mph."
+   },
+   {
+    "number": 2,
+    "name": "Tonight",
+    "startTime": "2026-12-27T18:00:00-08:00",
+    "detailedForecast": "Partly cloudy, with a low around 24. South wind 1 to 6 mph."
+   },
+   {
+    "number": 3,
+    "name": "Monday",
+    "startTime": "2026-12-28T06:00:00-08:00",
+    "detailedForecast": "Snow likely after 3pm. Mostly sunny. High near 42, with temperatures falling to around 30 in the afternoon. South wind around 8 mph, with gusts as high as 33 mph. Chance of precipitation is 60%. New snow accumulation of 2 to 4 inches possible."
+   },
+   {
+    "number": 4,
+    "name": "Monday Night",
+    "startTime": "2026-12-28T18:00:00-08:00",
+    "detailedForecast": "Snow. Cloudy, with a low around 21. South southwest wind around 7 mph, with gusts as high as 31 mph. Chance of precipitation is 100%. New snow accumulation of 3 to 5 inches possible."
+   },
+   {
+    "number": 5,
+    "name": "Tuesday",
+    "startTime": "2026-12-29T06:00:00-08:00",
+    "detailedForecast": "Snow. Cloudy, with a high near 36. South southwest wind 7 to 12 mph, with gusts as high as 40 mph. Chance of precipitation is 100%. New snow accumulation of 7 to 11 inches possible."
+   }
+  ]
+ }
+}

@@ -1,0 +1,22 @@
+# status-feeds
+
+A status monitor for any topic. Name the sources, write a prompt that says what matters, and get one short, current status as JSON at a web address that any app can read.
+
+The first feed is Tahoe roads: I-80 over Donner Summit and US-50 over Echo Summit, both directions.
+
+## Where it stands
+
+The requirements are being written. There is no finished program yet, only a prototype of the Tahoe roads feed.
+
+| Folder | What it holds |
+|---|---|
+| `docs/` | The specification: `vision.md`, `glossary.md`, `requirements.md`, and `requirements_review.md` with the open decisions |
+| `prototype/` | The Tahoe roads prototype, with its tests and one saved morning of road data |
+| `vendor/aiup-marketplace/` | An unchanged copy of the AI Unified Process skills the project is developed with |
+| `tools/` | The check for the specification: `python tools/lint_specs.py --strict` |
+
+`AGENTS.md` says how the work is done.
+
+## License
+
+No license has been chosen yet for this project's own files. `vendor/aiup-marketplace/` is under the Apache License 2.0; see its `LICENSE` and `NOTICE`.

@@ -1,0 +1,16 @@
+{
+  "name": "status-feeds",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "triggers": { "crons": ["*/5 * * * *"] },
+  // Storage for the latest status. Wrangler creates it on the first deploy.
+  "kv_namespaces": [{ "binding": "STORE" }],
+  "vars": {
+    "CLAUDE_MODEL": "claude-opus-5-6",
+    "CLAUDE_MAX_CALLS_PER_DAY": "40",
+    "X_MAX_POSTS_PER_DAY": "60"
+  }
+  // Optional secrets, never in this file:
+  //   npx wrangler secret put ANTHROPIC_API_KEY   turns on Claude's summary
+  //   npx wrangler secret put X_BEARER_TOKEN      turns on reading X
+}

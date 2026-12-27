@@ -1,0 +1,22 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.71bde47f49cbbaab334b44f033c34861804f6201.002.1",
+   "properties": {
+    "event": "Winter Storm Watch",
+    "sent": "2026-12-27T09:52:00-08:00",
+    "effective": "2026-12-27T09:52:00-08:00",
+    "onset": "2026-12-29T04:00:00-08:00",
+    "expires": "2026-12-28T17:00:00-08:00",
+    "ends": "2027-01-02T04:00:00-08:00",
+    "severity": "Severe",
+    "senderName": "NWS Sacramento CA",
+    "headline": "Winter Storm Watch issued December 27 at 9:52AM PST until January 2 at 4:00AM PST by NWS Sacramento CA",
+    "description": "* WHAT...Heavy snow possible. Total snow accumulations up to 8 feet\npossible for elevations above 5000 feet, up to 11 feet over the\nhigher peaks. Minor accumulations up to 8 inches possible down to\n4000 feet. Winds could gust as high as 75 mph.\n\n* WHERE...Northern Sierra above 5000 feet\n\n* WHEN...From late Monday night through late Friday night.\n\n* IMPACTS...Travel could be very difficult to impossible. The\nhazardous conditions could impact the Tuesday morning and evening\ncommutes. Very strong winds could cause extensive damage to trees\nand power lines.\n\n* ADDITIONAL DETAILS...Significant mountain snow is expected from\nTuesday through Friday. Heavy snow levels above 4000-5000 feet\nTuesday, rising to above 5000 feet Tuesday night/Wednesday morning.\nPeriods of snowfall rates 1 to 2 inches per hour at times.\nStrongest winds expected on Tuesday afternoon through Wednesday\nafternoon bring the potential of blizzard conditions."
+   }
+  }
+ ],
+ "title": "Current watches, warnings, and advisories",
+ "updated": "2026-12-27T18:50:34+00:00"
+}

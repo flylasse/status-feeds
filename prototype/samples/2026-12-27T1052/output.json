@@ -1,0 +1,169 @@
+{
+  "feed": "tahoe-roads",
+  "status": "CHAINS",
+  "headline": "I-80 chains both ways, US-50 chains both ways",
+  "summary": "I-80 east: R-2 chains, Kingvale to Boca. I-80 west: R-2 chains, Boca to Rainbow. US-50 east: R-2 chains, Fred's Place to Meyers. US-50 west: R-2 chains, Meyers to Twin Bridges. Winter Storm Watch from Tue Dec 29, 4:00 AM.",
+  "disagreement": null,
+  "summary_by": "rules",
+  "data_timestamp": "2026-12-27T10:52:02-08:00",
+  "checked_at": "2026-12-27T10:54:00-08:00",
+  "roads": {
+    "i80": {
+      "name": "I-80",
+      "eastbound": {
+        "status": "CHAINS",
+        "chain_level": "R-2",
+        "from": "Kingvale",
+        "to": "Boca",
+        "trucks": "maximum chains; stopped for chain checks at Applegate",
+        "text": "R-2 chains, Kingvale to Boca"
+      },
+      "westbound": {
+        "status": "CHAINS",
+        "chain_level": "R-2",
+        "from": "Boca",
+        "to": "Rainbow",
+        "trucks": "maximum chains",
+        "text": "R-2 chains, Boca to Rainbow"
+      }
+    },
+    "us50": {
+      "name": "US-50",
+      "eastbound": {
+        "status": "CHAINS",
+        "chain_level": "R-2",
+        "from": "Fred's Place",
+        "to": "Meyers",
+        "trucks": "minimum chains",
+        "text": "R-2 chains, Fred's Place to Meyers"
+      },
+      "westbound": {
+        "status": "CHAINS",
+        "chain_level": "R-2",
+        "from": "Meyers",
+        "to": "Twin Bridges",
+        "trucks": "minimum chains",
+        "text": "R-2 chains, Meyers to Twin Bridges"
+      }
+    }
+  },
+  "notices": [
+    {
+      "source": "weather",
+      "road": null,
+      "time": "2026-12-29T04:00:00-08:00",
+      "text": "Winter Storm Watch, Tue Dec 29, 4:00 AM to Sat Jan 2, 4:00 AM"
+    },
+    {
+      "source": "caltrans_page",
+      "road": "i80",
+      "time": "2026-12-27T10:52:00-08:00",
+      "text": "For Eastbound Traffic: Chains are required on all vehicles except 4-wheel-drive vehicles with snow tires on all 4 wheels from Nyack (Placer Co) to the Nevada State line (Nevada Co)"
+    },
+    {
+      "source": "caltrans_page",
+      "road": "i80",
+      "time": "2026-12-27T10:52:00-08:00",
+      "text": "Eastbound trucks are being screened at Applegate (Placer Co) - Drivers must have maximum chains in their possession in order to proceed - Permit loads are prohibited"
+    },
+    {
+      "source": "caltrans_page",
+      "road": "i80",
+      "time": "2026-12-27T10:52:00-08:00",
+      "text": "For Westbound Traffic: Chains are required on all vehicles except 4-wheel-drive vehicles with snow tires on all 4 wheels from Hirschdale Rd /in Truckee/ to 4.7 mi west of Kingvale (Placer Co)"
+    },
+    {
+      "source": "caltrans_page",
+      "road": "i80",
+      "time": "2026-12-27T10:52:00-08:00",
+      "text": "Westbound trucks are being screened 5 mi west of Reno /at Mogul/ (Washoe Co) - Drivers must have maximum chains in their possession in order to proceed - Permit loads are prohibited"
+    },
+    {
+      "source": "caltrans_page",
+      "road": "i80",
+      "time": "2026-12-27T10:52:00-08:00",
+      "text": "All westbound trucks are required to stop at the brake check area 0.5 mi west of Nyack (Placer Co) - To reduced the risk of brake fires"
+    },
+    {
+      "source": "chp_log",
+      "road": "i80",
+      "time": "2026-12-27T10:37:00-08:00",
+      "text": "80 RELEASED SINGLES AND DOUBLES AT EB AT APPLEGATE AND WB AT MOGUL"
+    },
+    {
+      "source": "chp_log",
+      "road": "i80",
+      "time": "2026-12-27T10:37:00-08:00",
+      "text": "80 WB R2 BOCA TO RAINBOW"
+    },
+    {
+      "source": "chp_log",
+      "road": "i80",
+      "time": "2026-12-27T10:36:00-08:00",
+      "text": "80 EB R2 KINGVALE ATO BOCA"
+    },
+    {
+      "source": "caltrans_page",
+      "road": "us50",
+      "time": "2026-12-27T10:52:00-08:00",
+      "text": "Chains are required on all vehicles except 4-wheel-drive vehicles with snow tires on all 4 wheels from 3 mi east of Kyburz to Meyers (El Dorado Co)"
+    },
+    {
+      "source": "chp_log",
+      "road": "us50",
+      "time": "2026-12-27T01:03:00-08:00",
+      "text": "US50 R2 FROM FREDS PLACE TO MEYERS"
+    },
+    {
+      "source": "chp_log",
+      "road": "us50",
+      "time": "2026-12-27T10:42:00-08:00",
+      "text": "Trfc Collision-Unkn Inj: Us50, WB IN ROUNDABOUT"
+    }
+  ],
+  "sources": [
+    {
+      "name": "caltrans_signs",
+      "ok": true,
+      "as_of": "2026-12-27T10:52:02-08:00"
+    },
+    {
+      "name": "chp_log",
+      "ok": true,
+      "as_of": null
+    },
+    {
+      "name": "weather_alerts",
+      "ok": true,
+      "as_of": null
+    },
+    {
+      "name": "caltrans_page_i80",
+      "ok": true,
+      "as_of": "2026-12-27T10:52:00-08:00"
+    },
+    {
+      "name": "caltrans_page_us50",
+      "ok": true,
+      "as_of": "2026-12-27T10:52:00-08:00"
+    },
+    {
+      "name": "forecast_i80",
+      "ok": true,
+      "as_of": "2026-12-27T10:31:36-08:00"
+    },
+    {
+      "name": "forecast_us50",
+      "ok": true,
+      "as_of": "2026-12-27T10:31:36-08:00"
+    },
+    {
+      "name": "x",
+      "ok": false,
+      "as_of": null,
+      "error": "off, no key"
+    }
+  ],
+  "age_minutes": 2,
+  "stale": false
+}

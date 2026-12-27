@@ -1,0 +1,2515 @@
+{
+ "data": [
+  {
+   "cc": {
+    "index": "3-ED-50-20.18-E-159",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Placerville East City Limits(Pointview)",
+     "nearbyPlace": "Placerville",
+     "direction": "East",
+     "county": "El Dorado",
+     "route": "US-50",
+     "milepost": "48.72"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-11-20",
+      "statusTime": "11:06:03"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-ED-50-20.18-E-159a",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Placerville East City Limits(Pointview)",
+     "nearbyPlace": "Placerville",
+     "direction": "East",
+     "county": "El Dorado",
+     "route": "US-50",
+     "milepost": "48.72"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-11-20",
+      "statusTime": "11:06:03"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-ED-50-23.16-W-160",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Camino Heights",
+     "nearbyPlace": "Placerville",
+     "direction": "West",
+     "county": "El Dorado",
+     "route": "US-50",
+     "milepost": "51.70"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-11-20",
+      "statusTime": "11:06:03"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-ED-50-23.161-E-161",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Camino Heights",
+     "nearbyPlace": "Placerville",
+     "direction": "East",
+     "county": "El Dorado",
+     "route": "US-50",
+     "milepost": "51.70"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-11-20",
+      "statusTime": "11:06:03"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-ED-50-34.3-W-166",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Fresh Pond",
+     "nearbyPlace": "Pollock Pines",
+     "direction": "West",
+     "county": "El Dorado",
+     "route": "US-50",
+     "milepost": "62.68"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-25",
+      "statusTime": "08:40:52"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-ED-50-38.2-W-167",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Riverton",
+     "nearbyPlace": "Pollock Pines",
+     "direction": "West",
+     "county": "El Dorado",
+     "route": "US-50",
+     "milepost": "66.58"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-25",
+      "statusTime": "08:40:52"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-ED-50-38.21-E-168",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Riverton (unselect for split control)",
+     "nearbyPlace": "Pollock Pines",
+     "direction": "East",
+     "county": "El Dorado",
+     "route": "US-50",
+     "milepost": "66.59"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-11-20",
+      "statusTime": "11:06:03"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-ED-50-47.4-E-169",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Sand Flat",
+     "nearbyPlace": "Kyburz",
+     "direction": "East",
+     "county": "El Dorado",
+     "route": "US-50",
+     "milepost": "75.72"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-27",
+      "statusTime": "00:20:32"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-ED-50-47.4-E-169a",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Sand Flat",
+     "nearbyPlace": "Kyburz",
+     "direction": "East",
+     "county": "El Dorado",
+     "route": "US-50",
+     "milepost": "75.72"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-27",
+      "statusTime": "00:20:32"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-ED-50-52-E-170",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Fred's Place",
+     "nearbyPlace": "Kyburz",
+     "direction": "East",
+     "county": "El Dorado",
+     "route": "US-50",
+     "milepost": "80.30"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-26",
+      "statusTime": "08:29:08"
+     },
+     "status": "R-2",
+     "statusDescription": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels. Four wheel / all wheel drive vehicles must carry traction devices in chain control areas."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-ED-50-52-E-170a",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Fred's Place",
+     "nearbyPlace": "Kyburz",
+     "direction": "East",
+     "county": "El Dorado",
+     "route": "US-50",
+     "milepost": "80.30"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-26",
+      "statusTime": "22:13:03"
+     },
+     "status": "MIN",
+     "statusDescription": "Truck chain requirements are minimum for all trucks using Donner Summit."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-ED-50-54.6-E-171",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Wright's Lake",
+     "nearbyPlace": "Kyburz",
+     "direction": "East",
+     "county": "El Dorado",
+     "route": "US-50",
+     "milepost": "82.86"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-26",
+      "statusTime": "08:29:08"
+     },
+     "status": "R-2",
+     "statusDescription": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels. Four wheel / all wheel drive vehicles must carry traction devices in chain control areas."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-ED-50-54.6-E-171a",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Wright's Lake",
+     "nearbyPlace": "Kyburz",
+     "direction": "East",
+     "county": "El Dorado",
+     "route": "US-50",
+     "milepost": "82.86"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-26",
+      "statusTime": "22:13:03"
+     },
+     "status": "MIN",
+     "statusDescription": "Truck chain requirements are minimum for all trucks using Donner Summit."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-ED-50-57.8-E-172",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Strawberry",
+     "nearbyPlace": "Twin Bridges",
+     "direction": "East",
+     "county": "El Dorado",
+     "route": "US-50",
+     "milepost": "86.06"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-26",
+      "statusTime": "08:29:08"
+     },
+     "status": "R-2",
+     "statusDescription": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels. Four wheel / all wheel drive vehicles must carry traction devices in chain control areas."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-ED-50-57.8-E-172a",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Strawberry",
+     "nearbyPlace": "Twin Bridges",
+     "direction": "East",
+     "county": "El Dorado",
+     "route": "US-50",
+     "milepost": "86.06"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-26",
+      "statusTime": "22:13:03"
+     },
+     "status": "MIN",
+     "statusDescription": "Truck chain requirements are minimum for all trucks using Donner Summit."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-ED-50-59.7-W-173",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Twin Bridges",
+     "nearbyPlace": "Twin Bridges",
+     "direction": "West",
+     "county": "El Dorado",
+     "route": "US-50",
+     "milepost": "87.97"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-26",
+      "statusTime": "08:29:08"
+     },
+     "status": "R-2",
+     "statusDescription": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels. Four wheel / all wheel drive vehicles must carry traction devices in chain control areas."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-ED-50-59.7-W-173a",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Twin Bridges",
+     "nearbyPlace": "Twin Bridges",
+     "direction": "West",
+     "county": "El Dorado",
+     "route": "US-50",
+     "milepost": "87.97"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-26",
+      "statusTime": "22:13:03"
+     },
+     "status": "MIN",
+     "statusDescription": "Truck chain requirements are minimum for all trucks using Donner Summit."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-ED-50-59.71-E-174",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Twin Bridges",
+     "nearbyPlace": "Twin Bridges",
+     "direction": "East",
+     "county": "El Dorado",
+     "route": "US-50",
+     "milepost": "87.97"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-26",
+      "statusTime": "17:09:50"
+     },
+     "status": "R-2",
+     "statusDescription": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels. Four wheel / all wheel drive vehicles must carry traction devices in chain control areas."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-ED-50-59.71-E-174a",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Twin Bridges",
+     "nearbyPlace": "Twin Bridges",
+     "direction": "East",
+     "county": "El Dorado",
+     "route": "US-50",
+     "milepost": "87.97"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-26",
+      "statusTime": "22:13:03"
+     },
+     "status": "MIN",
+     "statusDescription": "Truck chain requirements are minimum for all trucks using Donner Summit."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-ED-50-66.82-E-252",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Echo Summit (Holding only)",
+     "nearbyPlace": "South Lake Tahoe",
+     "direction": "East",
+     "county": "El Dorado",
+     "route": "US-50",
+     "milepost": "94.98"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-26",
+      "statusTime": "18:52:47"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-ED-50-70.02-W-253",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Chiapa (Holding only)",
+     "nearbyPlace": "South Lake Tahoe",
+     "direction": "West",
+     "county": "El Dorado",
+     "route": "US-50",
+     "milepost": "98.16"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-25",
+      "statusTime": "10:21:46"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-ED-50-70.42-W-175",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Meyers",
+     "nearbyPlace": "South Lake Tahoe",
+     "direction": "West",
+     "county": "El Dorado",
+     "route": "US-50",
+     "milepost": "98.58"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-26",
+      "statusTime": "19:42:14"
+     },
+     "status": "R-2",
+     "statusDescription": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels. Four wheel / all wheel drive vehicles must carry traction devices in chain control areas."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-ED-50-70.42-W-175a",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Meyers",
+     "nearbyPlace": "South Lake Tahoe",
+     "direction": "West",
+     "county": "El Dorado",
+     "route": "US-50",
+     "milepost": "98.58"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-26",
+      "statusTime": "22:13:03"
+     },
+     "status": "MIN",
+     "statusDescription": "Truck chain requirements are minimum for all trucks using Donner Summit."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-ED-50-R028.8-W-163",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Saw Mill Under Crossing",
+     "nearbyPlace": "Camino",
+     "direction": "West",
+     "county": "El Dorado",
+     "route": "US-50",
+     "milepost": "57.34"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-25",
+      "statusTime": "08:40:52"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-ED-50-R028.81-E-164",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Saw Mill Under Crossing",
+     "nearbyPlace": "Camino",
+     "direction": "East",
+     "county": "El Dorado",
+     "route": "US-50",
+     "milepost": "57.34"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-25",
+      "statusTime": "08:40:52"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-ED-50-R031.3-E-165",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Pollock Pines (Sly Park)",
+     "nearbyPlace": "Pollock Pines",
+     "direction": "East",
+     "county": "El Dorado",
+     "route": "US-50",
+     "milepost": "59.84"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-25",
+      "statusTime": "08:40:52"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-NEV-80-13.5-E-192",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Truckee",
+     "nearbyPlace": "Truckee",
+     "direction": "East",
+     "county": "Nevada",
+     "route": "I-80",
+     "milepost": "184.06"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-26",
+      "statusTime": "06:13:57"
+     },
+     "status": "R-2",
+     "statusDescription": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels. Four wheel / all wheel drive vehicles must carry traction devices in chain control areas."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-NEV-80-13.5-E-192a",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Truckee",
+     "nearbyPlace": "Truckee",
+     "direction": "East",
+     "county": "Nevada",
+     "route": "I-80",
+     "milepost": "184.06"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-26",
+      "statusTime": "06:13:57"
+     },
+     "status": "MAX",
+     "statusDescription": "Truck chain requirements are maximum for all trucks using Donner Summit."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-NEV-80-13.5-W-200",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Truckee",
+     "nearbyPlace": "Truckee",
+     "direction": "West",
+     "county": "Nevada",
+     "route": "I-80",
+     "milepost": "184.06"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-26",
+      "statusTime": "21:48:30"
+     },
+     "status": "R-2",
+     "statusDescription": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels. Four wheel / all wheel drive vehicles must carry traction devices in chain control areas."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-NEV-80-13.5-W-200a",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Truckee",
+     "nearbyPlace": "Truckee",
+     "direction": "West",
+     "county": "Nevada",
+     "route": "I-80",
+     "milepost": "184.06"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-26",
+      "statusTime": "06:20:27"
+     },
+     "status": "MAX",
+     "statusDescription": "Truck chain requirements are maximum for all trucks using Donner Summit."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-NEV-80-18.6-W-199",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Overland Trail - OTL Truck Screens",
+     "nearbyPlace": "Truckee",
+     "direction": "West",
+     "county": "Nevada",
+     "route": "I-80",
+     "milepost": "189.16"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-26",
+      "statusTime": "16:20:36"
+     },
+     "status": "R-2",
+     "statusDescription": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels. Four wheel / all wheel drive vehicles must carry traction devices in chain control areas."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-NEV-80-18.6-W-199a",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Overland Trail - OTL Truck Screens",
+     "nearbyPlace": "Truckee",
+     "direction": "West",
+     "county": "Nevada",
+     "route": "I-80",
+     "milepost": "189.16"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-26",
+      "statusTime": "16:20:36"
+     },
+     "status": "MAX",
+     "statusDescription": "Truck chain requirements are maximum for all trucks using Donner Summit."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-NEV-80-18.6-W-199b",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Overland Trail - OTL Truck Screens",
+     "nearbyPlace": "Truckee",
+     "direction": "West",
+     "county": "Nevada",
+     "route": "I-80",
+     "milepost": "189.16"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-03",
+      "statusTime": "21:47:03"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-NEV-80-18.6-W-199c",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Overland Trail - OTL Truck Screens",
+     "nearbyPlace": "Truckee",
+     "direction": "West",
+     "county": "Nevada",
+     "route": "I-80",
+     "milepost": "189.16"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-21",
+      "statusTime": "12:29:19"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-NEV-80-22.4-E-193",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Boca",
+     "nearbyPlace": "Truckee",
+     "direction": "East",
+     "county": "Nevada",
+     "route": "I-80",
+     "milepost": "192.98"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-26",
+      "statusTime": "06:24:58"
+     },
+     "status": "R-2",
+     "statusDescription": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels. Four wheel / all wheel drive vehicles must carry traction devices in chain control areas."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-NEV-80-22.4-E-193a",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Boca",
+     "nearbyPlace": "Truckee",
+     "direction": "East",
+     "county": "Nevada",
+     "route": "I-80",
+     "milepost": "192.98"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-26",
+      "statusTime": "06:24:58"
+     },
+     "status": "MAX",
+     "statusDescription": "Truck chain requirements are maximum for all trucks using Donner Summit."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-NEV-80-22.4-W-198",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Boca",
+     "nearbyPlace": "Truckee",
+     "direction": "West",
+     "county": "Nevada",
+     "route": "I-80",
+     "milepost": "192.98"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-26",
+      "statusTime": "16:20:36"
+     },
+     "status": "R-2",
+     "statusDescription": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels. Four wheel / all wheel drive vehicles must carry traction devices in chain control areas."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-NEV-80-22.4-W-198a",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Boca",
+     "nearbyPlace": "Truckee",
+     "direction": "West",
+     "county": "Nevada",
+     "route": "I-80",
+     "milepost": "192.98"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-26",
+      "statusTime": "16:20:36"
+     },
+     "status": "MAX",
+     "statusDescription": "Truck chain requirements are maximum for all trucks using Donner Summit."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-NEV-80-27.2-E-194",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Floriston On-ramp",
+     "nearbyPlace": "Floriston",
+     "direction": "East",
+     "county": "Nevada",
+     "route": "I-80",
+     "milepost": "197.76"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-27",
+      "statusTime": "09:59:11"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-NEV-80-27.2-E-194a",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Floriston On-ramp",
+     "nearbyPlace": "Floriston",
+     "direction": "East",
+     "county": "Nevada",
+     "route": "I-80",
+     "milepost": "197.76"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-27",
+      "statusTime": "09:59:11"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-NEV-80-27.13-W-197",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Floriston On-ramp",
+     "nearbyPlace": "Floriston",
+     "direction": "West",
+     "county": "Nevada",
+     "route": "I-80",
+     "milepost": "197.72"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-27",
+      "statusTime": "10:25:55"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-NEV-80-27.13-W-197a",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Floriston On-ramp",
+     "nearbyPlace": "Floriston",
+     "direction": "West",
+     "county": "Nevada",
+     "route": "I-80",
+     "milepost": "197.72"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-27",
+      "statusTime": "10:25:55"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-NEV-80-R005.84L-E-251",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Castle Peak, (@ DRA Holding only)",
+     "nearbyPlace": "Norden",
+     "direction": "East",
+     "county": "Nevada",
+     "route": "I-80",
+     "milepost": "177.13"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-27",
+      "statusTime": "09:59:11"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-NEV-80-R009.68L-W-201",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "DLI (Donner Lake Interchange)",
+     "nearbyPlace": "Truckee",
+     "direction": "West",
+     "county": "Nevada",
+     "route": "I-80",
+     "milepost": "180.95"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-26",
+      "statusTime": "06:20:27"
+     },
+     "status": "R-2",
+     "statusDescription": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels. Four wheel / all wheel drive vehicles must carry traction devices in chain control areas."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-NEV-80-R009.68L-W-201a",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "DLI (Donner Lake Interchange)",
+     "nearbyPlace": "Truckee",
+     "direction": "West",
+     "county": "Nevada",
+     "route": "I-80",
+     "milepost": "180.95"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-26",
+      "statusTime": "06:20:27"
+     },
+     "status": "MAX",
+     "statusDescription": "Truck chain requirements are maximum for all trucks using Donner Summit."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-NEV-80-R009R-E-191",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "DLI (Donner Lake Interchange)",
+     "nearbyPlace": "Norden",
+     "direction": "East",
+     "county": "Nevada",
+     "route": "I-80",
+     "milepost": "180.12"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-26",
+      "statusTime": "06:13:57"
+     },
+     "status": "R-2",
+     "statusDescription": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels. Four wheel / all wheel drive vehicles must carry traction devices in chain control areas."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-NEV-80-R009R-E-191a",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "DLI (Donner Lake Interchange)",
+     "nearbyPlace": "Norden",
+     "direction": "East",
+     "county": "Nevada",
+     "route": "I-80",
+     "milepost": "180.12"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-26",
+      "statusTime": "06:13:57"
+     },
+     "status": "MAX",
+     "statusDescription": "Truck chain requirements are maximum for all trucks using Donner Summit."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-NEV-80-R058.99-E-187",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Yuba Gap",
+     "nearbyPlace": "Emigrant Gap",
+     "direction": "East",
+     "county": "Nevada",
+     "route": "I-80",
+     "milepost": "160.47"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-27",
+      "statusTime": "10:28:52"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-NEV-80-R058.99-E-187a",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Yuba Gap",
+     "nearbyPlace": "Emigrant Gap",
+     "direction": "East",
+     "county": "Nevada",
+     "route": "I-80",
+     "milepost": "160.47"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-27",
+      "statusTime": "10:28:52"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-NEV-80-R061.54L-W-250",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Eagle Lakes",
+     "nearbyPlace": "Emigrant Gap",
+     "direction": "West",
+     "county": "Nevada",
+     "route": "I-80",
+     "milepost": "163.04"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-27",
+      "statusTime": "10:25:55"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-PLA-80-26.07-E-179",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Applegate",
+     "nearbyPlace": "Applegate",
+     "direction": "East",
+     "county": "Placer",
+     "route": "I-80",
+     "milepost": "127.50"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-02-27",
+      "statusTime": "10:05:07"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-PLA-80-26.07-E-179a",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Applegate",
+     "nearbyPlace": "Applegate",
+     "direction": "East",
+     "county": "Placer",
+     "route": "I-80",
+     "milepost": "127.50"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-04-12",
+      "statusTime": "07:11:36"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-PLA-80-26.07-E-179b",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Applegate",
+     "nearbyPlace": "Applegate",
+     "direction": "East",
+     "county": "Placer",
+     "route": "I-80",
+     "milepost": "127.50"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-27",
+      "statusTime": "10:29:34"
+     },
+     "status": "TS",
+     "statusDescription": "All trucks must stop at the chain check point, Caltrans is currently screening for chains. Drivers must have maximum chains in their possession in order to proceed. Trucks without chains will be turned around. Permit loads are prohibited over the summit."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-PLA-80-26.07-E-179c",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Applegate",
+     "nearbyPlace": "Applegate",
+     "direction": "East",
+     "county": "Placer",
+     "route": "I-80",
+     "milepost": "127.50"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-02-27",
+      "statusTime": "10:05:07"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-PLA-80-33.19-E-180",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Colfax",
+     "nearbyPlace": "Colfax",
+     "direction": "East",
+     "county": "Placer",
+     "route": "I-80",
+     "milepost": "134.68"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-27",
+      "statusTime": "00:54:38"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-PLA-80-33.19-E-180a",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Colfax",
+     "nearbyPlace": "Colfax",
+     "direction": "East",
+     "county": "Placer",
+     "route": "I-80",
+     "milepost": "134.68"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-21",
+      "statusTime": "19:33:56"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-PLA-80-33.19-W-210",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Colfax",
+     "nearbyPlace": "Colfax",
+     "direction": "West",
+     "county": "Placer",
+     "route": "I-80",
+     "milepost": "134.68"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-25",
+      "statusTime": "08:51:03"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-PLA-80-33.19-W-210a",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Colfax",
+     "nearbyPlace": "Colfax",
+     "direction": "West",
+     "county": "Placer",
+     "route": "I-80",
+     "milepost": "134.68"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-25",
+      "statusTime": "08:51:03"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-PLA-80-41.3-E-181",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Gold Run",
+     "nearbyPlace": "Gold Run",
+     "direction": "East",
+     "county": "Placer",
+     "route": "I-80",
+     "milepost": "142.78"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-21",
+      "statusTime": "19:33:56"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-PLA-80-41.3-E-181a",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Gold Run",
+     "nearbyPlace": "Gold Run",
+     "direction": "East",
+     "county": "Placer",
+     "route": "I-80",
+     "milepost": "142.78"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-21",
+      "statusTime": "19:33:56"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-PLA-80-41.3-W-209",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Gold Run",
+     "nearbyPlace": "Gold Run",
+     "direction": "West",
+     "county": "Placer",
+     "route": "I-80",
+     "milepost": "142.78"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-25",
+      "statusTime": "08:51:03"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-PLA-80-41.3-W-209a",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Gold Run",
+     "nearbyPlace": "Gold Run",
+     "direction": "West",
+     "county": "Placer",
+     "route": "I-80",
+     "milepost": "142.78"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-25",
+      "statusTime": "08:51:03"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-PLA-80-43.78-W-208",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Alta",
+     "nearbyPlace": "Alta",
+     "direction": "West",
+     "county": "Placer",
+     "route": "I-80",
+     "milepost": "145.26"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-25",
+      "statusTime": "11:49:05"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-PLA-80-43.78-W-208a",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Alta",
+     "nearbyPlace": "Alta",
+     "direction": "West",
+     "county": "Placer",
+     "route": "I-80",
+     "milepost": "145.26"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-25",
+      "statusTime": "11:49:05"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-PLA-80-44.65-E-182",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Alta",
+     "nearbyPlace": "Alta",
+     "direction": "East",
+     "county": "Placer",
+     "route": "I-80",
+     "milepost": "146.13"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-25",
+      "statusTime": "10:16:57"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-PLA-80-44.65-E-182a",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Alta",
+     "nearbyPlace": "Alta",
+     "direction": "East",
+     "county": "Placer",
+     "route": "I-80",
+     "milepost": "146.13"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-25",
+      "statusTime": "10:16:57"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-PLA-80-46.8-E-183",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Baxter",
+     "nearbyPlace": "Alta",
+     "direction": "East",
+     "county": "Placer",
+     "route": "I-80",
+     "milepost": "148.28"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-25",
+      "statusTime": "10:16:57"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-PLA-80-46.8-E-183a",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Baxter",
+     "nearbyPlace": "Alta",
+     "direction": "East",
+     "county": "Placer",
+     "route": "I-80",
+     "milepost": "148.28"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-25",
+      "statusTime": "10:16:57"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-PLA-80-46.9-W-207",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Baxter",
+     "nearbyPlace": "Alta",
+     "direction": "West",
+     "county": "Placer",
+     "route": "I-80",
+     "milepost": "148.38"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-26",
+      "statusTime": "10:36:31"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-PLA-80-46.9-W-207a",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Baxter",
+     "nearbyPlace": "Alta",
+     "direction": "West",
+     "county": "Placer",
+     "route": "I-80",
+     "milepost": "148.38"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-26",
+      "statusTime": "10:36:31"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-PLA-80-48.88-E-184",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Drum",
+     "nearbyPlace": "Alta",
+     "direction": "East",
+     "county": "Placer",
+     "route": "I-80",
+     "milepost": "150.37"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-26",
+      "statusTime": "22:31:49"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-PLA-80-48.88-E-184a",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Drum",
+     "nearbyPlace": "Alta",
+     "direction": "East",
+     "county": "Placer",
+     "route": "I-80",
+     "milepost": "150.37"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-26",
+      "statusTime": "22:31:49"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-PLA-80-50.7R-E-185",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Whitmore",
+     "nearbyPlace": "Alta",
+     "direction": "East",
+     "county": "Placer",
+     "route": "I-80",
+     "milepost": "152.19"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-26",
+      "statusTime": "22:31:49"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-PLA-80-50.7R-E-185a",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Whitmore",
+     "nearbyPlace": "Alta",
+     "direction": "East",
+     "county": "Placer",
+     "route": "I-80",
+     "milepost": "152.19"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-26",
+      "statusTime": "22:31:49"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-PLA-80-54.7-E-186",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Nyack",
+     "nearbyPlace": "Emigrant Gap",
+     "direction": "East",
+     "county": "Placer",
+     "route": "I-80",
+     "milepost": "156.19"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-27",
+      "statusTime": "10:28:52"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-PLA-80-54.7-E-186a",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Nyack",
+     "nearbyPlace": "Emigrant Gap",
+     "direction": "East",
+     "county": "Placer",
+     "route": "I-80",
+     "milepost": "156.19"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-27",
+      "statusTime": "10:28:52"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-PLA-80-54.55-W-205",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Nyack",
+     "nearbyPlace": "Emigrant Gap",
+     "direction": "West",
+     "county": "Placer",
+     "route": "I-80",
+     "milepost": "156.03"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-27",
+      "statusTime": "10:25:55"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-PLA-80-54.55-W-205a",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Nyack",
+     "nearbyPlace": "Emigrant Gap",
+     "direction": "West",
+     "county": "Placer",
+     "route": "I-80",
+     "milepost": "156.03"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-27",
+      "statusTime": "10:25:55"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-PLA-80-69.01-W-202",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Kingvale",
+     "nearbyPlace": "Soda Springs",
+     "direction": "West",
+     "county": "Placer",
+     "route": "I-80",
+     "milepost": "170.37"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-26",
+      "statusTime": "06:20:27"
+     },
+     "status": "R-2",
+     "statusDescription": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels. Four wheel / all wheel drive vehicles must carry traction devices in chain control areas."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-PLA-80-69.01-W-202a",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Kingvale",
+     "nearbyPlace": "Soda Springs",
+     "direction": "West",
+     "county": "Placer",
+     "route": "I-80",
+     "milepost": "170.37"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-26",
+      "statusTime": "06:20:27"
+     },
+     "status": "MAX",
+     "statusDescription": "Truck chain requirements are maximum for all trucks using Donner Summit."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-PLA-80-69.22-E-190",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Kingvale",
+     "nearbyPlace": "Soda Springs",
+     "direction": "East",
+     "county": "Placer",
+     "route": "I-80",
+     "milepost": "170.57"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-26",
+      "statusTime": "06:13:57"
+     },
+     "status": "R-2",
+     "statusDescription": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels. Four wheel / all wheel drive vehicles must carry traction devices in chain control areas."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-PLA-80-69.22-E-190a",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Kingvale",
+     "nearbyPlace": "Soda Springs",
+     "direction": "East",
+     "county": "Placer",
+     "route": "I-80",
+     "milepost": "170.57"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-26",
+      "statusTime": "06:13:57"
+     },
+     "status": "MAX",
+     "statusDescription": "Truck chain requirements are maximum for all trucks using Donner Summit."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-PLA-80-R026.2-W-211",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Applegate - End of Control",
+     "nearbyPlace": "Applegate",
+     "direction": "West",
+     "county": "Placer",
+     "route": "I-80",
+     "milepost": "127.63"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-26",
+      "statusTime": "06:20:27"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-PLA-80-R050.50L-W-206",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Drum (Whitmore)",
+     "nearbyPlace": "Alta",
+     "direction": "West",
+     "county": "Placer",
+     "route": "I-80",
+     "milepost": "151.99"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-26",
+      "statusTime": "22:34:08"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-PLA-80-R050.50L-W-206a",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Drum (Whitmore)",
+     "nearbyPlace": "Alta",
+     "direction": "West",
+     "county": "Placer",
+     "route": "I-80",
+     "milepost": "151.99"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-26",
+      "statusTime": "22:34:08"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-PLA-80-R063.3-E-188",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Cisco Grove",
+     "nearbyPlace": "Soda Springs",
+     "direction": "East",
+     "county": "Placer",
+     "route": "I-80",
+     "milepost": "164.64"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-27",
+      "statusTime": "10:28:52"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-PLA-80-R063.3-E-188a",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Cisco Grove",
+     "nearbyPlace": "Soda Springs",
+     "direction": "East",
+     "county": "Placer",
+     "route": "I-80",
+     "milepost": "164.64"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-27",
+      "statusTime": "10:28:52"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-PLA-80-R063.148-W-204",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Cisco Grove",
+     "nearbyPlace": "Soda Springs",
+     "direction": "West",
+     "county": "Placer",
+     "route": "I-80",
+     "milepost": "164.49"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-27",
+      "statusTime": "10:25:55"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-PLA-80-R063.148-W-204a",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Cisco Grove",
+     "nearbyPlace": "Soda Springs",
+     "direction": "West",
+     "county": "Placer",
+     "route": "I-80",
+     "milepost": "164.49"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-27",
+      "statusTime": "10:25:55"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-PLA-80-R064.5R-E-189",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Rainbow",
+     "nearbyPlace": "Soda Springs",
+     "direction": "East",
+     "county": "Placer",
+     "route": "I-80",
+     "milepost": "165.84"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-27",
+      "statusTime": "10:28:52"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-PLA-80-R064.5R-E-189a",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Rainbow",
+     "nearbyPlace": "Soda Springs",
+     "direction": "East",
+     "county": "Placer",
+     "route": "I-80",
+     "milepost": "165.84"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-27",
+      "statusTime": "10:28:52"
+     },
+     "status": "R-0",
+     "statusDescription": "No chain controls are in effect at this time."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-PLA-80-R066.66-W-203",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Rainbow",
+     "nearbyPlace": "Soda Springs",
+     "direction": "West",
+     "county": "Placer",
+     "route": "I-80",
+     "milepost": "168.00"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-26",
+      "statusTime": "06:20:27"
+     },
+     "status": "R-2",
+     "statusDescription": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels. Four wheel / all wheel drive vehicles must carry traction devices in chain control areas."
+    }
+   }
+  },
+  {
+   "cc": {
+    "index": "3-PLA-80-R066.66-W-203a",
+    "recordTimestamp": {
+     "recordDate": "2026-12-27",
+     "recordTime": "10:52:02"
+    },
+    "location": {
+     "district": "3",
+     "locationName": "Rainbow",
+     "nearbyPlace": "Soda Springs",
+     "direction": "West",
+     "county": "Placer",
+     "route": "I-80",
+     "milepost": "168.00"
+    },
+    "inService": "true",
+    "statusData": {
+     "statusTimestamp": {
+      "statusDate": "2026-12-26",
+      "statusTime": "06:20:27"
+     },
+     "status": "MAX",
+     "statusDescription": "Truck chain requirements are maximum for all trucks using Donner Summit."
+    }
+   }
+  }
+ ]
+}
