@@ -48,9 +48,9 @@ export async function run({ env = {}, previous = null, now = new Date() } = {}) 
 
   const [
     signsNow,
-    cms,
-    lcs,
-    roadText,
+    cmsNow,
+    lcsNow,
+    roadTextNow,
     chp,
     alertsRes,
     forecastSummit,
@@ -104,11 +104,17 @@ export async function run({ env = {}, previous = null, now = new Date() } = {}) 
     sources.push({ name: "x", ok: false, as_of: null, error: "off, no key" });
   }
 
-  // Keep last good signs across a short outage (Keep Time), preserving their old timestamp.
-  let signs = signsNow ?? prevState.signs ?? null;
-  if (signs && !signsNow && signs.as_of && minutesBetween(signs.as_of, now) > settings.keepMinutes) {
-    signs = null;
-  }
+  // Keep last good Caltrans data across a short outage (Keep Time), preserving its old timestamp.
+  // sources[] still truthfully marks ok: false for any fetch that failed.
+  const keepIfFresh = (fresh, prev) => {
+    if (fresh) return fresh;
+    if (prev?.as_of && minutesBetween(prev.as_of, now) <= settings.keepMinutes) return prev;
+    return null;
+  };
+  const signs = keepIfFresh(signsNow, prevState.signs);
+  const cms = keepIfFresh(cmsNow, prevState.cms);
+  const lcs = keepIfFresh(lcsNow, prevState.lcs);
+  const roadText = keepIfFresh(roadTextNow, prevState.road_text);
 
   const directions = buildDirections(signs, roadText, lcs, chp);
   const alerts = alertsRes?.alerts ?? [];
@@ -123,9 +129,11 @@ export async function run({ env = {}, previous = null, now = new Date() } = {}) 
       alerts,
       chp_incidents: chp?.incidents ?? [],
       cdec,
+      travel_times: cms?.travel_times ?? [],
     },
     now,
     historyWindowHours: settings.historyWindowHours,
+    travelTimeChangeMinutes: settings.travelTimeChangeMinutes,
   });
 
   const facts = {
@@ -133,6 +141,7 @@ export async function run({ env = {}, previous = null, now = new Date() } = {}) 
     now: toPacificIso(now),
     directions,
     caltrans_cms: cms?.messages ?? [],
+    caltrans_travel_times: cms?.travel_times ?? [],
     caltrans_active_closures: lcs?.active ?? [],
     caltrans_road_text: roadText?.notices ?? [],
     chp_incidents: chp?.incidents.slice(0, 8) ?? [],
@@ -147,7 +156,17 @@ export async function run({ env = {}, previous = null, now = new Date() } = {}) 
   };
 
   const majorKey = JSON.stringify([directions, roadText?.notices, alerts.map((a) => a.id), lcs?.active]);
-  const minorKey = JSON.stringify([chp?.updates?.slice(0, 8), chp?.incidents?.map((i) => i.id), cms?.messages, xState?.posts?.map((p) => p.id)]);
+  const minorKey = JSON.stringify([
+    chp?.updates?.slice(0, 8),
+    chp?.incidents?.map((i) => i.id),
+    cms?.messages,
+    (cms?.travel_times ?? []).map((t) => [
+      t.place,
+      t.destination,
+      Math.floor(t.minutes / settings.travelTimeChangeMinutes),
+    ]),
+    xState?.posts?.map((p) => p.id),
+  ]);
 
   const { text, claude } = await writeText({
     env,
@@ -197,6 +216,7 @@ export async function run({ env = {}, previous = null, now = new Date() } = {}) 
     recent_snow: cdec?.stations ?? {},
     active_notices: {
       caltrans_cms: cms?.messages ?? [],
+      caltrans_travel_times: cms?.travel_times ?? [],
       caltrans_road_text: roadText?.notices ?? [],
       caltrans_closures: lcs?.active ?? [],
       chp_incidents: chp?.incidents ?? [],
@@ -210,6 +230,9 @@ export async function run({ env = {}, previous = null, now = new Date() } = {}) 
     output,
     state: {
       signs,
+      cms,
+      lcs,
+      road_text: roadText,
       x: xState,
       claude,
       changes: history.changes,

@@ -9,6 +9,7 @@ export function buildStateChanges({
   current,
   now,
   historyWindowHours = 48,
+  travelTimeChangeMinutes = 10,
 }) {
   const changes = [...previousChanges];
   const nowIso = now.toISOString();
@@ -68,6 +69,22 @@ export function buildStateChanges({
         });
       }
     }
+
+    // Significant mountain CMS travel-time changes
+    const prevTt = previousSnapshot.travel_times ?? {};
+    for (const t of current.travel_times ?? []) {
+      const key = `${t.place}|${t.destination}`;
+      const prevMinutes = prevTt[key];
+      if (typeof prevMinutes === "number" && Math.abs(t.minutes - prevMinutes) >= travelTimeChangeMinutes) {
+        const dirLabel = t.direction === "westbound" ? "WB" : "EB";
+        changes.push({
+          occurred_at: nowIso,
+          category: "Fact",
+          source_name: "caltrans_cms",
+          summary: `I-80 ${dirLabel} travel time (${t.place} to ${t.destination}): ${prevMinutes} -> ${t.minutes} min`,
+        });
+      }
+    }
   }
 
   // Deduplicate & prune outside the History Window
@@ -123,6 +140,9 @@ export function buildStateChanges({
       },
       alerts: (current.alerts ?? []).map((a) => ({ id: a.id, event: a.event })),
       chp_incident_ids: (current.chp_incidents ?? []).map((i) => i.id),
+      travel_times: Object.fromEntries(
+        (current.travel_times ?? []).map((t) => [`${t.place}|${t.destination}`, t.minutes]),
+      ),
     },
   };
 }

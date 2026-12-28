@@ -1,10 +1,13 @@
 // Caltrans District 3 overhead Changeable Message Signs (CMS) on the I-80 mountain corridor.
-// Filters out blank signs, generic PSAs (DUI/seatbelts), and valley travel-time signs.
+// Filters by longitude (catching bad Caltrans county postmiles like Kingvale/Soda Springs),
+// drops blank/PSA/permanent grade signs, and extracts mountain travel times separately.
 import { CORRIDOR } from "../config.js";
 import { pacificToIso } from "../time.js";
 
 const PSA_NOISE =
-  /\b(?:DUI|SEATBELT|BUCKLE UP|CLICK IT|TEXTING|DISTRACTED|DESIGNATED DRIVER|MOVE OVER|MINUTES TO:|MIN BUS|AMBER ALERT|SILVER ALERT)/i;
+  /\b(?:DUI|SEATBELT|BUCKLE UP|CLICK IT|TEXTING|DISTRACTED|DESIGNATED DRIVER|MOVE OVER|STEEP DOWNGRADE|MIN BUS|AMBER ALERT|SILVER ALERT)/i;
+
+const SKIP_TRAVEL_DEST = /\b(?:MIN BUS|DWTN SAC|WEST SAC)\b/i;
 
 function parseStamp(dateStr, timeStr) {
   if (!dateStr || !timeStr) return null;
@@ -13,19 +16,39 @@ function parseStamp(dateStr, timeStr) {
   return pacificToIso(parts[0], parts[1], parts[2], parts[3], parts[4], parts[5]);
 }
 
-function readPhase(phase) {
-  if (!phase) return "";
+function getPhaseLines(phase) {
+  if (!phase) return [];
   return [1, 2, 3]
     .map((n) => String(phase[`phase1Line${n}`] ?? phase[`phase2Line${n}`] ?? "").trim())
-    .filter(Boolean)
-    .join(" ")
-    .replace(/\s+/g, " ");
+    .filter(Boolean);
+}
+
+function readPhase(phase) {
+  return getPhaseLines(phase).join(" ").replace(/\s+/g, " ");
+}
+
+function parseTravelTimes(phase1, phase2) {
+  const lines = [...getPhaseLines(phase1), ...getPhaseLines(phase2)];
+  if (!lines.some((line) => /\bMINUTES TO:/i.test(line))) return null;
+  const entries = [];
+  for (const line of lines) {
+    if (/\bMINUTES TO:/i.test(line) || SKIP_TRAVEL_DEST.test(line)) continue;
+    const match = /^(.+?)\s+(\d{1,3})$/.exec(line);
+    if (!match) continue;
+    entries.push({
+      destination: match[1].trim(),
+      minutes: Number(match[2]),
+    });
+  }
+  return entries;
 }
 
 function cleanPlace(name) {
   return String(name ?? "")
     .replace(/^\d+\s*-\s*/, "")
     .replace(/\s*\(.*?\)\s*/g, " ")
+    .replace(/_(?:PLA|NEV|SIE|YOL|SAC|SOL)\d+.*$/i, "")
+    .replace(/_/g, " ")
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -34,6 +57,7 @@ export function parseCms(text) {
   const parsed = JSON.parse(text);
   const all = parsed.data ?? [];
   const messages = [];
+  const travel_times = [];
   let newest = null;
 
   for (const item of all) {
@@ -44,24 +68,50 @@ export function parseCms(text) {
     if (loc.route !== CORRIDOR.route) continue;
     if (recordAt && (!newest || recordAt > newest)) newest = recordAt;
     if (String(c.inService).toLowerCase() === "false") continue;
+
     const mp = Number(loc.milepost);
-    if (Number.isNaN(mp) || mp < CORRIDOR.cmsMinMilepost) continue;
+    const hasLon = loc.longitude !== undefined && loc.longitude !== null && loc.longitude !== "";
+    const lon = hasLon ? Number(loc.longitude) : NaN;
+    if (!Number.isNaN(lon)) {
+      if (lon < CORRIDOR.cmsMinLon || lon > CORRIDOR.cmsMaxLon) continue;
+    } else if (Number.isNaN(mp) || mp < CORRIDOR.cmsMinMilepost) {
+      continue;
+    }
+
+    const direction =
+      loc.direction === "East" ? "eastbound" : loc.direction === "West" ? "westbound" : null;
+    const place = cleanPlace(loc.locationName);
+    const msgAt = parseStamp(
+      c.message?.messageTimestamp?.messageDate,
+      c.message?.messageTimestamp?.messageTime,
+    );
+    const updated_at = msgAt ?? recordAt;
+
+    const tt = parseTravelTimes(c.message?.phase1, c.message?.phase2);
+    if (tt !== null) {
+      for (const entry of tt) {
+        travel_times.push({
+          place,
+          direction,
+          destination: entry.destination,
+          minutes: entry.minutes,
+          updated_at,
+        });
+      }
+      continue;
+    }
 
     const p1 = readPhase(c.message?.phase1);
     const p2 = readPhase(c.message?.phase2);
     const combined = [p1, p2].filter(Boolean).join(" / ");
     if (!combined || PSA_NOISE.test(combined)) continue;
 
-    const msgAt = parseStamp(
-      c.message?.messageTimestamp?.messageDate,
-      c.message?.messageTimestamp?.messageTime,
-    );
     messages.push({
-      direction: loc.direction === "East" ? "eastbound" : loc.direction === "West" ? "westbound" : null,
-      place: cleanPlace(loc.locationName),
+      direction,
+      place,
       milepost: mp,
       text: combined,
-      updated_at: msgAt ?? recordAt,
+      updated_at,
     });
   }
 
@@ -87,5 +137,6 @@ export function parseCms(text) {
   return {
     as_of: newest,
     messages: [...grouped.values()],
+    travel_times,
   };
 }

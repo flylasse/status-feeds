@@ -12,7 +12,7 @@ The input is JSON:
 
 Write JSON with these fields (plain words, no emoji, no phone numbers/plates/badges):
 - headline: <= 65 chars. Most critical fact RIGHT NOW (plus major imminent warning if open).
-- summary: <= 380 chars. Three compact beats: Now (Caltrans/CHP), Past 48h (what changed), Next 3d (weather + expected R1/R2/R3 & closure risk).
+- summary: STRICTLY <= 320 chars (2-3 crisp sentences max; hard limit 380 chars). Three compact beats: Now (Caltrans/CHP), Past 48h (what changed), Next 3d (weather + expected R1/R2/R3 & closure risk).
 - commentary_now: <= 130 chars. How CHP and Caltrans view I-80 Donner Pass right now.
 - commentary_past_48h: <= 130 chars. What changed in the last 1-2 days (controls lifted/set, snow added, warnings).
 - commentary_outlook: <= 150 chars. Next few days weather plus expected chain control (R-1/R-2/R-3) and closure risk.

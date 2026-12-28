@@ -61,14 +61,14 @@ test("Caltrans signs: precedence, truck-only isolation, and statusTimestamp extr
   assert.ok(res.recent_sign_changes.length >= 2);
 });
 
-test("Caltrans CMS keeps storm advisories and drops DUI / travel-time / valley signs", () => {
+test("Caltrans CMS filters by longitude, drops DUI/downgrade signs, and extracts mountain travel times", () => {
   const payload = JSON.stringify({
     data: [
       {
         cms: {
           inService: "True",
           recordTimestamp: { recordDate: "2026-12-28", recordTime: "13:00:00" },
-          location: { route: "I-80", direction: "East", locationName: "003 - Gilardi Rd", milepost: "113.5" },
+          location: { route: "I-80", direction: "East", locationName: "003 - Gilardi Rd", milepost: "113.5", longitude: "-121.147" },
           message: { messageTimestamp: { messageDate: "2026-12-28", messageTime: "12:50:00" }, phase1: { phase1Line1: "WINTER STORM", phase1Line2: "ADVISORY", phase1Line3: "" }, phase2: {} },
         },
       },
@@ -76,7 +76,7 @@ test("Caltrans CMS keeps storm advisories and drops DUI / travel-time / valley s
         cms: {
           inService: "True",
           recordTimestamp: { recordDate: "2026-12-28", recordTime: "13:00:00" },
-          location: { route: "I-80", direction: "East", locationName: "040 - Bryte Bend", milepost: "84.3" },
+          location: { route: "I-80", direction: "East", locationName: "040 - Bryte Bend", milepost: "84.3", longitude: "-121.544" },
           message: { phase1: { phase1Line1: "DONT DUI", phase1Line2: "", phase1Line3: "" }, phase2: {} },
         },
       },
@@ -84,16 +84,40 @@ test("Caltrans CMS keeps storm advisories and drops DUI / travel-time / valley s
         cms: {
           inService: "True",
           recordTimestamp: { recordDate: "2026-12-28", recordTime: "13:00:00" },
-          location: { route: "I-80", direction: "East", locationName: "165 - Crystal Springs", milepost: "147.8" },
-          message: { phase1: { phase1Line1: "MINUTES TO:", phase1Line2: "TRUCKEE 34", phase1Line3: "" }, phase2: {} },
+          location: { route: "I-80", direction: "West", locationName: "032 - W.O. Blue Canyon", milepost: "154.34", longitude: "-120.711" },
+          message: { phase1: { phase1Line1: "STEEP DOWNGRADE", phase1Line2: "REDUCE SPEED", phase1Line3: "" }, phase2: {} },
+        },
+      },
+      {
+        cms: {
+          inService: "True",
+          recordTimestamp: { recordDate: "2026-12-28", recordTime: "13:00:00" },
+          location: { route: "I-80", direction: "West", locationName: "EMS - VM004 / Kingvale HAR AM1610 - Soda Springs / WB (Skyline VMS)", milepost: "2", longitude: "-120.399" },
+          message: { phase1: { phase1Line1: "CHAINS REQUIRED", phase1Line2: "AT KINGVALE", phase1Line3: "" }, phase2: {} },
+        },
+      },
+      {
+        cms: {
+          inService: "True",
+          recordTimestamp: { recordDate: "2026-12-28", recordTime: "13:00:00" },
+          location: { route: "I-80", direction: "East", locationName: "165 - Crystal_Springs_PLA80_EB", milepost: "147.78", longitude: "-120.787" },
+          message: { phase1: { phase1Line1: "MINUTES TO:", phase1Line2: "20 JCT 13", phase1Line3: "TRUCKEE 35" }, phase2: {} },
         },
       },
     ],
   });
 
   const res = parseCms(payload);
-  assert.equal(res.messages.length, 1);
+  assert.equal(res.messages.length, 2);
   assert.equal(res.messages[0].text, "WINTER STORM ADVISORY");
+  assert.equal(res.messages[1].text, "CHAINS REQUIRED AT KINGVALE");
+  assert.deepEqual(
+    res.travel_times.map(({ place, direction, destination, minutes }) => ({ place, direction, destination, minutes })),
+    [
+      { place: "Crystal Springs", direction: "eastbound", destination: "20 JCT", minutes: 13 },
+      { place: "Crystal Springs", direction: "eastbound", destination: "TRUCKEE", minutes: 35 },
+    ],
+  );
 });
 
 test("Caltrans LCS separates rest-area closures from mainline full closures", () => {

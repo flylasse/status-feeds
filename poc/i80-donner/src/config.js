@@ -22,7 +22,9 @@ export const CORRIDOR = {
   eastEnd: "Nevada state line",
   westEnd: "Applegate",
   summitElevationFt: 7056, // Donner Summit I-80 highway crest (approx 7,056 ft / 2,151 m)
-  cmsMinMilepost: 110, // Applegate/Auburn foothills upward to NV line
+  cmsMinMilepost: 110, // Fallback when longitude is absent
+  cmsMinLon: -121.16, // West edge: 003 - Gilardi Rd (Auburn foothills, excludes Rocklin Rd valley sign)
+  cmsMaxLon: -119.99, // East edge: California/Nevada state line
   minLon: -121.09, // East of Auburn / valley floor
   maxLon: -119.99, // California/Nevada state line near Verdi/Floriston
   chpCenters: ["TKCC", "SACC"],
@@ -64,6 +66,7 @@ export function readSettings(env = {}) {
     staleMinutes: num("STALE_MINUTES", 20),
     keepMinutes: num("KEEP_MINUTES", 60),
     historyWindowHours: num("HISTORY_WINDOW_HOURS", 48),
+    travelTimeChangeMinutes: num("TRAVEL_TIME_CHANGE_MINUTES", 10),
     modelPauseMinutes: num("MODEL_PAUSE_MINUTES", 15),
     claudeMaxCallsPerDay: num("CLAUDE_MAX_CALLS_PER_DAY", 20),
     claudeModel: env.CLAUDE_MODEL || "claude-haiku-5-5",

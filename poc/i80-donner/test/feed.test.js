@@ -81,6 +81,53 @@ test("State Changes diff consecutive Runs and prune outside 48h History Window",
   assert.ok(res.changes.some((c) => c.summary.includes("Ended/replaced: Winter Storm Watch")));
 });
 
+test("State Changes ignore small travel-time jitter and record spikes >= threshold", () => {
+  const now = new Date("2026-12-28T20:00:00Z");
+  const base = {
+    previousSnapshot: {
+      directions: {
+        eastbound: { status: "OPEN", chain_level: null },
+        westbound: { status: "OPEN", chain_level: null },
+      },
+      alerts: [],
+      chp_incident_ids: [],
+      travel_times: { "Crystal Springs|TRUCKEE": 35 },
+    },
+    previousChanges: [],
+    now,
+    historyWindowHours: 48,
+    travelTimeChangeMinutes: 10,
+  };
+
+  const jitter = buildStateChanges({
+    ...base,
+    current: {
+      directions: base.previousSnapshot.directions,
+      alerts: [],
+      chp_incidents: [],
+      recent_sign_changes: [],
+      cdec: null,
+      travel_times: [{ place: "Crystal Springs", direction: "eastbound", destination: "TRUCKEE", minutes: 38 }],
+    },
+  });
+  assert.equal(jitter.changes.length, 0);
+
+  const spike = buildStateChanges({
+    ...base,
+    current: {
+      directions: base.previousSnapshot.directions,
+      alerts: [],
+      chp_incidents: [],
+      recent_sign_changes: [],
+      cdec: null,
+      travel_times: [{ place: "Crystal Springs", direction: "eastbound", destination: "TRUCKEE", minutes: 55 }],
+    },
+  });
+  assert.equal(spike.changes.length, 1);
+  assert.equal(spike.changes[0].summary, "I-80 EB travel time (Crystal Springs to TRUCKEE): 35 -> 55 min");
+  assert.equal(spike.snapshot.travel_times["Crystal Springs|TRUCKEE"], 55);
+});
+
 test("Combined-query X reader uses one query, respects check interval and daily cap", async () => {
   const calls = [];
   globalThis.fetch = async (url) => {
