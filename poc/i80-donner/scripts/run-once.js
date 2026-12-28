@@ -1,8 +1,8 @@
 // CLI runner for the I-80 Donner Pass POC.
 //   node scripts/run-once.js                         live JSON
-//   node scripts/run-once.js --widget                compact Android widget card view
+//   node scripts/run-once.js --card                  compact card view (alias: --widget)
 //   node scripts/run-once.js --state .state.json     persist 48h State Changes across runs
-//   node scripts/run-once.js --sample samples/2026-12-28 --widget
+//   node scripts/run-once.js --sample samples/2026-12-28 --card
 //   node scripts/run-once.js --save-sample samples/2026-12-28
 import fs from "node:fs";
 import path from "node:path";
@@ -21,7 +21,7 @@ const hasFlag = (flag) => args.includes(flag);
 const sampleDir = flagVal("--sample");
 const saveSampleDir = flagVal("--save-sample");
 const statePath = flagVal("--state");
-const asWidget = hasFlag("--widget");
+const asCard = hasFlag("--card") || hasFlag("--widget");
 
 function createSampleFetch(dir) {
   const map = [
@@ -128,9 +128,9 @@ function printWidget(out) {
   console.log(`│ ${out.headline}`.slice(0, 64).padEnd(65) + "│");
   console.log("├────────────────────────────────────────────────────────────────┤");
   for (const [label, text] of [
-    ["NOW", out.widget.now],
-    ["48H", out.widget.past_48h],
-    ["NXT", out.widget.outlook],
+    ["NOW", out.commentary.now],
+    ["48H", out.commentary.past_48h],
+    ["NXT", out.commentary.outlook],
   ]) {
     const words = `${label}: ${text}`.split(/\s+/);
     let line = "";
@@ -181,5 +181,5 @@ if (statePath && !sampleDir) {
 }
 
 const out = view(record.output, now, settings.staleMinutes);
-if (asWidget) printWidget(out);
+if (asCard) printWidget(out);
 else console.log(JSON.stringify(out, null, 2));

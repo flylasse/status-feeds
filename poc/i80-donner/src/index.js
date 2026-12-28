@@ -182,10 +182,10 @@ export async function run({ env = {}, previous = null, now = new Date() } = {}) 
     headline: text.headline,
     summary: text.summary,
     text_written_by: text.by,
-    widget: {
-      now: text.widget_now,
-      past_48h: text.widget_past_48h,
-      outlook: text.widget_outlook,
+    commentary: {
+      now: text.commentary_now,
+      past_48h: text.commentary_past_48h,
+      outlook: text.commentary_outlook,
     },
     data_time: signs?.as_of ?? null,
     checked_at: toPacificIso(now),

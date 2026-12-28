@@ -125,7 +125,7 @@ test("Combined-query X reader uses one query, respects check interval and daily 
   assert.equal(r3.status, "capped");
 });
 
-test("End-to-end sample replay produces compact widget output and marks dead runs Stale", async () => {
+test("End-to-end sample replay produces compact commentary output and marks dead runs Stale", async () => {
   installSampleFetch();
   const capturedAt = new Date(JSON.parse(fs.readFileSync(path.join(SAMPLE_DIR, "meta.json"), "utf8")).captured_at);
   const { output } = await run({ env: {}, previous: null, now: capturedAt });
@@ -136,9 +136,9 @@ test("End-to-end sample replay produces compact widget output and marks dead run
   assert.equal(output.text_written_by, "rules");
   assert.equal(output.outlook.overall_risk, "HIGH_CLOSURE_RISK");
   assert.ok(output.headline.length <= settings.headlineMaxChars);
-  assert.ok(output.widget.now.length <= settings.widgetNowMaxChars);
-  assert.ok(output.widget.past_48h.length <= settings.widgetPastMaxChars);
-  assert.ok(output.widget.outlook.length <= settings.widgetOutlookMaxChars);
+  assert.ok(output.commentary.now.length <= settings.commentaryNowMaxChars);
+  assert.ok(output.commentary.past_48h.length <= settings.commentaryPastMaxChars);
+  assert.ok(output.commentary.outlook.length <= settings.commentaryOutlookMaxChars);
   assert.ok(output.summary.length <= settings.summaryMaxChars);
   assert.equal(output.sources.filter((s) => s.name !== "x").every((s) => s.ok), true);
 
@@ -160,9 +160,9 @@ test("Mock Claude answer is accepted when valid and rejected when contradicting 
       {
         headline: "I-80 open both ways",
         summary: "All clear over Donner Pass.",
-        widget_now: "Open both ways right now.",
-        widget_past_48h: "No changes.",
-        widget_outlook: "Clear.",
+        commentary_now: "Open both ways right now.",
+        commentary_past_48h: "No changes.",
+        commentary_outlook: "Clear.",
       },
       closedDirs,
       settings,
@@ -180,9 +180,9 @@ test("Mock Claude answer is accepted when valid and rejected when contradicting 
             text: JSON.stringify({
               headline: "",
               summary: "bad",
-              widget_now: "bad",
-              widget_past_48h: "bad",
-              widget_outlook: "bad",
+              commentary_now: "bad",
+              commentary_past_48h: "bad",
+              commentary_outlook: "bad",
             }),
           }],
         }),

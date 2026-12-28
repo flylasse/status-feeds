@@ -1,8 +1,8 @@
 // System prompt, strict response validation, and zero-key Plain Text generator
-// tuned for an Android home-screen widget showing I-80 over Donner Pass.
+// producing concise, consumer-agnostic commentary for I-80 over Donner Pass.
 import { formatRelativeAge, pacificShortLabel } from "./time.js";
 
-export const SYSTEM = `You write ultra-concise Android home-screen widget text for I-80 over Donner Pass (Applegate to the Nevada state line, both directions).
+export const SYSTEM = `You write ultra-concise status commentary for I-80 over Donner Pass (Applegate to the Nevada state line, both directions).
 
 The input is JSON:
 - "directions" (eastbound, westbound) is decided from Caltrans' own signs (plus CHECK overrides) and is authoritative: NEVER contradict it, and NEVER call a CLOSED, HELD, ESCORT, CHECK, UNKNOWN, or CHAINS direction "open" or "chain-free".
@@ -13,9 +13,9 @@ The input is JSON:
 Write JSON with these fields (plain words, no emoji, no phone numbers/plates/badges):
 - headline: <= 65 chars. Most critical fact RIGHT NOW (plus major imminent warning if open).
 - summary: <= 380 chars. Three compact beats: Now (Caltrans/CHP), Past 48h (what changed), Next 3d (weather + expected R1/R2/R3 & closure risk).
-- widget_now: <= 130 chars. How CHP and Caltrans view I-80 Donner Pass right now.
-- widget_past_48h: <= 130 chars. What changed in the last 1-2 days (controls lifted/set, snow added, warnings).
-- widget_outlook: <= 150 chars. Next few days weather plus expected chain control (R-1/R-2/R-3) and closure risk.
+- commentary_now: <= 130 chars. How CHP and Caltrans view I-80 Donner Pass right now.
+- commentary_past_48h: <= 130 chars. What changed in the last 1-2 days (controls lifted/set, snow added, warnings).
+- commentary_outlook: <= 150 chars. Next few days weather plus expected chain control (R-1/R-2/R-3) and closure risk.
 
 Use only facts present in the input. Never invent historical transitions not in state_changes or baseline_notes.`;
 
@@ -24,11 +24,11 @@ export const SCHEMA = {
   properties: {
     headline: { type: "string" },
     summary: { type: "string" },
-    widget_now: { type: "string" },
-    widget_past_48h: { type: "string" },
-    widget_outlook: { type: "string" },
+    commentary_now: { type: "string" },
+    commentary_past_48h: { type: "string" },
+    commentary_outlook: { type: "string" },
   },
-  required: ["headline", "summary", "widget_now", "widget_past_48h", "widget_outlook"],
+  required: ["headline", "summary", "commentary_now", "commentary_past_48h", "commentary_outlook"],
   additionalProperties: false,
 };
 
@@ -37,9 +37,9 @@ export function problemWith(answer, directions, settings) {
   const checks = [
     ["headline", settings.headlineMaxChars + 25],
     ["summary", settings.summaryMaxChars + 100],
-    ["widget_now", settings.widgetNowMaxChars + 40],
-    ["widget_past_48h", settings.widgetPastMaxChars + 40],
-    ["widget_outlook", settings.widgetOutlookMaxChars + 40],
+    ["commentary_now", settings.commentaryNowMaxChars + 40],
+    ["commentary_past_48h", settings.commentaryPastMaxChars + 40],
+    ["commentary_outlook", settings.commentaryOutlookMaxChars + 40],
   ];
   for (const [key, maxLen] of checks) {
     if (typeof answer[key] !== "string" || !answer[key].trim()) return `empty ${key}`;
@@ -47,17 +47,17 @@ export function problemWith(answer, directions, settings) {
   }
 
   const statuses = [directions.eastbound.status, directions.westbound.status];
-  const combined = `${answer.headline} ${answer.widget_now} ${answer.summary}`;
+  const combined = `${answer.headline} ${answer.commentary_now} ${answer.summary}`;
   const isClosed = statuses.includes("CLOSED");
   const isHeld = statuses.includes("HELD");
   const bothNotOpen = statuses.every((s) => s !== "OPEN");
 
   if (isClosed && !/\bclos/i.test(combined)) return "closure not mentioned";
   if (isHeld && !/\b(held|hold|stopped)/i.test(combined)) return "hold not mentioned";
-  if ((isClosed || isHeld) && /\b(both ways open|open both ways|all clear|no chain controls)\b/i.test(`${answer.headline} ${answer.widget_now}`)) {
+  if ((isClosed || isHeld) && /\b(both ways open|open both ways|all clear|no chain controls)\b/i.test(`${answer.headline} ${answer.commentary_now}`)) {
     return "contradicts CLOSED/HELD status";
   }
-  if (bothNotOpen && /\bchain[- ]?free\b/i.test(`${answer.headline} ${answer.widget_now}`)) {
+  if (bothNotOpen && /\bchain[- ]?free\b/i.test(`${answer.headline} ${answer.commentary_now}`)) {
     return "claims chain-free against signs";
   }
   return null;
@@ -133,11 +133,11 @@ export function plainText({
   if (stormCms) {
     const cmsText = stormCms.text.toLowerCase();
     const candidate = `${nowParts.join(". ")}. CMS: ${cmsText}`;
-    if (candidate.length <= settings.widgetNowMaxChars) {
+    if (candidate.length <= settings.commentaryNowMaxChars) {
       nowParts.push(`CMS: ${cmsText}`);
     }
   }
-  const widgetNow = clamp(nowParts.join(". "), settings.widgetNowMaxChars);
+  const commentaryNow = clamp(nowParts.join(". "), settings.commentaryNowMaxChars);
 
   // Past 48h: recorded State Changes + official timestamp / CDEC baseline notes
   const pastParts = [];
@@ -150,9 +150,9 @@ export function plainText({
     if (pastParts.length >= 2) break;
     pastParts.push(note);
   }
-  const widgetPast = clamp(
+  const commentaryPast = clamp(
     pastParts.length ? pastParts.join("; ") : "No I-80 control changes recorded in last 48h.",
-    settings.widgetPastMaxChars,
+    settings.commentaryPastMaxChars,
   );
 
   // Outlook: next few days weather + expected R1/R2/R3 & closure risk
@@ -177,19 +177,19 @@ export function plainText({
       .replace("R-2/R-3 & prolonged closures very likely", "R-2/R-3 & closures likely")
       .replace("R-2/R-3 chains likely; brief holds possible", "R-2/R-3 & brief holds likely"),
   );
-  const widgetOutlook = clamp(outParts.join(", "), settings.widgetOutlookMaxChars);
+  const commentaryOutlook = clamp(outParts.join(", "), settings.commentaryOutlookMaxChars);
 
   const summary = clamp(
-    `Now: ${widgetNow}. Past 48h: ${widgetPast}. Next: ${widgetOutlook}.`,
+    `Now: ${commentaryNow}. Past 48h: ${commentaryPast}. Next: ${commentaryOutlook}.`,
     settings.summaryMaxChars,
   );
 
   return {
     headline,
     summary,
-    widget_now: widgetNow,
-    widget_past_48h: widgetPast,
-    widget_outlook: widgetOutlook,
+    commentary_now: commentaryNow,
+    commentary_past_48h: commentaryPast,
+    commentary_outlook: commentaryOutlook,
     by: "rules",
   };
 }

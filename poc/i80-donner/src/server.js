@@ -73,9 +73,9 @@ function renderPreview(out) {
   <div class="widget">
     <div class="head"><span class="title">I-80 Donner Pass · 4×2</span><span class="badge">${esc(out.status)}${out.stale ? " · STALE" : ""}</span></div>
     <div class="headline">${esc(out.headline)}</div>
-    <div class="section"><span class="label">Now (Caltrans / CHP)</span>${esc(out.widget.now)}</div>
-    <div class="section"><span class="label">Past 48h</span>${esc(out.widget.past_48h)}</div>
-    <div class="section"><span class="label">Next Few Days (Expected)</span>${esc(out.widget.outlook)}</div>
+    <div class="section"><span class="label">Now (Caltrans / CHP)</span>${esc(out.commentary.now)}</div>
+    <div class="section"><span class="label">Past 48h</span>${esc(out.commentary.past_48h)}</div>
+    <div class="section"><span class="label">Next Few Days (Expected)</span>${esc(out.commentary.outlook)}</div>
     <div class="meta"><span>Age: ${esc(out.age_minutes ?? "?")}m · ${esc(out.text_written_by)}</span><a href="/i80-donner">JSON</a></div>
   </div>
   <div class="widget">

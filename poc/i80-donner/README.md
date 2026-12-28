@@ -5,7 +5,7 @@ Standalone, zero-dependency Node 22 proof of concept built before full app imple
 1. **Right now** — how CHP and Caltrans view I-80 over Donner Pass (Applegate to Nevada state line, EB & WB).
 2. **Last 1–2 days** — what changed (`state_changes` + Caltrans sign `statusTimestamp` + CDEC 48h snow delta).
 3. **Next few days** — expected weather, chain controls (**R-1 / R-2 / R-3**), and closure risk (`outlook`), clearly separated from current facts.
-4. **Android widget fit** — compact JSON fields (`headline`, `widget.now`, `widget.past_48h`, `widget.outlook`).
+4. **Consumer-agnostic output** — compact commentary fields (`headline`, `summary`, `commentary.now`, `commentary.past_48h`, `commentary.outlook`) alongside structured facts so any consumer can pick what it needs.
 
 ## Source Audit: 11 Suggested X Accounts vs Direct Free Sources
 
@@ -43,9 +43,9 @@ Requires Node 22+ and zero `npm install` packages.
 ```bash
 cd poc/i80-donner
 npm test                                    # unit + replay tests
-npm run sample                              # offline Dec 28, 2026 Blizzard Warning widget preview
-npm run once -- --widget                    # live fetch, ASCII Android widget preview
-npm run once -- --state .state.json --widget  # live fetch keeping 48h state transitions
+npm run sample                              # offline Dec 28, 2026 Blizzard Warning card preview
+npm run once -- --card                      # live fetch, compact card preview (alias: --widget)
+npm run once -- --state .state.json --card  # live fetch keeping 48h state transitions
 npm run serve                               # http://localhost:8787/ preview + /i80-donner JSON
 ```
 
@@ -54,19 +54,20 @@ Optional environment variables:
 - `ANTHROPIC_API_KEY` — enables LLM rewriting (default `claude-haiku-5-5`). Without it, deterministic `rules` text runs at $0.
 - `X_BEARER_TOKEN` — enables the optional combined X v2 query (`X_MAX_POSTS_PER_DAY=25`, `X_CHECK_INTERVAL_MINUTES=30`).
 
-## Android Widget Mapping (Signalboard)
+## Output Fields
 
-```json
-"data_mapping": {
-  "status":   { "type": "string", "source_path": "status" },
-  "headline": { "type": "string", "source_path": "headline" },
-  "now":      { "type": "string", "source_path": "widget.now" },
-  "past_48h": { "type": "string", "source_path": "widget.past_48h" },
-  "outlook":  { "type": "string", "source_path": "widget.outlook" },
-  "eb":       { "type": "string", "source_path": "directions.eastbound.status" },
-  "wb":       { "type": "string", "source_path": "directions.westbound.status" },
-  "risk":     { "type": "string", "source_path": "outlook.overall_risk" },
-  "age":      { "type": "number", "source_path": "age_minutes" },
-  "stale":    { "type": "boolean", "source_path": "stale" }
-}
-```
+The JSON published at `/i80-donner` is consumer-agnostic so any app can pick the elements it needs:
+
+| Field | Purpose |
+|---|---|
+| `status` | Worst of eastbound/westbound from Caltrans CC signs (`Fact Rules`) |
+| `headline` | Single-line summary (≤ 65 chars) |
+| `summary` | Combined Now / Past 48h / Next few days text (≤ 380 chars) |
+| `commentary.now` | Current Caltrans + CHP view (≤ 130 chars) |
+| `commentary.past_48h` | What changed in the last 1–2 days (≤ 130 chars) |
+| `commentary.outlook` | Expected weather, R-1/R-2/R-3 chain controls, and closure risk (≤ 150 chars) |
+| `directions.eastbound`, `directions.westbound` | Authoritative direction status, chain level, bounds, trucks, and `last_changed_at` |
+| `outlook` | Deterministic multi-day risk (`overall_risk`, `expected_controls`, `total_snow_in`, `peak_gust_mph`, `windows`, `active_alerts`) |
+| `state_changes`, `baseline_notes`, `recent_snow` | Rolling 48h transitions plus official sign-change and CDEC snow deltas |
+| `active_notices`, `sources` | Underlying filtered notices (CMS, road text, LCS, CHP, NWS AFDs) and per-source health |
+| `age_minutes`, `stale` | Computed on read from Caltrans' `data_time` so stopped runs never look fresh |

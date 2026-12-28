@@ -72,8 +72,8 @@ export function readSettings(env = {}) {
     requestTimeoutMs: num("REQUEST_TIMEOUT_MS", 15000),
     headlineMaxChars: num("HEADLINE_MAX_CHARS", 65),
     summaryMaxChars: num("SUMMARY_MAX_CHARS", 380),
-    widgetNowMaxChars: num("WIDGET_NOW_MAX_CHARS", 130),
-    widgetPastMaxChars: num("WIDGET_PAST_MAX_CHARS", 130),
-    widgetOutlookMaxChars: num("WIDGET_OUTLOOK_MAX_CHARS", 150),
+    commentaryNowMaxChars: num("COMMENTARY_NOW_MAX_CHARS", 130),
+    commentaryPastMaxChars: num("COMMENTARY_PAST_MAX_CHARS", 130),
+    commentaryOutlookMaxChars: num("COMMENTARY_OUTLOOK_MAX_CHARS", 150),
   };
 }
