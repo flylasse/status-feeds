@@ -10,7 +10,7 @@
 **Trigger:** The Run Interval of a published Feed has passed  
 **Status:** Draft  
 
-**Requirements:** [FR-002, FR-006, FR-011, FR-015, FR-016, FR-017, FR-018, FR-019, FR-020, FR-021, FR-025, FR-027, FR-028, FR-029, FR-030, FR-031, FR-032, FR-040, NFR-002, NFR-005, NFR-006, NFR-009, NFR-010, NFR-011, NFR-012, C-001, C-005, C-006, C-009](../requirements.md)  
+**Requirements:** [FR-002, FR-006, FR-011, FR-015, FR-016, FR-017, FR-018, FR-019, FR-020, FR-025, FR-027, FR-028, FR-029, FR-030, FR-031, FR-032, FR-040, NFR-002, NFR-005, NFR-006, NFR-009, NFR-010, NFR-011, NFR-012, C-001, C-005, C-006, C-009](../requirements.md)  
 **Layers:** Service
 
 ## Preconditions

@@ -9,7 +9,7 @@
 **Trigger:** Reader looks at a Feed in a Reader App  
 **Status:** Draft  
 
-**Requirements:** [FR-018, FR-022, FR-023, FR-024, FR-025, FR-026, FR-034, NFR-003, NFR-004, NFR-007, C-001, C-004](../requirements.md)
+**Requirements:** [FR-018, FR-022, FR-023, FR-024, FR-025, NFR-003, NFR-004, NFR-007, C-001, C-004](../requirements.md)
 
 ## Preconditions
 
@@ -37,7 +37,7 @@
 **Trigger:** No Feed has the requested name (step 1)  
 **Flow:**
 
-1. System says so and lists the published Feeds with their Feed Addresses.
+1. System says so.
 2. Use case ends.
 
 ### A3: No Output Yet
@@ -46,14 +46,6 @@
 **Flow:**
 
 1. System says that there is no Output yet.
-2. Use case ends.
-
-### A4: Reader Wants to Check
-
-**Trigger:** Reader wants more than the summary (step 4)  
-**Flow:**
-
-1. Reader opens the official page named in the Output.
 2. Use case ends.
 
 ## Postconditions

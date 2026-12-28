@@ -51,7 +51,6 @@ One topic that status-feeds watches, as its Feed Settings define it.
 | daily_question_limit | Most questions to the Language Model in a day, 20 by default | Integer | 10 | Not Null, Min: 0, Max: 500 |
 | headline_length | Most characters in the headline, 60 by default | Integer | 10 | Not Null, Min: 20, Max: 120 |
 | summary_length | Most characters in the summary, 280 by default | Integer | 10 | Not Null, Min: 80, Max: 1000 |
-| official_page | Address of the official page for the topic | String | 500 | Optional |
 
 #### Constraints
 
@@ -148,7 +147,6 @@ What a Feed published after its last Run.
 | headline | The headline | String | 120 | Not Null |
 | summary | The summary | String | 1000 | Not Null |
 | text_written_by | Who wrote headline and summary | String | 20 | Not Null, Values: Language Model, Plain Text |
-| disagreement | How the Sources contradict each other | String | 300 | Optional |
 | data_time | Data Time of the facts | DateTime | - | Optional |
 | run_at | When the Run took place | DateTime | - | Not Null |
 

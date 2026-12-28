@@ -31,7 +31,7 @@
 **Flow:**
 
 1. System shows `CHECK` for that direction and names the Source (BR-003).
-2. Reader reads the notice on the official page.
+2. Reader reads the notice at that Source.
 3. Use case continues at step 5.
 
 ### A2: No Sign Data
@@ -40,7 +40,7 @@
 **Flow:**
 
 1. System shows `UNKNOWN` for every direction and keeps showing the other Notices.
-2. Reader checks the official page.
+2. Reader checks Caltrans' own road information.
 3. Use case ends.
 
 ## Postconditions

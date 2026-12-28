@@ -2,7 +2,7 @@
 
 Requirements catalog for status-feeds, derived from `docs/vision.md`. The roles are the **Operator** and the **Reader**. Domain terms follow `docs/glossary.md`.
 
-**Draft.** Nothing here is approved yet. The first candidates to cut have the priority Low; `docs/review.md` says what each cut would remove.
+**Draft.** Nothing here is approved yet. A requirement with the status Rejected was cut by the Operator; its row stays so that its number is never used again. `docs/decisions.md` says why.
 
 Every number that status-feeds itself chooses is a setting with a default and a range. Only numbers set by an outside party are fixed, and each names its source.
 
@@ -30,20 +30,20 @@ Every number that status-feeds itself chooses is a setting with a default and a 
 | FR-018 | Say Who Decided | As a Reader, I want the Output to say whether its Status Word came from Fact Rules or from the Language Model, and who wrote its text, so that I know how far to trust it. | High | Open |
 | FR-019 | Publish Without the Language Model | As a Reader, I want a Feed to publish Plain Text, and the Status Word its Fact Rules give or else `UNKNOWN`, when the Language Model has no Key, fails or has reached a limit so that I still get what is known. | High | Open |
 | FR-020 | No Text for Old Facts | As a Reader, I want text that was written before the facts of a Feed changed to be replaced at once so that the summary never contradicts the Status Word. | High | Open |
-| FR-021 | Show Disagreement | As a Reader, I want the Output to say so when its Sources contradict each other so that I can check for myself. | Low | Open |
+| FR-021 | Show Disagreement | As a Reader, I want the Output to say so when its Sources contradict each other so that I can check for myself. | Low | Rejected |
 | FR-022 | Read a Feed by Web Address | As a Reader, I want the latest Output of a Feed at a fixed Feed Address, readable by any Reader App without signing in, so that I can see it wherever I like. | High | Open |
 | FR-023 | Same Common Fields Everywhere | As a Reader, I want every Output to have the same Common Fields (name, Status Word, headline, summary, who decided and wrote them, Data Time, age, Stale mark and Sources) so that one widget design can show any Feed. | High | Open |
 | FR-024 | Show the Age of the Data | As a Reader, I want the age of an Output and its Stale mark to be worked out at the moment I read it, against a Stale Limit the Operator sets per Feed (4 Run Intervals by default, 5 minutes to 7 days), so that a Feed that stopped working never looks fresh. | High | Open |
 | FR-025 | Show Which Sources Worked | As a Reader, I want the Output to list each Source with whether it answered and how old its Notices are so that I can see what the status is missing. | Medium | Open |
-| FR-026 | Point to the Official Source | As a Reader, I want the Output to carry the address of the page the Operator names as official for the topic so that I can check before I rely on it. | Low | Open |
+| FR-026 | Point to the Official Source | As a Reader, I want the Output to carry the address of the page the Operator names as official for the topic so that I can check before I rely on it. | Low | Rejected |
 | FR-027 | Bridge a Short Outage | As a Reader, I want the last good Notices of a Source that stops answering to stay in use, with their old time, for the Keep Time (60 minutes by default, 0 to 24 hours) so that one missed answer does not change the status. | Medium | Open |
 | FR-028 | Contain a Failure | As an Operator, I want a failing Source or Feed to leave all other Sources and Feeds working so that one broken site does not stop the rest. | High | Open |
 | FR-029 | Ask Only When Something Changed | As an Operator, I want the Language Model to be asked only when the Notices of a Feed changed, at once for changed facts and otherwise after the Model Pause (15 minutes by default, 5 minutes to 24 hours), so that quiet days cost almost nothing. | High | Open |
 | FR-030 | Daily Limit on the Language Model | As an Operator, I want a daily limit per Feed on questions to the Language Model (20 by default, 0 to 500) so that a mistake in one Feed cannot use up the month's money. | High | Open |
-| FR-031 | Daily Limit on Paid Posts | As an Operator, I want a daily limit on the posts an Installation reads from X (25 by default, 0 to 1,000) so that a talkative account cannot run up a bill. | High | Open |
+| FR-031 | Daily Limit on Paid Posts | As an Operator, I want a daily limit on the posts an Installation reads from X (25 by default, 0 to 1,000) so that a talkative account cannot run up a bill. | Medium | Open |
 | FR-032 | Monthly Spending Limit | As an Operator, I want all paid use to stop for the rest of the month when the Monthly Spending Limit is reached (5 US dollars by default, 0 to 100) so that I know the most an Installation can cost me. | High | Open |
-| FR-033 | Show Spending | As an Operator, I want to see what each Feed has spent this month so that I can shorten a Prompt, slow a Feed or choose another Language Model. | Low | Open |
-| FR-034 | List the Feeds | As a Reader, I want a list of the Feeds an Installation publishes, with their Feed Addresses, so that I can find what I can show. | Low | Open |
+| FR-033 | Show Spending | As an Operator, I want to see what each Feed has spent this month so that I can shorten a Prompt, slow a Feed or choose another Language Model. | Low | Rejected |
+| FR-034 | List the Feeds | As a Reader, I want a list of the Feeds an Installation publishes, with their Feed Addresses, so that I can find what I can show. | Low | Rejected |
 | FR-035 | Private Feeds | As an Operator, I want Private Feeds so that I can watch a topic that is nobody else's business. | Low | Deferred |
 | FR-036 | Tahoe Roads per Direction | As a Reader, I want Tahoe Roads to show, for I-80 over Donner Summit and US-50 over Echo Summit and for each direction, whether the road is open, under chain control, held or closed, and between which places, so that I can decide when and which way to drive. | High | Open |
 | FR-037 | Tahoe Roads Facts From Caltrans' Signs | As a Reader, I want the chain levels, holds and closures of Tahoe Roads to come from Caltrans' chain control sign data through Fact Rules so that they are the official ones. | High | Open |

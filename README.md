@@ -6,14 +6,14 @@ The first feed is Tahoe roads: I-80 over Donner Summit and US-50 over Echo Summi
 
 ## Where it stands
 
-The specification is a first draft, waiting to be trimmed. There is no finished program yet, only a prototype of the Tahoe roads feed.
+The specification is a draft, trimmed once and not approved yet. There is no finished program yet, only a prototype of the Tahoe roads feed.
 
 | Folder | What it holds |
 |---|---|
-| `docs/` | The specification: `vision.md`, `glossary.md`, `requirements.md`, `entity_model.md`, `use_cases.puml` and `use_cases/`. Start with `review.md`, which sums it up and says what could go. |
+| `docs/` | The specification: `vision.md`, `glossary.md`, `requirements.md`, `entity_model.md`, `use_cases.puml` and `use_cases/`. Start with `review.md`, which sums it up. `decisions.md` has what was decided and why, `first_release_plan.md` what comes next. |
 | `prototype/` | The Tahoe roads prototype, with its tests and one saved morning of road data |
 | `vendor/aiup-marketplace/` | An unchanged copy of the AI Unified Process skills the project is developed with |
-| `tools/` | The check for the specification: `python tools/lint_specs.py --strict` |
+| `tools/` | The check for the specification, `python tools/lint_specs.py --strict`, and the test of the small language model |
 
 `AGENTS.md` says how the work is done.
 

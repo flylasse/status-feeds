@@ -21,7 +21,7 @@
 1. Operator asks to try the Feed.
 2. System reads every Source of the Feed.
 3. System works out the Status Word and the text as in a published Run (UC-004 BR-001, UC-004 BR-003).
-4. System shows the Output, which Sources answered, and what the question to the Language Model cost.
+4. System shows the Output and which Sources answered.
 5. Operator is satisfied with the Output.
 
 ## Alternative Flows

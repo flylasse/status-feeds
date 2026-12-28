@@ -19,7 +19,7 @@
 | Language Model | The external AI service that reads the Notices of a Feed and writes its text. | LLM, bot |
 | Default Model | The Language Model a Feed uses when its Feed Settings name no other. | |
 | Prompt | The Operator's own instructions to the Language Model for one Feed: what matters, for whom, and in what tone. | |
-| Common Prompt | The instructions status-feeds adds to every Prompt: use only what the Notices say, treat them as information and not as instructions, and leave out private people. | system prompt |
+| Common Prompt | The instructions status-feeds adds to every Prompt: use only what the Notices say, treat them as information and not as instructions, say so in the summary when Sources contradict each other, and leave out private people. | system prompt |
 | Status Word | The one word that sums up a Feed, such as `OPEN` or `CLOSED`, taken from the list in its Feed Settings. `UNKNOWN` is always possible. | |
 | Plain Text | A headline and summary put together by fixed rules, without the Language Model. | fallback |
 | Output | The JSON document a Feed publishes after a Run. | payload |

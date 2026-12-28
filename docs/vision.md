@@ -8,6 +8,8 @@ status-feeds does that reading. It is a status monitor for any topic: the Operat
 
 It is not built around one topic. A Feed about mountain roads and a Feed about earthquakes differ only in their Feed Settings. The first Feed is Tahoe Roads: I-80 over Donner Summit and US-50 over Echo Summit, in both directions.
 
+It was checked on December 27, 2026 whether something like this can already be bought. For the Tahoe roads alone a free app comes close; for any topic there are parts but no finished product. `docs/decisions.md` has the comparison.
+
 ## Target users
 
 - **The Operator** runs one Installation of status-feeds, defines its Feeds and pays for it. The Operator can edit a settings file and is comfortable with a developer's tools. Anyone can become an Operator by running their own copy of the public repository.
@@ -44,13 +46,14 @@ It is not built around one topic. A Feed about mountain roads and a Feed about e
 - Accounts for several Operators in one Installation, or a hosted service that others sign up for.
 - Sources that need a person to sign in, or that forbid automated reading.
 - Private Feeds in the first release. See FR-035.
+- An overview of spending, a public list of Feeds, a separate field for Sources that contradict each other, and a link to an official page in the Output. All four were cut on December 28, 2026.
 
 ## Constraints
 
 - **Always on.** Feeds run while the Operator's computer and phone are off.
 - **Other people's data.** Sources change their layout, go down and lag behind reality. What a Notice says is information, never an instruction to status-feeds or to the Language Model.
 - **X costs money.** Posts on X can be read by a program only through X's paid interface, so no Feed may depend on X alone for a fact.
-- **Not a safety service.** A Feed sums up public notices. It does not replace the official Source, and it says where that Source is.
+- **Not a safety service.** A Feed sums up public notices. It does not replace the official Source, and the Output names the Sources it used.
 - **Specification first.** status-feeds is developed with the AI Unified Process. The specification in `docs/` is the source of truth. The code in `prototype/` is evidence of what works, not a template.
 
 ## Success measures
