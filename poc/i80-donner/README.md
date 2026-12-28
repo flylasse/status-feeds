@@ -46,13 +46,20 @@ npm test                                    # unit + replay tests
 npm run sample                              # offline Dec 28, 2026 Blizzard Warning card preview
 npm run once -- --card                      # live fetch, compact card preview (alias: --widget)
 npm run once -- --state .state.json --card  # live fetch keeping 48h state transitions
+npm run compare                             # compare Gemini and Proton Lumo on saved sample
 npm run serve                               # http://localhost:8787/ preview + /i80-donner JSON
 ```
 
-Optional environment variables:
+Optional environment variables (direct single-provider selection; no fallback chain in the POC):
 
-- `ANTHROPIC_API_KEY` — enables LLM rewriting (default `claude-haiku-5-5`). Without it, deterministic `rules` text runs at $0.
+- `LLM_PROVIDER` — `lumo`, `gemini`, `openai`, `anthropic`, or `none` (also via `--llm <name>` and `--model <id>`). When unset, picks whichever single key is present.
+- `LUMO_API_KEY` — Proton Lumo API (`https://lumo-api.proton.me/v1`, default `lumo-lite`, prompt-JSON mode).
+- `GEMINI_API_KEY` — Google Gemini OpenAI-compatible API (`https://generativelanguage.googleapis.com/v1beta/openai`, default `gemini-3.5-flash-lite`, `json_schema` mode).
+- `OPENAI_API_KEY` — OpenAI API (default `gpt-5-mini`).
+- `ANTHROPIC_API_KEY` — Anthropic Claude API (default `claude-haiku-5-5`).
 - `X_BEARER_TOKEN` — enables the optional combined X v2 query (`X_MAX_POSTS_PER_DAY=25`, `X_CHECK_INTERVAL_MINUTES=30`).
+
+Without any LLM key, deterministic `rules` text runs at $0.
 
 ## Output Fields
 

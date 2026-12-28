@@ -1,6 +1,6 @@
 // Orchestrates one Run of the I-80 Donner Pass POC and computes view-time staleness.
 import { readSettings, SOURCES, WORST_FIRST } from "./config.js";
-import { askClaude } from "./claude.js";
+import { askLlm, resolveLlm } from "./llm.js";
 import { buildStateChanges } from "./history.js";
 import { getJson, getText } from "./http.js";
 import { buildOutlook } from "./outlook.js";
@@ -182,6 +182,7 @@ export async function run({ env = {}, previous = null, now = new Date() } = {}) 
     headline: text.headline,
     summary: text.summary,
     text_written_by: text.by,
+    text_model: text.model ?? null,
     commentary: {
       now: text.commentary_now,
       past_48h: text.commentary_past_48h,
@@ -276,7 +277,15 @@ async function writeText({ env, settings, state, facts, majorKey, minorKey, now,
   };
   const plain = plainText(extra);
 
-  if (!env.ANTHROPIC_API_KEY) return { text: plain, claude };
+  let llm;
+  try {
+    llm = resolveLlm(env);
+  } catch (error) {
+    claude.error = error.message;
+    console.warn(`LLM config rejected: ${error.message}`);
+    return { text: plain, claude };
+  }
+  if (!llm) return { text: plain, claude };
 
   const sameFacts = claude.text && claude.major === majorKey;
   const waited = claude.asked_at ? minutesBetween(claude.asked_at, now) : Infinity;
@@ -293,10 +302,8 @@ async function writeText({ env, settings, state, facts, majorKey, minorKey, now,
       minor: minorKey,
     });
     try {
-      const { answer, usage } = await askClaude({
-        apiKey: env.ANTHROPIC_API_KEY,
-        model: settings.claudeModel,
-        baseURL: env.ANTHROPIC_BASE_URL,
+      const { answer, usage } = await askLlm({
+        ...llm,
         system: SYSTEM,
         schema: SCHEMA,
         input: JSON.stringify(facts),
@@ -306,7 +313,7 @@ async function writeText({ env, settings, state, facts, majorKey, minorKey, now,
       if (err) throw new Error(err);
       Object.assign(claude, {
         major: majorKey,
-        text: { ...answer, by: "language_model" },
+        text: { ...answer, by: "language_model", model: `${llm.provider}/${llm.model}` },
         usage,
         error: null,
       });

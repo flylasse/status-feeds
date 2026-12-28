@@ -11,6 +11,7 @@
     "test": "node --test \"test/*.test.js\"",
     "once": "node scripts/run-once.js",
     "sample": "node scripts/run-once.js --sample samples/2026-12-28 --card",
+    "compare": "node scripts/compare-llms.js",
     "serve": "node src/server.js"
   }
 }

@@ -21,6 +21,8 @@ const hasFlag = (flag) => args.includes(flag);
 const sampleDir = flagVal("--sample");
 const saveSampleDir = flagVal("--save-sample");
 const statePath = flagVal("--state");
+const llmProvider = flagVal("--llm");
+const llmModel = flagVal("--model");
 const asCard = hasFlag("--card") || hasFlag("--widget");
 
 function createSampleFetch(dir) {
@@ -41,8 +43,12 @@ function createSampleFetch(dir) {
     ["JSONDataServlet", "cdec.json"],
   ];
 
-  return async (input) => {
+  const realFetch = globalThis.fetch;
+  return async (input, init) => {
     const url = String(input?.url ?? input);
+    if (llmProvider && (url.includes("/chat/completions") || url.includes("/v1/messages"))) {
+      return realFetch(input, init);
+    }
     const match = map.find(([needle]) => url.includes(needle));
     if (!match) return new Response("not in sample", { status: 404 });
     const file = path.join(dir, match[1]);
@@ -145,7 +151,8 @@ function printWidget(out) {
     if (line) console.log(`│ ${line}`.padEnd(65) + "│");
   }
   console.log("├────────────────────────────────────────────────────────────────┤");
-  console.log(`│ Text: ${out.text_written_by} | Risk: ${out.outlook.overall_risk}`.padEnd(65) + "│");
+  const modelLabel = out.text_model ? ` (${out.text_model})` : "";
+  console.log(`│ Text: ${out.text_written_by}${modelLabel} | Risk: ${out.outlook.overall_risk}`.slice(0, 64).padEnd(65) + "│");
   console.log("└────────────────────────────────────────────────────────────────┘");
   const bad = out.sources.filter((s) => !s.ok);
   if (bad.length) {
@@ -172,7 +179,15 @@ const previous =
     ? JSON.parse(fs.readFileSync(statePath, "utf8"))
     : null;
 
-const env = sampleDir ? {} : process.env;
+const env = sampleDir
+  ? (llmProvider
+    ? { ...process.env, LLM_PROVIDER: llmProvider, ...(llmModel && { LLM_MODEL: llmModel }), X_BEARER_TOKEN: "" }
+    : {})
+  : {
+      ...process.env,
+      ...(llmProvider && { LLM_PROVIDER: llmProvider }),
+      ...(llmModel && { LLM_MODEL: llmModel }),
+    };
 const settings = readSettings(env);
 const record = await run({ env, previous, now });
 
