@@ -1,0 +1,16 @@
+{
+  "name": "i80-donner-poc",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Standalone zero-dependency proof of concept for I-80 over Donner Pass (past 1-2d, current Caltrans/CHP, next-few-days outlook) formatted for an Android home-screen widget.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "once": "node scripts/run-once.js",
+    "sample": "node scripts/run-once.js --sample samples/2026-12-28 --widget",
+    "serve": "node src/server.js"
+  }
+}

@@ -1,0 +1,55 @@
+<?xml version="1.0" ?>
+<State><Center ID = "SAHB">
+<Dispatch ID = "TKCC">
+<Log ID = "261228TK0072">
+			<LogTime>"Dec 28 2026  1:39PM"</LogTime>
+			<LogType>"1125-Traffic Hazard"</LogType>
+			<Location>"I80 W / Kingvale Ofr"</Location>
+			<LocationDesc>"WB JEO"</LocationDesc>
+			<Area>"Gold Run"</Area>
+			<ThomasBrothers>""</ThomasBrothers>
+			<LATLON>"39315282:120441787"</LATLON>
+			<LogDetails>
+		
+		<details>
+			<DetailTime>"Dec 28 2026  1:40PM"</DetailTime>
+			<IncidentDetail>"[1] SEMI IN THE #2 LN "</IncidentDetail>
+		</details></LogDetails></Log>
+<Log ID = "261227TK0177">
+			<LogTime>"Dec 27 2026 10:15PM"</LogTime>
+			<LogType>"CHAINS-Chain Control"</LogType>
+			<Location>"10475 Pioneer Trl"</Location>
+			<LocationDesc>""</LocationDesc>
+			<Area>"Truckee"</Area>
+			<ThomasBrothers>""</ThomasBrothers>
+			<LATLON>"39338241:120174906"</LATLON>
+			<LogDetails>
+		<details>
+			<DetailTime>"Dec 27 2026 10:18PM"</DetailTime>
+			<IncidentDetail>"[4] ^89WS/EMERALD BAY RD    CLOSED GATES CLOSED"</IncidentDetail>
+		</details>
+		<details>
+			<DetailTime>"Dec 27 2026 10:17PM"</DetailTime>
+			<IncidentDetail>"[3] ^89S R2 OLYMPIC VALLEY TO BLISS STATE PARK "</IncidentDetail>
+		</details>
+		<details>
+			<DetailTime>"Dec 27 2026 10:17PM"</DetailTime>
+			<IncidentDetail>"[2] ^89S R1 W RIVER RD TO OLYMPIC VALLEY "</IncidentDetail>
+		</details>
+		<details>
+			<DetailTime>"Dec 27 2026 10:17PM"</DetailTime>
+			<IncidentDetail>"[1] ^89N R2 SIERRAVILLE TO SATELY "</IncidentDetail>
+		</details></LogDetails></Log>
+</Dispatch>
+<Dispatch ID = "SACC">
+<Log ID = "261228SA0388">
+			<LogTime>"Dec 28 2026 12:03PM"</LogTime>
+			<LogType>"MZP-Assist CT with Maintenance"</LogType>
+			<Location>"I80 E / Applegate Exit"</Location>
+			<LocationDesc>"EB 80 AT APPLEGATE EXIT"</LocationDesc>
+			<Area>"Auburn"</Area>
+			<ThomasBrothers>""</ThomasBrothers>
+			<LATLON>"39003792:120993359"</LATLON>
+			<LogDetails><details/></LogDetails></Log>
+</Dispatch>
+</Center></State>

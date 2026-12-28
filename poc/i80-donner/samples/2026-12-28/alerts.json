@@ -1,0 +1,377 @@
+{
+    "@context": [
+        "https://geojson.org/geojson-ld/geojson-context.jsonld",
+        {
+            "@version": "1.1",
+            "wx": "https://api.weather.gov/ontology#",
+            "@vocab": "https://api.weather.gov/ontology#"
+        }
+    ],
+    "type": "FeatureCollection",
+    "features": [
+        {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a0fb8cf837a9290dcbbe50cd77709c09503c7227.001.3",
+            "type": "Feature",
+            "geometry": null,
+            "properties": {
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a0fb8cf837a9290dcbbe50cd77709c09503c7227.001.3",
+                "@type": "wx:Alert",
+                "id": "urn:oid:2.49.0.1.840.0.a0fb8cf837a9290dcbbe50cd77709c09503c7227.001.3",
+                "areaDesc": "Sierra Nevada of Sierra-Nevada-Placer Counties Above 5000 ft Including Interstate 80; Sierra Nevada of El Dorado-Amador-Northern Alpine Counties Above 5000 ft Including Highway 50; Sierra Nevada of Calaveras-Tuolumne-Southern Alpine Counties Above 5000 ft",
+                "geocode": {
+                    "SAME": [
+                        "006091",
+                        "006057",
+                        "006061",
+                        "006017",
+                        "006005",
+                        "006003",
+                        "006009",
+                        "006109"
+                    ],
+                    "UGC": [
+                        "CAZ133",
+                        "CAZ136",
+                        "CAZ139"
+                    ]
+                },
+                "affectedZones": [
+                    "https://api.weather.gov/zones/forecast/CAZ133",
+                    "https://api.weather.gov/zones/forecast/CAZ136",
+                    "https://api.weather.gov/zones/forecast/CAZ139"
+                ],
+                "references": [
+                    {
+                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8550788df3e09e41ae0d4d366ae69c9548af0be1.002.1",
+                        "identifier": "urn:oid:2.49.0.1.840.0.8550788df3e09e41ae0d4d366ae69c9548af0be1.002.1",
+                        "sender": "w-nws.webmaster@noaa.gov",
+                        "sent": "2026-12-27T11:06:00-08:00"
+                    }
+                ],
+                "sent": "2026-12-28T10:21:00-08:00",
+                "effective": "2026-12-28T10:21:00-08:00",
+                "onset": "2026-12-28T10:21:00-08:00",
+                "expires": "2026-12-29T16:15:00-08:00",
+                "ends": "2026-12-29T04:00:00-08:00",
+                "status": "Actual",
+                "messageType": "Update",
+                "category": "Met",
+                "severity": "Moderate",
+                "certainty": "Likely",
+                "urgency": "Expected",
+                "event": "Winter Weather Advisory",
+                "sender": "w-nws.webmaster@noaa.gov",
+                "senderName": "NWS Sacramento CA",
+                "headline": "Winter Weather Advisory issued December 28 at 10:21AM PST until December 29 at 4:00AM PST by NWS Sacramento CA",
+                "description": "* WHAT...For the Winter Weather Advisory, snow expected. Total snow\naccumulations up to 12 inches. Winds gusting as high as 45 mph. For\nthe Blizzard Warning, heavy snow expected with near zero\nvisibility. Total snow accumulations 2 to 5 feet between 5000 to\n7000 feet, 6 to 9 feet above 7000 feet. Locally 10 to 11 feet of\nsnow along the Sierra Crest at the highest peaks. Accumulations up\nto 8 inches down to 4000 feet. Wind gusts as high as 75 mph.\n\n* WHERE...Northern Sierra above 5000 feet\n\n* WHEN...For the Winter Weather Advisory, until 4 AM PST Tuesday. For\nthe Blizzard Warning, from 4 AM Tuesday to 4 AM PST Saturday.\n\n* IMPACTS...Travel could be very difficult today into Tuesday\nmorning, with extremely difficult to impossible travel Tuesday\nthrough Saturday morning. Very strong winds combined with high\nsnowfall rates create significant reductions to visibility to near\nzero.\n\n\n* ADDITIONAL DETAILS...A weak system will bring moderate mountain\nsnowfall today through tonight. Significant mountain snow is\nexpected from Tuesday through Saturday morning. Snow levels above\n4000-5000 feet Tuesday, rising to above 5000 feet Tuesday\nnight/Wednesday morning. Periods of snowfall rates 1 to 2 inches\nper hour, with locally higher rates. Strongest winds expected on\nTuesday afternoon through Wednesday afternoon. Strong winds\ncombined with falling snow and high snowfall rates creates near\nzero visibility and dangerous travel conditions. Travel is highly\ndiscouraged during this time.",
+                "instruction": "Check the latest road conditions from Caltrans online at\nquickmap.dot.ca.gov or dial 5 1 1.",
+                "response": "Execute",
+                "note": null,
+                "parameters": {
+                    "AWIPSidentifier": [
+                        "WSWSTO"
+                    ],
+                    "WMOidentifier": [
+                        "WWUS46 KSTO 281821"
+                    ],
+                    "NWSheadline": [
+                        "BLIZZARD WARNING IN EFFECT FROM 4 AM TUESDAY TO 4 AM PST SATURDAY... ...WINTER WEATHER ADVISORY REMAINS IN EFFECT UNTIL 4 AM PST TUESDAY"
+                    ],
+                    "BLOCKCHANNEL": [
+                        "EAS",
+                        "NWEM",
+                        "CMAS"
+                    ],
+                    "VTEC": [
+                        "/O.CON.KSTO.WW.Y.0007.000000T0000Z-261229T1200Z/"
+                    ],
+                    "eventEndingTime": [
+                        "2026-12-29T04:00:00-08:00"
+                    ]
+                },
+                "scope": "Public",
+                "code": "IPAWSv1.0",
+                "language": "en-US",
+                "web": "http://www.weather.gov",
+                "eventCode": {
+                    "SAME": [
+                        "NWS"
+                    ],
+                    "NationalWeatherService": [
+                        "WWY"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a0fb8cf837a9290dcbbe50cd77709c09503c7227.001.2",
+            "type": "Feature",
+            "geometry": null,
+            "properties": {
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a0fb8cf837a9290dcbbe50cd77709c09503c7227.001.2",
+                "@type": "wx:Alert",
+                "id": "urn:oid:2.49.0.1.840.0.a0fb8cf837a9290dcbbe50cd77709c09503c7227.001.2",
+                "areaDesc": "Sierra Nevada of Sierra-Nevada-Placer Counties Above 5000 ft Including Interstate 80; Sierra Nevada of El Dorado-Amador-Northern Alpine Counties Above 5000 ft Including Highway 50; Sierra Nevada of Calaveras-Tuolumne-Southern Alpine Counties Above 5000 ft",
+                "geocode": {
+                    "SAME": [
+                        "006091",
+                        "006057",
+                        "006061",
+                        "006017",
+                        "006005",
+                        "006003",
+                        "006009",
+                        "006109"
+                    ],
+                    "UGC": [
+                        "CAZ133",
+                        "CAZ136",
+                        "CAZ139"
+                    ]
+                },
+                "affectedZones": [
+                    "https://api.weather.gov/zones/forecast/CAZ133",
+                    "https://api.weather.gov/zones/forecast/CAZ136",
+                    "https://api.weather.gov/zones/forecast/CAZ139"
+                ],
+                "references": [],
+                "sent": "2026-12-28T10:21:00-08:00",
+                "effective": "2026-12-28T10:21:00-08:00",
+                "onset": "2026-12-29T04:00:00-08:00",
+                "expires": "2026-12-29T16:15:00-08:00",
+                "ends": "2027-01-02T04:00:00-08:00",
+                "status": "Actual",
+                "messageType": "Alert",
+                "category": "Met",
+                "severity": "Extreme",
+                "certainty": "Likely",
+                "urgency": "Expected",
+                "event": "Blizzard Warning",
+                "sender": "w-nws.webmaster@noaa.gov",
+                "senderName": "NWS Sacramento CA",
+                "headline": "Blizzard Warning issued December 28 at 10:21AM PST until January 2 at 4:00AM PST by NWS Sacramento CA",
+                "description": "* WHAT...For the Winter Weather Advisory, snow expected. Total snow\naccumulations up to 12 inches. Winds gusting as high as 45 mph. For\nthe Blizzard Warning, heavy snow expected with near zero\nvisibility. Total snow accumulations 2 to 5 feet between 5000 to\n7000 feet, 6 to 9 feet above 7000 feet. Locally 10 to 11 feet of\nsnow along the Sierra Crest at the highest peaks. Accumulations up\nto 8 inches down to 4000 feet. Wind gusts as high as 75 mph.\n\n* WHERE...Northern Sierra above 5000 feet\n\n* WHEN...For the Winter Weather Advisory, until 4 AM PST Tuesday. For\nthe Blizzard Warning, from 4 AM Tuesday to 4 AM PST Saturday.\n\n* IMPACTS...Travel could be very difficult today into Tuesday\nmorning, with extremely difficult to impossible travel Tuesday\nthrough Saturday morning. Very strong winds combined with high\nsnowfall rates create significant reductions to visibility to near\nzero.\n\n\n* ADDITIONAL DETAILS...A weak system will bring moderate mountain\nsnowfall today through tonight. Significant mountain snow is\nexpected from Tuesday through Saturday morning. Snow levels above\n4000-5000 feet Tuesday, rising to above 5000 feet Tuesday\nnight/Wednesday morning. Periods of snowfall rates 1 to 2 inches\nper hour, with locally higher rates. Strongest winds expected on\nTuesday afternoon through Wednesday afternoon. Strong winds\ncombined with falling snow and high snowfall rates creates near\nzero visibility and dangerous travel conditions. Travel is highly\ndiscouraged during this time.",
+                "instruction": "Check the latest road conditions from Caltrans online at\nquickmap.dot.ca.gov or dial 5 1 1.",
+                "response": "Prepare",
+                "note": null,
+                "parameters": {
+                    "AWIPSidentifier": [
+                        "WSWSTO"
+                    ],
+                    "WMOidentifier": [
+                        "WWUS46 KSTO 281821"
+                    ],
+                    "NWSheadline": [
+                        "BLIZZARD WARNING IN EFFECT FROM 4 AM TUESDAY TO 4 AM PST SATURDAY... ...WINTER WEATHER ADVISORY REMAINS IN EFFECT UNTIL 4 AM PST TUESDAY"
+                    ],
+                    "BLOCKCHANNEL": [
+                        "EAS",
+                        "NWEM",
+                        "CMAS"
+                    ],
+                    "EAS-ORG": [
+                        "WXR"
+                    ],
+                    "VTEC": [
+                        "/O.NEW.KSTO.BZ.W.0001.261229T1200Z-270102T1200Z/"
+                    ],
+                    "eventEndingTime": [
+                        "2027-01-02T04:00:00-08:00"
+                    ]
+                },
+                "scope": "Public",
+                "code": "IPAWSv1.0",
+                "language": "en-US",
+                "web": "http://www.weather.gov",
+                "eventCode": {
+                    "SAME": [
+                        "BZW"
+                    ],
+                    "NationalWeatherService": [
+                        "BZW"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f80cafeec675eab07d6c3ecb97c8b3fcb2750af4.001.2",
+            "type": "Feature",
+            "geometry": null,
+            "properties": {
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f80cafeec675eab07d6c3ecb97c8b3fcb2750af4.001.2",
+                "@type": "wx:Alert",
+                "id": "urn:oid:2.49.0.1.840.0.f80cafeec675eab07d6c3ecb97c8b3fcb2750af4.001.2",
+                "areaDesc": "Greater Lake Tahoe Area; Greater Lake Tahoe Area",
+                "geocode": {
+                    "SAME": [
+                        "006003",
+                        "006017",
+                        "006057",
+                        "006061",
+                        "032005",
+                        "032031",
+                        "032510"
+                    ],
+                    "UGC": [
+                        "CAZ072",
+                        "NVZ002"
+                    ]
+                },
+                "affectedZones": [
+                    "https://api.weather.gov/zones/forecast/CAZ072",
+                    "https://api.weather.gov/zones/forecast/NVZ002"
+                ],
+                "references": [],
+                "sent": "2026-12-28T10:13:00-08:00",
+                "effective": "2026-12-28T10:13:00-08:00",
+                "onset": "2026-12-29T10:00:00-08:00",
+                "expires": "2026-12-29T10:15:00-08:00",
+                "ends": "2027-01-02T04:00:00-08:00",
+                "status": "Actual",
+                "messageType": "Alert",
+                "category": "Met",
+                "severity": "Extreme",
+                "certainty": "Likely",
+                "urgency": "Expected",
+                "event": "Blizzard Warning",
+                "sender": "w-nws.webmaster@noaa.gov",
+                "senderName": "NWS Reno NV",
+                "headline": "Blizzard Warning issued December 28 at 10:13AM PST until January 2 at 4:00AM PST by NWS Reno NV",
+                "description": "...A VERY IMPACTFUL SERIES OF ATMOSPHERIC RIVERS WILL BRING\nWIDESPREAD IMPACTS DUE TO HEAVY, WET SNOW AND STRONG WINDS...\n\n* CHANGES...Winter Storm Watch upgraded to a Blizzard Warning. Winter\nWeather Advisory snowfall amounts have decreased.\n\n* WHAT...For the Winter Weather Advisory, snow. Snow accumulations up\nto 3 inches below 7000 ft, with 4 to 6 inches above 7000 ft.\nSouthwest winds gusting 30 to 40 mph with ridgetop gusts over 70\nmph. Wave heights of 2 to 4 feet on Lake Tahoe. For the Blizzard\nWarning, blizzard conditions with heavy, wet snow. Snow\naccumulations of 2 to 5 feet below 7000 ft, with 6 to 9 feet above\n7000 ft, locally up to 10 feet along the highest peaks. Winds\ngusting 45 to 55 mph with ridgetop gusts over 100 mph. Wave heights\nof 3 to 5 feet on Lake Tahoe. Visibilities will be near zero at\ntimes.\n\n* WHERE...Greater Lake Tahoe Area.\n\n* WHEN...For the Winter Weather Advisory, from 4 PM this afternoon to\n4 AM PST Tuesday. For the Blizzard Warning, from 10 AM Tuesday to 4\nAM PST Saturday.\n\n* IMPACTS...Travel will be very difficult, if not impossible. The\nhazardous conditions will impact AM and PM commutes as well as\nholiday travel. Prepare to remain where you are for several days.\nVery strong winds could cause extensive damage to trees and power\nlines, and produce whiteout conditions with visibilities near zero\nat times.\n\n* ADDITIONAL DETAILS...Heaviest snowfall expected Wednesday, with\nsnowfall rates of 3 to 4 inches per hour at times. Thundersnow may\nproduce locally higher snowfall rates and very low visibilities.\nWhere you are by Tuesday evening is where you will stay for the new\nyear. Stock up on food and water, and gather layers in case of\npower outages due to snow-loaded powerlines.",
+                "instruction": "This is a life threatening situation. Do not attempt to travel! Road\ncrews and first responders may not be able to rescue you. Stay\nindoors until the snow and wind subside. Even a short walk could be\ndeadly if you become disoriented. The latest road conditions for the\nstate you are calling from can be obtained by calling 5 1 1.",
+                "response": "Prepare",
+                "note": null,
+                "parameters": {
+                    "AWIPSidentifier": [
+                        "WSWREV"
+                    ],
+                    "WMOidentifier": [
+                        "WWUS45 KREV 281813"
+                    ],
+                    "NWSheadline": [
+                        "BLIZZARD WARNING IN EFFECT FROM 10 AM TUESDAY TO 4 AM PST SATURDAY... ...WINTER WEATHER ADVISORY REMAINS IN EFFECT FROM 4 PM THIS AFTERNOON TO 4 AM PST TUESDAY"
+                    ],
+                    "BLOCKCHANNEL": [
+                        "EAS",
+                        "NWEM",
+                        "CMAS"
+                    ],
+                    "EAS-ORG": [
+                        "WXR"
+                    ],
+                    "VTEC": [
+                        "/O.NEW.KREV.BZ.W.0001.261229T1800Z-270102T1200Z/"
+                    ],
+                    "eventEndingTime": [
+                        "2027-01-02T04:00:00-08:00"
+                    ]
+                },
+                "scope": "Public",
+                "code": "IPAWSv1.0",
+                "language": "en-US",
+                "web": "http://www.weather.gov",
+                "eventCode": {
+                    "SAME": [
+                        "BZW"
+                    ],
+                    "NationalWeatherService": [
+                        "BZW"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f80cafeec675eab07d6c3ecb97c8b3fcb2750af4.001.3",
+            "type": "Feature",
+            "geometry": null,
+            "properties": {
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f80cafeec675eab07d6c3ecb97c8b3fcb2750af4.001.3",
+                "@type": "wx:Alert",
+                "id": "urn:oid:2.49.0.1.840.0.f80cafeec675eab07d6c3ecb97c8b3fcb2750af4.001.3",
+                "areaDesc": "Greater Lake Tahoe Area; Greater Lake Tahoe Area",
+                "geocode": {
+                    "SAME": [
+                        "006003",
+                        "006017",
+                        "006057",
+                        "006061",
+                        "032005",
+                        "032031",
+                        "032510"
+                    ],
+                    "UGC": [
+                        "CAZ072",
+                        "NVZ002"
+                    ]
+                },
+                "affectedZones": [
+                    "https://api.weather.gov/zones/forecast/CAZ072",
+                    "https://api.weather.gov/zones/forecast/NVZ002"
+                ],
+                "references": [
+                    {
+                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b8022292b1e7df18ede9d121950503ccebe526c2.001.1",
+                        "identifier": "urn:oid:2.49.0.1.840.0.b8022292b1e7df18ede9d121950503ccebe526c2.001.1",
+                        "sender": "w-nws.webmaster@noaa.gov",
+                        "sent": "2026-12-27T11:55:00-08:00"
+                    }
+                ],
+                "sent": "2026-12-28T10:13:00-08:00",
+                "effective": "2026-12-28T10:13:00-08:00",
+                "onset": "2026-12-28T16:00:00-08:00",
+                "expires": "2026-12-29T10:15:00-08:00",
+                "ends": "2026-12-29T04:00:00-08:00",
+                "status": "Actual",
+                "messageType": "Update",
+                "category": "Met",
+                "severity": "Moderate",
+                "certainty": "Likely",
+                "urgency": "Expected",
+                "event": "Winter Weather Advisory",
+                "sender": "w-nws.webmaster@noaa.gov",
+                "senderName": "NWS Reno NV",
+                "headline": "Winter Weather Advisory issued December 28 at 10:13AM PST until December 29 at 4:00AM PST by NWS Reno NV",
+                "description": "...A VERY IMPACTFUL SERIES OF ATMOSPHERIC RIVERS WILL BRING\nWIDESPREAD IMPACTS DUE TO HEAVY, WET SNOW AND STRONG WINDS...\n\n* CHANGES...Winter Storm Watch upgraded to a Blizzard Warning. Winter\nWeather Advisory snowfall amounts have decreased.\n\n* WHAT...For the Winter Weather Advisory, snow. Snow accumulations up\nto 3 inches below 7000 ft, with 4 to 6 inches above 7000 ft.\nSouthwest winds gusting 30 to 40 mph with ridgetop gusts over 70\nmph. Wave heights of 2 to 4 feet on Lake Tahoe. For the Blizzard\nWarning, blizzard conditions with heavy, wet snow. Snow\naccumulations of 2 to 5 feet below 7000 ft, with 6 to 9 feet above\n7000 ft, locally up to 10 feet along the highest peaks. Winds\ngusting 45 to 55 mph with ridgetop gusts over 100 mph. Wave heights\nof 3 to 5 feet on Lake Tahoe. Visibilities will be near zero at\ntimes.\n\n* WHERE...Greater Lake Tahoe Area.\n\n* WHEN...For the Winter Weather Advisory, from 4 PM this afternoon to\n4 AM PST Tuesday. For the Blizzard Warning, from 10 AM Tuesday to 4\nAM PST Saturday.\n\n* IMPACTS...Travel will be very difficult, if not impossible. The\nhazardous conditions will impact AM and PM commutes as well as\nholiday travel. Prepare to remain where you are for several days.\nVery strong winds could cause extensive damage to trees and power\nlines, and produce whiteout conditions with visibilities near zero\nat times.\n\n* ADDITIONAL DETAILS...Heaviest snowfall expected Wednesday, with\nsnowfall rates of 3 to 4 inches per hour at times. Thundersnow may\nproduce locally higher snowfall rates and very low visibilities.\nWhere you are by Tuesday evening is where you will stay for the new\nyear. Stock up on food and water, and gather layers in case of\npower outages due to snow-loaded powerlines.",
+                "instruction": "This is a life threatening situation. Do not attempt to travel! Road\ncrews and first responders may not be able to rescue you. Stay\nindoors until the snow and wind subside. Even a short walk could be\ndeadly if you become disoriented. The latest road conditions for the\nstate you are calling from can be obtained by calling 5 1 1.",
+                "response": "Execute",
+                "note": null,
+                "parameters": {
+                    "AWIPSidentifier": [
+                        "WSWREV"
+                    ],
+                    "WMOidentifier": [
+                        "WWUS45 KREV 281813"
+                    ],
+                    "NWSheadline": [
+                        "BLIZZARD WARNING IN EFFECT FROM 10 AM TUESDAY TO 4 AM PST SATURDAY... ...WINTER WEATHER ADVISORY REMAINS IN EFFECT FROM 4 PM THIS AFTERNOON TO 4 AM PST TUESDAY"
+                    ],
+                    "BLOCKCHANNEL": [
+                        "EAS",
+                        "NWEM",
+                        "CMAS"
+                    ],
+                    "VTEC": [
+                        "/O.CON.KREV.WW.Y.0018.261229T0000Z-261229T1200Z/"
+                    ],
+                    "eventEndingTime": [
+                        "2026-12-29T04:00:00-08:00"
+                    ]
+                },
+                "scope": "Public",
+                "code": "IPAWSv1.0",
+                "language": "en-US",
+                "web": "http://www.weather.gov",
+                "eventCode": {
+                    "SAME": [
+                        "NWS"
+                    ],
+                    "NationalWeatherService": [
+                        "WWY"
+                    ]
+                }
+            }
+        }
+    ],
+    "title": "Current watches, warnings, and advisories",
+    "updated": "2026-12-28T21:56:01+00:00"
+}
