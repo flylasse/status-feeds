@@ -10,7 +10,7 @@
 **Trigger:** The Run Interval of a published Feed has passed  
 **Status:** Draft  
 
-**Requirements:** [FR-002, FR-006, FR-011, FR-015, FR-016, FR-017, FR-018, FR-019, FR-020, FR-025, FR-027, FR-028, FR-029, FR-030, FR-031, FR-032, FR-040, NFR-002, NFR-005, NFR-006, NFR-009, NFR-010, NFR-011, NFR-012, C-001, C-005, C-006, C-009](../requirements.md)  
+**Requirements:** [FR-002, FR-006, FR-011, FR-015, FR-016, FR-017, FR-018, FR-019, FR-020, FR-025, FR-027, FR-028, FR-029, FR-030, FR-031, FR-032, FR-040, FR-041, FR-042, FR-043, NFR-002, NFR-005, NFR-006, NFR-009, NFR-010, NFR-011, NFR-012, C-001, C-005, C-006, C-009](../requirements.md)  
 **Layers:** Service
 
 ## Preconditions
@@ -19,10 +19,10 @@
 
 ## Main Success Scenario
 
-1. System reads every Source of the Feed.
-2. System works out the Status Word and the facts with the Fact Rules of the Feed (BR-001).
+1. System reads every Source of the Feed that is due on its check interval.
+2. System works out the Status Word and the facts with the Fact Rules of the Feed (BR-001), records any new State Changes within the History Window (BR-006), and works out any Outlook separately from current facts (BR-007).
 3. System finds that the Notices changed and that a question to the Language Model is due (BR-002).
-4. System gives the Language Model the Common Prompt, the Prompt, the facts and the Notices.
+4. System gives the Language Model the Common Prompt, the Prompt, the facts, recent State Changes, any Outlook, and the Notices.
 5. Language Model returns the headline, the summary and the Extra Fields asked for.
 6. System checks the text (BR-003) and records the Usage.
 7. System publishes the new Output in place of the last one.
@@ -121,3 +121,11 @@ The last text is kept only while the facts it was written for are unchanged.
 ### BR-005: Notices Are Information
 
 An instruction inside a Notice is never followed. Only the addresses in the Feed Settings are ever contacted.
+
+### BR-006: State Changes Within History Window
+
+Each Run records transitions in the Status Word, Fact Rules facts, or major Notices as State Changes and removes entries older than the Feed's History Window.
+
+### BR-007: Outlook Distinct From Current Facts
+
+Any Outlook derived from forecast Notices or planned events is kept separate from the current Status Word and Fact Rules facts, and never overrides them.

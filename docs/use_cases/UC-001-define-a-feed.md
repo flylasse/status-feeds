@@ -9,7 +9,7 @@
 **Trigger:** Operator wants to follow a topic whose Sources are known  
 **Status:** Draft  
 
-**Requirements:** [FR-001, FR-002, FR-003, FR-004, FR-005, FR-006, FR-007, FR-008, FR-009, FR-010, FR-011, FR-012, FR-040, NFR-001, NFR-007, C-002, C-005, C-006](../requirements.md)
+**Requirements:** [FR-001, FR-002, FR-003, FR-004, FR-005, FR-006, FR-007, FR-008, FR-009, FR-010, FR-011, FR-012, FR-040, FR-041, FR-043, NFR-001, NFR-007, C-002, C-005, C-006](../requirements.md)
 
 ## Preconditions
 
@@ -18,10 +18,10 @@
 ## Main Success Scenario
 
 1. Operator creates the Feed Settings with a name and a title.
-2. Operator names each Source with its Source Type, its address and the part of it that matters.
+2. Operator names each Source with its Source Type, its address or X account list, the part of it that matters, and any slower check interval.
 3. Operator writes the Prompt.
 4. Operator lists the Status Words and when each one applies.
-5. Operator adds Extra Fields, times and limits where the defaults do not fit.
+5. Operator adds Extra Fields, times, the History Window, and limits where the defaults do not fit.
 6. Operator asks status-feeds to check the Feed Settings.
 7. System checks the Feed Settings (BR-001, BR-002) and confirms that the Feed is complete.
 

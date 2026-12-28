@@ -2,7 +2,7 @@
 
 **Draft**, not approved yet. It follows `requirements.md` and `glossary.md`.
 
-The first five entities are what the Operator writes. The others are what status-feeds keeps, and it keeps only the latest: no history of Notices or Outputs.
+The first five entities are what the Operator writes. The others are what status-feeds keeps: the latest Reading and Output, plus a bounded rolling log of State Changes for each Feed's History Window (no full archive of past Outputs or raw Readings).
 
 ## Entity Relationship Diagram
 
@@ -12,6 +12,7 @@ erDiagram
     FEED ||--|{ SOURCE : "reads"
     FEED ||--|{ STATUS_WORD : "may show"
     FEED ||--o{ EXTRA_FIELD : "adds"
+    FEED ||--o{ STATE_CHANGE : "records"
     SOURCE ||--o| READING : "last gave"
     READING ||--o{ NOTICE : "contains"
     FEED ||--o| OUTPUT : "last published"
@@ -51,6 +52,7 @@ One topic that status-feeds watches, as its Feed Settings define it.
 | daily_question_limit | Most questions to the Language Model in a day, 20 by default | Integer | 10 | Not Null, Min: 0, Max: 500 |
 | headline_length | Most characters in the headline, 60 by default | Integer | 10 | Not Null, Min: 20, Max: 120 |
 | summary_length | Most characters in the summary, 280 by default | Integer | 10 | Not Null, Min: 80, Max: 1000 |
+| history_window_hours | History Window, 48 by default | Integer | 10 | Not Null, Min: 0, Max: 168 |
 
 #### Constraints
 
@@ -67,14 +69,16 @@ One public place a Feed reads.
 | feed_id | Feed that reads the Source | Long | 19 | Not Null, Foreign Key (FEED.id) |
 | name | Name shown in the Output | String | 50 | Not Null |
 | source_type | How the Source is read | String | 20 | Not Null, Values: JSON, News Feed, Web Page, X, Custom |
-| address | Web address, or the account name on X | String | 500 | Not Null |
+| address | Web address, or comma-separated account names on X | String | 500 | Not Null |
 | selection | Which part of the answer to keep | String | 1000 | Optional |
 | keep_time_minutes | Keep Time, 60 by default | Integer | 10 | Not Null, Min: 0, Max: 1440 |
 | answer_wait_seconds | How long to wait for an answer, 15 by default | Integer | 10 | Not Null, Min: 5, Max: 60 |
+| check_interval_minutes | Own check interval when slower than the Feed's Run Interval | Integer | 10 | Optional |
 
 #### Constraints
 
 - The name is unique within the Feed.
+- When set, check_interval_minutes is between 5 and 1440.
 
 ### STATUS_WORD
 
@@ -181,3 +185,20 @@ What one Feed used of a paid service on one day.
 #### Constraints
 
 - There is one row per Feed, day and service.
+
+### STATE_CHANGE
+
+One recorded transition in a Feed's Status Word, Fact Rules facts, or major Notices within its History Window.
+
+| Attribute | Description | Data Type | Length/Precision | Validation Rules |
+|---|---|---|---|---|
+| id | Unique identifier | Long | 19 | Primary Key, Sequence |
+| feed_id | Feed that recorded the change | Long | 19 | Not Null, Foreign Key (FEED.id) |
+| occurred_at | When the change was observed or reported | DateTime | - | Not Null |
+| category | Kind of change | String | 30 | Not Null, Values: Status, Fact, Warning, Source |
+| summary | Short description of what changed | String | 300 | Not Null |
+| source_name | Name of the Source that reported it | String | 50 | Optional |
+
+#### Constraints
+
+- Entries older than the Feed's History Window are removed.

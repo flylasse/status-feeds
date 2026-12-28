@@ -5,7 +5,8 @@ What happens in which order. The specification says what status-feeds is; this f
 | Step | What | Done when | State |
 |---|---|---|---|
 | 1 | Trim the draft | The Operator has said what stays, and the documents match | First cuts made December 28, 2026 |
-| 2 | Test 1: do the road sites answer a cloud host? | See below | **Open** |
+| 1b | Challenge design with I-80 Donner Pass POC (`poc/i80-donner/`) | Standalone POC runs live on direct free sources and outputs Android-widget-ready past/current/outlook JSON | Done December 28, 2026 (12/13 live sources ok, 11/11 tests pass) |
+| 2 | Test 1: do the road sites answer a cloud host? | See below | **Partial pass** (cloud VM HTTP 200; host-specific check open) |
 | 3 | Test 2: does the small model write well enough? | See below | **Open** |
 | 4 | Approve the use cases | The Operator has set each one to Approved | Open |
 | 5 | Record the stack: host, storage, language, tests | `docs/architecture/stack.md` exists | Open |
@@ -19,19 +20,18 @@ Both tests come before the approval on purpose. If test 1 fails, Tahoe Roads nee
 
 **Why:** the program has never fetched the sites itself. Some sites refuse requests that come from data centers.
 
-**What is known:** on December 27, 2026, a web browser running in a data center could open all of them: Caltrans' sign data and road pages, the highway patrol's log and the National Weather Service. That is a good sign, but a program is easier to refuse than a browser. The computer the drafts are written on can't try it, because its own network settings block these sites.
+**What is known:** on December 27, 2026, a web browser running in a data center could open all of them. On December 28, 2026, direct HTTP fetches from a Linux cloud VM returned `HTTP 200` for every official source in 0.17–1.10s: Caltrans CWWP2 (`ccStatusD03.json`, `cmsStatusD03.json`, `lcsStatusD03.json`, `rwisStatusD03.json` — note RWIS data itself is stale from `2026-05-19`), Caltrans road page (`roads.dot.ca.gov/?roadnumber=80`), CHP live XML (`media.chp.ca.gov/sa_xml/sa.xml`), NWS Sacramento & Reno alerts/forecasts/gridpoints/AFDs (`api.weather.gov`), and CDEC snow gauges (`cdec.water.ca.gov`).
 
-**How to run it:** on a cloud machine with Node 22,
+**Remaining bugs caught against live data:** the earlier prototype's CHP parser missed live `<Dispatch ID = "TKCC">` spacing and CRLF line endings, missed holds/ETOs posted inside `SLIDE`/`1183` incident logs, and only checked NWS Sacramento rather than both Sacramento and Reno. Those are fixed in `poc/i80-donner/`.
+
+**How to run the remaining host-specific check:** on the target host (Cloudflare Worker or GitHub Actions), run 3 live fetches at least an hour apart:
 
 ```
-cd prototype
-npm ci
-npm run once
+cd poc/i80-donner
+npm run once -- --widget
 ```
 
-Do it 3 times, at least an hour apart.
-
-**Pass:** in all 3 runs, every entry of `sources` except `x` says `"ok": true`, `stale` is `false`, and the road facts match Caltrans' own page at that moment.
+**Pass:** in all 3 runs, every official entry in `sources` except optional `x` says `"ok": true`, `stale` is `false`, and the road facts match Caltrans' own page at that moment.
 
 **Fail:** the same source is missing in 2 of 3 runs. Write down which one and its `error`.
 
@@ -40,7 +40,7 @@ Do it 3 times, at least an hour apart.
 - **On GitHub's own machines:** a go-ahead. No new account or key, because GitHub Actions is free for public repositories. It shows whether cloud machines are refused in general.
 - **On the host itself:** an account there. This is the real proof, since each host has addresses of its own. For Cloudflare it is a free account and one deploy of the prototype, described in `prototype/README.md`.
 
-**Result:** not run yet.
+**Result:** partial pass from the December 28, 2026 cloud VM probe (all 12 direct official feeds answered `HTTP 200`); target-host 3-run verification remains open.
 
 ## Test 2: does the small model write well enough?
 

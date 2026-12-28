@@ -54,6 +54,44 @@ The Operator asked this before going on. The sites were read on December 27 and 
 
 **Outcome:** the Operator went on with status-feeds, because the aim is any topic with an own prompt, not only the roads. TahoeDrive is a useful comparison for the Tahoe Roads Feed.
 
+## Design challenge and I-80 Donner Pass POC, December 28, 2026
+
+Before approving the draft, the Operator asked to challenge the design against a one-off proof of concept (`poc/i80-donner/`) for **I-80 over Donner Pass** formatted for an Android home-screen widget, answering three questions at a glance:
+
+1. How CHP and Caltrans look at conditions **right now**
+2. What **changed in the last 1–2 days**
+3. What weather, **chain control (R-1/R-2/R-3)**, and **closure risk** are expected in the **next few days**
+
+### Design changes made to the draft
+
+- **Split I-80 and US-50 into separate Feeds** (`FR-036`, `UC-006`). Packing both passes across past/current/outlook into one Android widget makes the text unreadable. The first Feed focuses on I-80 over Donner Pass (Applegate to the Nevada state line); US-50 over Echo Summit uses a separate Feed on the same rules.
+- **Bounded State Change history** (`FR-041`, `STATE_CHANGE`, `History Window` default 48 hours, range 0–168 hours). Purely stateless latest-Output storage cannot answer "what changed in the last 1–2 days." Keeping a small rolling log of transitions preserves low storage cost without adding a full archive.
+- **Separate Outlook from current facts** (`FR-042`, `UC-004 BR-007`, `UC-006 BR-005`). Expected future chain controls and closure risk derived from NWS forecasts and planned closures never override active Caltrans/CHP facts.
+- **Sign change times and wider official closure cross-check** (`FR-037`, `FR-038`). Caltrans' `statusTimestamp` reveals when controls began or lifted; active Caltrans LCS mainline closures and CHP holds/closures join the road page as `CHECK` triggers.
+- **Grouped X Sources with slower check intervals** (`FR-043`, `SOURCE.check_interval_minutes` default 30 min). Querying multiple accounts in one combined search request on a slower interval avoids wasting the 25 posts/day cap.
+
+### Audit of the 11 suggested X accounts (direct free sources first)
+
+| X Account | Role for I-80 Donner Pass | Best Source Strategy |
+|---|---|---|
+| `@CaltransDist3` | I-80 chain controls, closures, alerts | **Direct free APIs first**: CWWP2 CC signs, CMS signs, LCS planned/active closures, `roads.dot.ca.gov/?roadnumber=80`. Optional X for narrative updates. |
+| `@CHP_Truckee` | Donner Pass/Truckee incidents, holds, chain logs | **Direct free API first**: `media.chp.ca.gov/sa_xml/sa.xml` (`TKCC`). Optional X for photo/context posts. |
+| `@CHPAuburn` | Western slope I-80 (Applegate/Gold Run/Colfax) | **Direct free API first**: `media.chp.ca.gov/sa_xml/sa.xml` (`SACC`/`TKCC` filtered to mountain corridor). Optional X. |
+| `@NWSSacramento` | West slope & Donner Summit warnings, forecast, AFD | **Direct free API**: `api.weather.gov` alerts (`CAZ133`), `STO/87,93` forecast + gridpoints (snowfall, snow level, wind gusts), and `AFDSTO`. X not needed. |
+| `@NWSReno` | Truckee / east slope warnings, forecast, AFD | **Direct free API**: `api.weather.gov` alerts (`CAZ072`, `NVZ002`), `REV/31,100` forecast, and `AFDREV`. X not needed. |
+| `@TahoeWeather` | Local storm/travel nuance ("Tahoe Daily Snow") | **No public API** — keep as optional X account (plus CDEC `CSL`/`BLC` free snow gauges for measured 48h snow). |
+| `@PlacerSheriff` | Local Placer County emergencies/closures | **Optional X account** (Placer County RSS feeds carry general news, not real-time sheriff road holds). |
+| `@OpenSnow` | Paid daily snow narrative | **Do not scrape** (paywalled `isAccessibleForFree: "False"`, Cloudflare `robots.txt` `Content-Signal: ai-train=no,use=reference`; violates C-006). Optional X only, or rely on NWS AFD + gridpoints. |
+| `@CaltransDist10` | SR-4 / SR-108 / SR-88 (south of Tahoe) | **Exclude** from I-80 Donner Pass Feed. |
+| `@CHPSouthLake` | US-50 / Echo Summit / SR-89 | **Exclude** from I-80 Feed (belongs in separate US-50 Feed). |
+| `@CHPPlacerville` | US-50 west slope | **Exclude** from I-80 Feed (belongs in separate US-50 Feed). |
+
+### Live data findings (December 28, 2026)
+
+- **Caltrans RWIS (`rwisStatusD03.json`) rejected:** all I-80 stations report `inService: "true"` with stale `recordTimestamp` values from `2026-05-19` (over 7 months old). Do not rely on RWIS until Caltrans restores live updates.
+- **Prototype CHP XML bugs caught against live feed:** live XML uses spaces around attributes (`<Dispatch ID = "TKCC">`, `<Log ID = "...">`) and CRLF endings, which broke the earlier prototype's strict `ID="TKCC"` match. Live I-80 holds and ETOs also appear inside `SLIDE`/`1183` incident details, not only `CHAINS`/`CLOSURE` log types.
+- **CDEC `CSL` and `BLC` work cleanly:** free JSON gauges provide real 48-hour snow depth/SWE changes at Donner Summit (`CSL`) and Blue Canyon (`BLC`), with `-9999` sentinel filtering.
+
 ## Not decided yet
 
 - **The license** for the project's own files. Proposed: MIT, which lets anyone reuse the code. Without one, others may read the repository but not reuse it.

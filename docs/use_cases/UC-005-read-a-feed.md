@@ -9,7 +9,7 @@
 **Trigger:** Reader looks at a Feed in a Reader App  
 **Status:** Draft  
 
-**Requirements:** [FR-018, FR-022, FR-023, FR-024, FR-025, NFR-003, NFR-004, NFR-007, C-001, C-004](../requirements.md)
+**Requirements:** [FR-018, FR-022, FR-023, FR-024, FR-025, FR-041, FR-042, NFR-003, NFR-004, NFR-007, C-001, C-004](../requirements.md)
 
 ## Preconditions
 
@@ -20,7 +20,7 @@
 1. Reader App asks for the Feed at its Feed Address.
 2. System works out the age of the last Output and whether it is Stale (BR-001).
 3. System returns the Output with the Common Fields and the Extra Fields of the Feed (BR-002).
-4. Reader sees the Status Word, the headline and the summary, and how old they are.
+4. Reader sees the Status Word, the headline, the summary, any recent State Changes and Outlook, and how old they are.
 
 ## Alternative Flows
 
@@ -66,4 +66,4 @@ The age is the time from the Data Time to the moment of reading. An Output is St
 
 ### BR-002: Common Fields
 
-Every Output has the name of the Feed, the Status Word and who decided it, the headline, the summary and who wrote them, the Data Time, the age, the Stale mark and the Sources with their state.
+Every Output has the name of the Feed, the Status Word and who decided it, the headline, the summary and who wrote them, the Data Time, the age, the Stale mark, the Sources with their state, and, when present, recent State Changes and Outlook.

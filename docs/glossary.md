@@ -36,4 +36,7 @@
 | Key | A secret that gives access to a paid or restricted service, such as the Language Model or X. | password, credential |
 | Private Feed | A Feed whose Output can be read only with a Key and whose Feed Settings stay out of the repository. | |
 | Sample | A saved copy of what the Sources of a Feed returned at one moment, used to run the Feed again with the same input. | fixture, snapshot |
-| Tahoe Roads | The first Feed: I-80 over Donner Summit and US-50 over Echo Summit, both directions. | |
+| History Window | How long status-feeds keeps State Changes of a Feed so its summary can explain what changed recently. | retention, archive |
+| State Change | One recorded transition in a Feed's Status Word, Fact Rules facts, or major Notices, kept for the History Window. | audit log, changelog |
+| Outlook | Expected future conditions worked out from forecast Notices, kept distinct from current facts in an Output. | prediction |
+| Tahoe Roads | The first Feed: I-80 over Donner Pass, both directions (Applegate to the Nevada state line). US-50 over Echo Summit is a separate Feed. | |
