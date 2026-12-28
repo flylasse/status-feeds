@@ -287,11 +287,15 @@ async function writeText({ env, settings, state, facts, majorKey, minorKey, now,
   }
   if (!llm) return { text: plain, claude };
 
+  const modelId = `${llm.provider}/${llm.model}`;
   const sameFacts = claude.text && claude.major === majorKey;
+  const sameModel = claude.provider_model === modelId;
   const waited = claude.asked_at ? minutesBetween(claude.asked_at, now) : Infinity;
   const due =
     !claude.asked_at ||
+    !sameModel ||
     claude.tried !== majorKey ||
+    (!sameFacts && waited >= settings.modelPauseMinutes) ||
     (claude.minor !== minorKey && waited >= settings.modelPauseMinutes);
 
   if (due && claude.calls_today < settings.claudeMaxCallsPerDay) {
@@ -300,6 +304,7 @@ async function writeText({ env, settings, state, facts, majorKey, minorKey, now,
       calls_today: claude.calls_today + 1,
       tried: majorKey,
       minor: minorKey,
+      provider_model: modelId,
     });
     try {
       const { answer, usage } = await askLlm({

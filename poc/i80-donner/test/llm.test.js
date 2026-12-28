@@ -146,3 +146,49 @@ test("HTTP error never leaks API key and falls back to rules", async () => {
   assert.equal(output.text_model, null);
   assert.equal(state.claude.error.includes(secret), false);
 });
+
+test("switching LLM provider retries immediately after prior provider failure on same facts", async () => {
+  const called = [];
+  mockSampleAndLlm(async (url) => {
+    called.push(url);
+    if (url.includes("lumo-api.proton.me")) {
+      return new Response("bad key", { status: 401 });
+    }
+    return new Response(
+      JSON.stringify({
+        choices: [{
+          message: {
+            content: JSON.stringify({
+              headline: "I-80 open now; Blizzard Warning Tue-Fri",
+              summary: "Open both ways now. Chains lifted Dec 27. Blizzard Tue-Fri.",
+              commentary_now: "Open both ways; CHP semi hazard WB near Kingvale.",
+              commentary_past_48h: "Chains lifted Dec 27 12:53 PM; +1.8 in SWE at CSL.",
+              commentary_outlook: "Blizzard Tue 4 AM-Sat 4 AM (~72 in snow, 67 mph gusts): R-2/R-3 & closures likely.",
+            }),
+          },
+        }],
+        usage: { prompt_tokens: 1800, completion_tokens: 120 },
+      }),
+      { status: 200 },
+    );
+  });
+
+  const t0 = sampleNow();
+  const first = await run({
+    env: { LLM_PROVIDER: "lumo", LUMO_API_KEY: "bad-lumo" },
+    previous: null,
+    now: t0,
+  });
+  assert.equal(first.output.text_written_by, "rules");
+
+  const t1 = new Date(t0.getTime() + 60_000);
+  const second = await run({
+    env: { LLM_PROVIDER: "gemini", GEMINI_API_KEY: "good-gemini" },
+    previous: first,
+    now: t1,
+  });
+  assert.equal(called.length, 2);
+  assert.equal(second.output.text_written_by, "language_model");
+  assert.equal(second.output.text_model, "gemini/gemini-3.5-flash-lite");
+  assert.equal(second.state.claude.provider_model, "gemini/gemini-3.5-flash-lite");
+});

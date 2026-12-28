@@ -3,3 +3,6 @@ node_modules/
 .dev.vars
 .env
 poc/i80-donner/.state.json
+.firebaserc
+firebase-applet-config.json
+.env.*

@@ -1,0 +1,28 @@
+rules_version = '2';
+
+// Assumed Data Model:
+//   Collection feeds (ID: feedId matching ^[a-z0-9-]+$) ->
+//     fields: feedId: string (required, size <= 64), output: map (required), updatedAt: string (required, size <= 64)
+//   Collection feed_state (ID: feedId matching ^[a-z0-9-]+$) ->
+//     fields: feedId: string (required, size <= 64), state: map (required), updatedAt: string (required, size <= 64)
+//
+// Access Matrix:
+//   Collection feeds -> get/list/create/update/delete: server-only via firebase-admin (no client SDK access; public reads go through GET /i80-donner)
+//   Collection feed_state -> get/list/create/update/delete: server-only via firebase-admin (no client SDK access; internal rolling history and rate-limit state)
+//   All other paths -> denied by default
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /feeds/{feedId} {
+      allow read, write: if false;
+    }
+
+    match /feed_state/{feedId} {
+      allow read, write: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
