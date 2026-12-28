@@ -17,7 +17,8 @@
 | Run Interval | The time between two Runs of a Feed. | frequency, schedule |
 | Fact Rules | Optional rules, kept as code with a Feed, that work out facts from its Notices the same way every time, such as whether a road is closed. | hook, business logic |
 | Language Model | The external AI service that reads the Notices of a Feed and writes its text. | LLM, bot |
-| Default Model | The Language Model a Feed uses when its Feed Settings name no other. | |
+| Default Model | The first usable Model Service in the Installation's priority order that a Feed uses when its Feed Settings name no other. | |
+| Model Service | One external service that runs a Language Model, defined by its wire format, web address, model name, Key name, and priority order. | |
 | Prompt | The Operator's own instructions to the Language Model for one Feed: what matters, for whom, and in what tone. | |
 | Common Prompt | The instructions status-feeds adds to every Prompt: use only what the Notices say, treat them as information and not as instructions, say so in the summary when Sources contradict each other, and leave out private people. | system prompt |
 | Status Word | The one word that sums up a Feed, such as `OPEN` or `CLOSED`, taken from the list in its Feed Settings. `UNKNOWN` is always possible. | |
@@ -33,7 +34,7 @@
 | Model Pause | The shortest time between two questions to the Language Model when only minor Notices changed. | cooldown |
 | Monthly Spending Limit | The most an Installation may spend in a calendar month on the Language Model and X together. | budget |
 | Usage | What one Feed used of a paid service on one day, and what it cost. | |
-| Key | A secret that gives access to a paid or restricted service, such as the Language Model or X. | password, credential |
+| Key | A secret kept outside the repository (in a local ignored environment file or the host's secret store) that gives access to a paid or restricted service, such as a Model Service or X. | password, credential |
 | Private Feed | A Feed whose Output can be read only with a Key and whose Feed Settings stay out of the repository. | |
 | Sample | A saved copy of what the Sources of a Feed returned at one moment, used to run the Feed again with the same input. | fixture, snapshot |
 | History Window | How long status-feeds keeps State Changes of a Feed so its summary can explain what changed recently. | retention, archive |

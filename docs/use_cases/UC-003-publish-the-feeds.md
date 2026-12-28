@@ -9,7 +9,7 @@
 **Trigger:** Operator asks to publish new or changed Feeds  
 **Status:** Draft  
 
-**Requirements:** [FR-001, FR-012, FR-022, FR-030, FR-031, FR-032, NFR-007, NFR-008, C-001, C-002, C-003](../requirements.md)
+**Requirements:** [FR-001, FR-012, FR-022, FR-030, FR-031, FR-032, FR-044, FR-045, NFR-007, NFR-008, C-001, C-002, C-003](../requirements.md)
 
 ## Preconditions
 
@@ -19,7 +19,7 @@
 
 1. Operator asks to publish the Feeds.
 2. System checks the Feed Settings of every Feed (UC-001 BR-001, UC-001 BR-002).
-3. System puts all Feeds and the limits of the Installation in place together (BR-001).
+3. System puts all Feeds, the Model Service priority order with Key names only, and the limits of the Installation in place together (BR-001, BR-003).
 4. System shows the Feed Address of each Feed.
 5. System makes the first Run of each new Feed (UC-004).
 6. Operator reads the first Output at the Feed Address.
@@ -36,11 +36,11 @@
 
 ### A2: Add a Key
 
-**Trigger:** A Feed names a Key the Installation does not have (step 3)  
+**Trigger:** A Source or Model Service names a Key the hosting account's secret store does not have (step 3)  
 **Flow:**
 
 1. System names the missing Key and what works without it.
-2. Operator gives the Key to the hosting account, or goes on without it (BR-002).
+2. Operator saves the Key in the hosting account's secret store, or goes on without it (BR-002, BR-003).
 3. Use case continues at step 4.
 
 ### A3: Hosting Account Refuses
@@ -70,4 +70,8 @@ One publish replaces the whole set of Feeds. A Feed that was removed from the fi
 
 ### BR-002: Keys Are Optional
 
-A Feed is published without the Keys it names. A Source that needs a missing Key is shown as switched off, and without a Key for the Language Model the Feed uses Plain Text.
+A Feed is published without the Keys it names. A Source that needs a missing Key is shown as switched off, a Model Service whose Key is missing is skipped, and when no Model Service has a Key the Feed uses Plain Text.
+
+### BR-003: Private Keys Stay Out of the Repository
+
+The public repository stores only Key names and non-secret Model Service settings. Private Key values reside solely in the hosting account's secret store or a local ignored environment file, and never appear in an Output, error text, or log.

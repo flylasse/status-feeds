@@ -10,7 +10,7 @@
 **Trigger:** The Run Interval of a published Feed has passed  
 **Status:** Draft  
 
-**Requirements:** [FR-002, FR-006, FR-011, FR-015, FR-016, FR-017, FR-018, FR-019, FR-020, FR-025, FR-027, FR-028, FR-029, FR-030, FR-031, FR-032, FR-040, FR-041, FR-042, FR-043, NFR-002, NFR-005, NFR-006, NFR-009, NFR-010, NFR-011, NFR-012, C-001, C-005, C-006, C-009](../requirements.md)  
+**Requirements:** [FR-002, FR-006, FR-011, FR-015, FR-016, FR-017, FR-018, FR-019, FR-020, FR-025, FR-027, FR-028, FR-029, FR-030, FR-031, FR-032, FR-040, FR-041, FR-042, FR-043, FR-044, NFR-002, NFR-005, NFR-006, NFR-009, NFR-010, NFR-011, NFR-012, C-001, C-005, C-006, C-009](../requirements.md)  
 **Layers:** Service
 
 ## Preconditions
@@ -22,7 +22,7 @@
 1. System reads every Source of the Feed that is due on its check interval.
 2. System works out the Status Word and the facts with the Fact Rules of the Feed (BR-001), records any new State Changes within the History Window (BR-006), and works out any Outlook separately from current facts (BR-007).
 3. System finds that the Notices changed and that a question to the Language Model is due (BR-002).
-4. System gives the Language Model the Common Prompt, the Prompt, the facts, recent State Changes, any Outlook, and the Notices.
+4. System gives the first usable Model Service in priority order (BR-008) the Common Prompt, the Prompt, the facts, recent State Changes, any Outlook, and the Notices.
 5. Language Model returns the headline, the summary and the Extra Fields asked for.
 6. System checks the text (BR-003) and records the Usage.
 7. System publishes the new Output in place of the last one.
@@ -56,20 +56,21 @@
 
 ### A4: Question Not Due or Not Allowed
 
-**Trigger:** Only minor Notices changed within the Model Pause, a limit is reached, or there is no Key for the Language Model (step 3)  
+**Trigger:** Only minor Notices changed within the Model Pause, a limit is reached, or no configured Model Service has a Key (step 3)  
 **Flow:**
 
 1. System keeps the last text if it still fits the facts, and otherwise uses Plain Text (BR-004).
 2. Use case continues at step 7.
 
-### A5: Language Model Fails
+### A5: Model Service Fails
 
-**Trigger:** The Language Model gives no answer, or its text fails the check (step 6)  
+**Trigger:** A Model Service gives no answer, reports exhausted credits or quota, or returns text that fails the check (step 6)  
 **Flow:**
 
 1. System records the Usage and drops the answer.
-2. System keeps the last text if it still fits the facts, and otherwise uses Plain Text (BR-004).
-3. Use case continues at step 7.
+2. System tries the next usable Model Service in priority order (BR-008).
+3. If none succeeds, System keeps the last text if it still fits the facts, and otherwise uses Plain Text (BR-004).
+4. Use case continues at step 7.
 
 ### A6: Posts on X Are Not Allowed
 
@@ -129,3 +130,7 @@ Each Run records transitions in the Status Word, Fact Rules facts, or major Noti
 ### BR-007: Outlook Distinct From Current Facts
 
 Any Outlook derived from forecast Notices or planned events is kept separate from the current Status Word and Fact Rules facts, and never overrides them.
+
+### BR-008: Priority Order Across Model Services
+
+When asking a Language Model, status-feeds tries the Feed's preferred Model Service first (if set), followed by the Installation's remaining Model Services in priority order. A Model Service whose Key is missing, whose monthly credits or quota are exhausted, or that fails or returns unusable text is skipped. Plain Text is used only when none succeeds.

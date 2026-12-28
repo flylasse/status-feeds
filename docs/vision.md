@@ -22,9 +22,9 @@ It was checked on December 27, 2026 whether something like this can already be b
 - **A fact is never guessed.** Where a wrong answer could hurt someone, such as a closed road, Fact Rules decide the Status Word and the Language Model only writes the text around it.
 - **Current facts and expected Outlook stay distinct.** Expected future chain controls and closure risk are clearly labeled as Outlook and never override active Caltrans or highway patrol facts.
 - **Old data looks old.** Every Output says how old its data is. A Feed that stopped working can never look fresh.
-- **Useful without a Language Model.** Without a Key, or after a limit is reached, a Feed still publishes its Status Word and a plain text wherever Fact Rules can decide it.
+- **Useful without a Language Model.** Any personal Model Service works through two wire formats (OpenAI-Compatible and Anthropic) in an Operator-configured priority order. Without a Key, or after every configured Model Service fails or reaches a limit, a Feed still publishes its Status Word and Plain Text wherever Fact Rules can decide it.
 - **Costs stay small and known.** A small, low-cost Language Model is the default, it is asked only when something changed, and spending stops at a limit the Operator sets.
-- **Safe to share.** The repository is public and holds no Keys and no personal data.
+- **Safe to share.** The repository is public and holds no Keys and no personal data. Tracked files hold only Key names; private Key values live in a local ignored environment file or the host's secret store (or are injected via a password manager).
 
 ## Scope
 
@@ -32,6 +32,7 @@ It was checked on December 27, 2026 whether something like this can already be b
 
 - Reading Sources of four Source Types: JSON, news feeds (RSS and Atom), web pages, and accounts on X. A Source that fits none of them gets a small Custom Reader.
 - One Prompt, one set of Status Words and one Run Interval per Feed, and extra fields where a topic needs them.
+- Configurable Model Service priority order (OpenAI-Compatible and Anthropic wire formats) with private Key references kept outside the repository.
 - Optional Fact Rules for a Feed.
 - Bounded State Change history within each Feed's History Window (48 hours by default), plus optional Outlook derived from forecast Notices.
 - Publishing the latest Output of each Feed as JSON at its own web address.

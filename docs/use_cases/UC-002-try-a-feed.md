@@ -10,7 +10,7 @@
 **Trigger:** Operator asks to try a Feed on their own computer  
 **Status:** Draft  
 
-**Requirements:** [FR-013, FR-014, FR-018, FR-019, NFR-007, NFR-008, C-002](../requirements.md)
+**Requirements:** [FR-013, FR-014, FR-018, FR-019, FR-045, NFR-007, NFR-008, C-002](../requirements.md)
 
 ## Preconditions
 
@@ -20,7 +20,7 @@
 
 1. Operator asks to try the Feed.
 2. System reads every Source of the Feed.
-3. System works out the Status Word and the text as in a published Run (UC-004 BR-001, UC-004 BR-003).
+3. System works out the Status Word and the text as in a published Run (UC-004 BR-001, UC-004 BR-003, UC-004 BR-008).
 4. System shows the Output and which Sources answered.
 5. Operator is satisfied with the Output.
 
@@ -34,9 +34,9 @@
 1. System takes the Notices and the time from the Sample and asks no Source.
 2. Use case continues at step 3.
 
-### A2: No Key for the Language Model
+### A2: No Key for Any Model Service
 
-**Trigger:** The Operator's computer has no Key for the Language Model (step 3)  
+**Trigger:** The Operator's computer has no Key for any configured Model Service (step 3)  
 **Flow:**
 
 1. System uses Plain Text and says so in the Output.
@@ -81,3 +81,7 @@
 ### BR-001: Samples Stay Private Until Checked
 
 A saved Sample stays out of the repository until the Operator adds it, because a Source may contain personal data.
+
+### BR-002: Local Keys Stay Ignored
+
+During local trials, personal Keys are loaded from a local environment file excluded from version control or from the shell environment (or injected by a secret manager), never from tracked repository files.

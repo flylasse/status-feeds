@@ -9,6 +9,7 @@ The first five entities are what the Operator writes. The others are what status
 ```mermaid
 erDiagram
     INSTALLATION ||--o{ FEED : "publishes"
+    INSTALLATION ||--o{ MODEL_SERVICE : "configures"
     FEED ||--|{ SOURCE : "reads"
     FEED ||--|{ STATUS_WORD : "may show"
     FEED ||--o{ EXTRA_FIELD : "adds"
@@ -31,7 +32,6 @@ One running copy of status-feeds with the limits that hold for all its Feeds.
 | id | Unique identifier | Long | 19 | Primary Key, Sequence |
 | monthly_spending_limit | Most that may be spent in a calendar month, in US dollars, 5 by default | Decimal | 10,2 | Not Null, Min: 0, Max: 100 |
 | daily_post_limit | Most posts read from X in a day, 25 by default | Integer | 10 | Not Null, Min: 0, Max: 1000 |
-| default_model | Name of the Default Model | String | 100 | Not Null |
 
 ### FEED
 
@@ -45,7 +45,7 @@ One topic that status-feeds watches, as its Feed Settings define it.
 | title | Name for people | String | 100 | Not Null |
 | prompt | The Prompt | String | 10000 | Not Null |
 | has_fact_rules | Whether Fact Rules decide the Status Word | Boolean | 1 | Not Null |
-| language_model | Language Model used instead of the Default Model | String | 100 | Optional |
+| preferred_model_service | Optional Model Service name tried before the Installation priority order | String | 50 | Optional |
 | run_interval_minutes | Run Interval, 15 by default | Integer | 10 | Not Null, Min: 5, Max: 1440 |
 | stale_limit_minutes | Stale Limit, 4 Run Intervals by default | Integer | 10 | Not Null, Min: 5, Max: 10080 |
 | model_pause_minutes | Model Pause, 15 by default | Integer | 10 | Not Null, Min: 5, Max: 1440 |
@@ -58,6 +58,7 @@ One topic that status-feeds watches, as its Feed Settings define it.
 
 - The Run Interval is a multiple of 5 minutes.
 - The Stale Limit is at least as long as the Run Interval.
+- When set, preferred_model_service matches a MODEL_SERVICE name of the Installation.
 
 ### SOURCE
 
@@ -151,6 +152,7 @@ What a Feed published after its last Run.
 | headline | The headline | String | 120 | Not Null |
 | summary | The summary | String | 1000 | Not Null |
 | text_written_by | Who wrote headline and summary | String | 20 | Not Null, Values: Language Model, Plain Text |
+| text_model | Model Service and model name that wrote the text, empty for Plain Text | String | 100 | Optional |
 | data_time | Data Time of the facts | DateTime | - | Optional |
 | run_at | When the Run took place | DateTime | - | Not Null |
 
@@ -202,3 +204,28 @@ One recorded transition in a Feed's Status Word, Fact Rules facts, or major Noti
 #### Constraints
 
 - Entries older than the Feed's History Window are removed.
+
+### MODEL_SERVICE
+
+One external service that runs a Language Model, listed in priority order for an Installation without storing secret Key values.
+
+| Attribute | Description | Data Type | Length/Precision | Validation Rules |
+|---|---|---|---|---|
+| id | Unique identifier | Long | 19 | Primary Key, Sequence |
+| installation_id | Installation that owns the service | Long | 19 | Not Null, Foreign Key (INSTALLATION.id) |
+| name | Short name, such as lumo, gemini, openai, or claude | String | 50 | Not Null |
+| wire_format | Wire format spoken by the service | String | 30 | Not Null, Values: OpenAI-Compatible, Anthropic |
+| base_address | Base web address of the service | String | 500 | Not Null |
+| model_name | Model name sent to the service | String | 100 | Not Null |
+| key_name | Environment or secret-store variable name holding the Key, never the value | String | 100 | Not Null |
+| priority | Order in which the service is tried, lower first | Integer | 10 | Not Null, Min: 1, Max: 100 |
+| schema_mode | How structured JSON is requested | String | 20 | Not Null, Values: JsonSchema, JsonObject, Prompt |
+| billing_mode | Whether calls draw from included monthly plan credits or metered spend | String | 20 | Not Null, Values: IncludedCredits, Metered |
+| input_price_per_million | Optional input rate in US dollars per million units | Decimal | 10,4 | Optional |
+| output_price_per_million | Optional output rate in US dollars per million units | Decimal | 10,4 | Optional |
+
+#### Constraints
+
+- The name is unique within the Installation.
+- The priority is unique within the Installation.
+- A Metered service specifies both input_price_per_million and output_price_per_million.

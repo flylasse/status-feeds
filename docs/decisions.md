@@ -92,6 +92,29 @@ Before approving the draft, the Operator asked to challenge the design against a
 - **Prototype CHP XML bugs caught against live feed:** live XML uses spaces around attributes (`<Dispatch ID = "TKCC">`, `<Log ID = "...">`) and CRLF endings, which broke the earlier prototype's strict `ID="TKCC"` match. Live I-80 holds and ETOs also appear inside `SLIDE`/`1183` incident details, not only `CHAINS`/`CLOSURE` log types.
 - **CDEC `CSL` and `BLC` work cleanly:** free JSON gauges provide real 48-hour snow depth/SWE changes at Donner Summit (`CSL`) and Blue Canyon (`BLC`), with `-9999` sentinel filtering.
 
+## Multi-service Language Model priority and private Key storage, December 28, 2026
+
+The Operator holds four personal AI subscriptions with expiring monthly API credits:
+
+| Service | Plan | Included Monthly API Credits | Wire Format |
+|---|---|---|---|
+| **Proton Lumo** | Proton Visionary | \$15/mo (Lumo API, launched Dec 10, 2026) | OpenAI-Compatible (`https://lumo-api.proton.me/v1`) |
+| **Google Gemini** | Google AI Pro | \$10/mo in Google AI Studio (+ free tier on fast models) | OpenAI-Compatible (`https://generativelanguage.googleapis.com/v1beta/openai`) |
+| **OpenAI** | ChatGPT Pro | \$100–\$500/mo depending on tier | OpenAI-Compatible (`https://api.openai.com/v1`) |
+| **Anthropic Claude** | Claude Max / Pro | \$100/mo on Max, \$0 on Pro | Anthropic (`https://api.anthropic.com/v1/messages`) |
+
+### Design decisions
+
+- **Two wire formats, configurable priority order** (`FR-044`, `C-009`, `MODEL_SERVICE`). Supporting `OpenAI-Compatible` and `Anthropic` covers all four services (plus OpenRouter or local models) without SDK lock-in. The Operator defines the priority order (for example, `lumo → gemini → openai → anthropic → Plain Text`), and a Feed may optionally prefer one Model Service first. When a Key is missing, credits run out (`HTTP 402`/`429`), a service fails, or the text check rejects the output, status-feeds tries the next Model Service automatically before falling back to Plain Text (`UC-004 BR-008`).
+- **Structured output portability** (`MODEL_SERVICE.schema_mode`). Services choose `JsonSchema`, `JsonObject`, or `Prompt` (so newer OpenAI-compatible endpoints like Proton Lumo work reliably), while the Feed's Fact Rules validator (`UC-004 BR-003`) stays the final safety gate.
+- **Included credits vs. metered spend** (`MODEL_SERVICE.billing_mode`). Marking subscription-backed services as `IncludedCredits` lets `FR-032` enforce extra spend only on `Metered` services using optional configured rates, avoiding brittle hardcoded price tables.
+- **Public repository holds Key names only** (`FR-045`, `UC-002 BR-002`, `UC-003 BR-003`). Tracked Installation and Feed Settings store only variable names (`GEMINI_API_KEY`, `LUMO_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `X_BEARER_TOKEN`). Private Key values live solely in:
+  1. **Local trials:** a gitignored environment file (`.env` / `.dev.vars`) or shell environment, or injected at launch via a password manager CLI (for example Proton Pass `pass-cli run`).
+  2. **Published cloud Runs:** the hosting platform's encrypted secret store (for example Cloudflare Workers Secrets or GitHub Actions Secrets).
+  3. **Runtime safety:** Keys never appear in Outputs, error text, or logs (`NFR-007`).
+
+In the standalone `poc/i80-donner/` POC, the Operator asked for direct single-service testing (no fallback chain) to compare **Google Gemini** and **Proton Lumo** side by side.
+
 ## Not decided yet
 
 - **The license** for the project's own files. Proposed: MIT, which lets anyone reuse the code. Without one, others may read the repository but not reuse it.
