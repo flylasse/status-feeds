@@ -1,0 +1,7 @@
+{
+  "@graph": [
+    {
+      "@id": "https://api.weather.gov/products/afd-rev-latest"
+    }
+  ]
+}

@@ -1,0 +1,1430 @@
+{
+  "data": [
+    {
+      "cms": {
+        "index": "1240",
+        "recordTimestamp": {
+          "recordDate": "2026-12-28",
+          "recordTime": "13:56:30"
+        },
+        "location": {
+          "district": "3",
+          "locationName": "003 - Gilardi Rd",
+          "nearbyPlace": "Newcastle",
+          "longitude": "-121.146840",
+          "latitude": "38.851713",
+          "elevation": "626",
+          "direction": "East",
+          "county": "Placer",
+          "route": "I-80",
+          "routeSuffix": "",
+          "postmilePrefix": "",
+          "postmile": "12.04",
+          "alignment": "",
+          "milepost": "113.54"
+        },
+        "inService": "True",
+        "message": {
+          "messageTimestamp": {
+            "messageDate": "2026-12-28",
+            "messageTime": "13:05:58"
+          },
+          "display": "1 Page (Normal)",
+          "displayTime": "3",
+          "phase1": {
+            "phase1Font": "Not Reported",
+            "phase1Line1": "WINTER STORM",
+            "phase1Line2": "ADVISORY",
+            "phase1Line3": "PLAN YOUR TRAVEL"
+          },
+          "phase2": {
+            "phase2Font": "Not Reported",
+            "phase2Line1": "",
+            "phase2Line2": "",
+            "phase2Line3": ""
+          }
+        }
+      }
+    },
+    {
+      "cms": {
+        "index": "1238",
+        "recordTimestamp": {
+          "recordDate": "2026-12-28",
+          "recordTime": "13:56:30"
+        },
+        "location": {
+          "district": "3",
+          "locationName": "004 - Truckee",
+          "nearbyPlace": "Truckee",
+          "longitude": "-120.212591",
+          "latitude": "39.323323",
+          "elevation": "5892",
+          "direction": "West",
+          "county": "Nevada",
+          "route": "I-80",
+          "routeSuffix": "",
+          "postmilePrefix": "",
+          "postmile": "13.92",
+          "alignment": "",
+          "milepost": "184.5"
+        },
+        "inService": "True",
+        "message": {
+          "messageTimestamp": {
+            "messageDate": "2026-12-28",
+            "messageTime": "10:50:18"
+          },
+          "display": "1 Page (Normal)",
+          "displayTime": "3",
+          "phase1": {
+            "phase1Font": "Not Reported",
+            "phase1Line1": "DONNER SUMMIT",
+            "phase1Line2": "REST AREA",
+            "phase1Line3": "CLOSED"
+          },
+          "phase2": {
+            "phase2Font": "Not Reported",
+            "phase2Line1": "",
+            "phase2Line2": "",
+            "phase2Line3": ""
+          }
+        }
+      }
+    },
+    {
+      "cms": {
+        "index": "1268",
+        "recordTimestamp": {
+          "recordDate": "2026-12-28",
+          "recordTime": "13:56:30"
+        },
+        "location": {
+          "district": "4",
+          "locationName": "005 - Dixon",
+          "nearbyPlace": "Dixon",
+          "longitude": "-121.833445",
+          "latitude": "38.465283",
+          "elevation": "65",
+          "direction": "East",
+          "county": "Solano",
+          "route": "I-80",
+          "routeSuffix": "",
+          "postmilePrefix": "",
+          "postmile": "37.45",
+          "alignment": "",
+          "milepost": "64.93"
+        },
+        "inService": "True",
+        "message": {
+          "messageTimestamp": {
+            "messageDate": "2026-12-27",
+            "messageTime": "12:48:21"
+          },
+          "display": "Blank",
+          "displayTime": "Not Reported",
+          "phase1": {
+            "phase1Font": "Not Reported",
+            "phase1Line1": "",
+            "phase1Line2": "",
+            "phase1Line3": ""
+          },
+          "phase2": {
+            "phase2Font": "Not Reported",
+            "phase2Line1": "",
+            "phase2Line2": "",
+            "phase2Line3": ""
+          }
+        }
+      }
+    },
+    {
+      "cms": {
+        "index": "1241",
+        "recordTimestamp": {
+          "recordDate": "2026-12-28",
+          "recordTime": "13:56:30"
+        },
+        "location": {
+          "district": "3",
+          "locationName": "006 - Bell Rd",
+          "nearbyPlace": "Auburn",
+          "longitude": "-121.040795",
+          "latitude": "38.950570",
+          "elevation": "1637",
+          "direction": "East",
+          "county": "Placer",
+          "route": "I-80",
+          "routeSuffix": "",
+          "postmilePrefix": "R",
+          "postmile": "21.58",
+          "alignment": "",
+          "milepost": "123.08"
+        },
+        "inService": "True",
+        "message": {
+          "messageTimestamp": {
+            "messageDate": "2026-12-28",
+            "messageTime": "13:05:57"
+          },
+          "display": "1 Page (Normal)",
+          "displayTime": "3",
+          "phase1": {
+            "phase1Font": "Not Reported",
+            "phase1Line1": "WINTER STORM",
+            "phase1Line2": "ADVISORY",
+            "phase1Line3": "PLAN YOUR TRAVEL"
+          },
+          "phase2": {
+            "phase2Font": "Not Reported",
+            "phase2Line1": "",
+            "phase2Line2": "",
+            "phase2Line3": ""
+          }
+        }
+      }
+    },
+    {
+      "cms": {
+        "index": "1272",
+        "recordTimestamp": {
+          "recordDate": "2026-12-28",
+          "recordTime": "13:56:30"
+        },
+        "location": {
+          "district": "3",
+          "locationName": "009 - Olive Dr",
+          "nearbyPlace": "Davis",
+          "longitude": "-121.726085",
+          "latitude": "38.545878",
+          "elevation": "32",
+          "direction": "West",
+          "county": "Yolo",
+          "route": "I-80",
+          "routeSuffix": "",
+          "postmilePrefix": "",
+          "postmile": "0.9",
+          "alignment": "",
+          "milepost": "73.08"
+        },
+        "inService": "True",
+        "message": {
+          "messageTimestamp": {
+            "messageDate": "2026-12-25",
+            "messageTime": "19:40:54"
+          },
+          "display": "Blank",
+          "displayTime": "3",
+          "phase1": {
+            "phase1Font": "Not Reported",
+            "phase1Line1": "",
+            "phase1Line2": "",
+            "phase1Line3": ""
+          },
+          "phase2": {
+            "phase2Font": "Not Reported",
+            "phase2Line1": "",
+            "phase2Line2": "",
+            "phase2Line3": ""
+          }
+        }
+      }
+    },
+    {
+      "cms": {
+        "index": "1248",
+        "recordTimestamp": {
+          "recordDate": "2026-12-28",
+          "recordTime": "13:56:30"
+        },
+        "location": {
+          "district": "3",
+          "locationName": "011 - Rainbow",
+          "nearbyPlace": "Soda Springs",
+          "longitude": "-120.490908",
+          "latitude": "39.311639",
+          "elevation": "5935",
+          "direction": "East",
+          "county": "Placer",
+          "route": "I-80",
+          "routeSuffix": "",
+          "postmilePrefix": "R",
+          "postmile": "66.78",
+          "alignment": "",
+          "milepost": "168.12"
+        },
+        "inService": "True",
+        "message": {
+          "messageTimestamp": {
+            "messageDate": "2026-12-28",
+            "messageTime": "06:21:50"
+          },
+          "display": "1 Page (Normal)",
+          "displayTime": "3",
+          "phase1": {
+            "phase1Font": "Not Reported",
+            "phase1Line1": "DONNER SUMMIT",
+            "phase1Line2": "REST AREA",
+            "phase1Line3": "CLOSED"
+          },
+          "phase2": {
+            "phase2Font": "Not Reported",
+            "phase2Line1": "",
+            "phase2Line2": "",
+            "phase2Line3": ""
+          }
+        }
+      }
+    },
+    {
+      "cms": {
+        "index": "1236",
+        "recordTimestamp": {
+          "recordDate": "2026-12-28",
+          "recordTime": "13:56:30"
+        },
+        "location": {
+          "district": "3",
+          "locationName": "013 - Vista Point",
+          "nearbyPlace": "Donner Lake",
+          "longitude": "-120.269240",
+          "latitude": "39.328996",
+          "elevation": "6332",
+          "direction": "West",
+          "county": "Nevada",
+          "route": "I-80",
+          "routeSuffix": "",
+          "postmilePrefix": "R",
+          "postmile": "10.26",
+          "alignment": "",
+          "milepost": "181.36"
+        },
+        "inService": "True",
+        "message": {
+          "messageTimestamp": {
+            "messageDate": "2026-12-28",
+            "messageTime": "06:48:14"
+          },
+          "display": "1 Page (Normal)",
+          "displayTime": "3",
+          "phase1": {
+            "phase1Font": "Not Reported",
+            "phase1Line1": "WATCH FOR",
+            "phase1Line2": "SNOW REMOVAL",
+            "phase1Line3": "EQUIPMENT"
+          },
+          "phase2": {
+            "phase2Font": "Not Reported",
+            "phase2Line1": "",
+            "phase2Line2": "",
+            "phase2Line3": ""
+          }
+        }
+      }
+    },
+    {
+      "cms": {
+        "index": "1265",
+        "recordTimestamp": {
+          "recordDate": "2026-12-28",
+          "recordTime": "13:56:30"
+        },
+        "location": {
+          "district": "3",
+          "locationName": "014 - Madison Ave (WB)",
+          "nearbyPlace": "Sacramento",
+          "longitude": "-121.353295",
+          "latitude": "38.667953",
+          "elevation": "127",
+          "direction": "West",
+          "county": "Sacramento",
+          "route": "I-80",
+          "routeSuffix": "",
+          "postmilePrefix": "",
+          "postmile": "13.07",
+          "alignment": "",
+          "milepost": "96.59"
+        },
+        "inService": "True",
+        "message": {
+          "messageTimestamp": {
+            "messageDate": "2026-12-26",
+            "messageTime": "01:56:19"
+          },
+          "display": "Blank",
+          "displayTime": "Not Reported",
+          "phase1": {
+            "phase1Font": "Not Reported",
+            "phase1Line1": "",
+            "phase1Line2": "",
+            "phase1Line3": ""
+          },
+          "phase2": {
+            "phase2Font": "Not Reported",
+            "phase2Line1": "",
+            "phase2Line2": "",
+            "phase2Line3": ""
+          }
+        }
+      }
+    },
+    {
+      "cms": {
+        "index": "1264",
+        "recordTimestamp": {
+          "recordDate": "2026-12-28",
+          "recordTime": "13:56:30"
+        },
+        "location": {
+          "district": "3",
+          "locationName": "017 - Madison Ave (EB)",
+          "nearbyPlace": "Sacramento",
+          "longitude": "-121.352312",
+          "latitude": "38.667947",
+          "elevation": "124",
+          "direction": "East",
+          "county": "Sacramento",
+          "route": "I-80",
+          "routeSuffix": "",
+          "postmilePrefix": "",
+          "postmile": "13.11",
+          "alignment": "",
+          "milepost": "96.6"
+        },
+        "inService": "True",
+        "message": {
+          "messageTimestamp": {
+            "messageDate": "2026-12-22",
+            "messageTime": "18:20:21"
+          },
+          "display": "Blank",
+          "displayTime": "3",
+          "phase1": {
+            "phase1Font": "Not Reported",
+            "phase1Line1": "",
+            "phase1Line2": "",
+            "phase1Line3": ""
+          },
+          "phase2": {
+            "phase2Font": "Not Reported",
+            "phase2Line1": "",
+            "phase2Line2": "",
+            "phase2Line3": ""
+          }
+        }
+      }
+    },
+    {
+      "cms": {
+        "index": "1273",
+        "recordTimestamp": {
+          "recordDate": "2026-12-28",
+          "recordTime": "13:56:30"
+        },
+        "location": {
+          "district": "3",
+          "locationName": "019 - Chiles",
+          "nearbyPlace": "Davis",
+          "longitude": "-121.664313",
+          "latitude": "38.559149",
+          "elevation": "22",
+          "direction": "East",
+          "county": "Yolo",
+          "route": "I-80",
+          "routeSuffix": "",
+          "postmilePrefix": "",
+          "postmile": "4.37",
+          "alignment": "",
+          "milepost": "77.38"
+        },
+        "inService": "False",
+        "message": {
+          "messageTimestamp": {
+            "messageDate": "2026-08-28",
+            "messageTime": "12:52:21"
+          },
+          "display": "Blank",
+          "displayTime": "5",
+          "phase1": {
+            "phase1Font": "Not Reported",
+            "phase1Line1": "",
+            "phase1Line2": "",
+            "phase1Line3": ""
+          },
+          "phase2": {
+            "phase2Font": "Not Reported",
+            "phase2Line1": "",
+            "phase2Line2": "",
+            "phase2Line3": ""
+          }
+        }
+      }
+    },
+    {
+      "cms": {
+        "index": "1249",
+        "recordTimestamp": {
+          "recordDate": "2026-12-28",
+          "recordTime": "13:56:30"
+        },
+        "location": {
+          "district": "3",
+          "locationName": "027 - Kingvale",
+          "nearbyPlace": "Soda Springs",
+          "longitude": "-120.439408",
+          "latitude": "39.315835",
+          "elevation": "6128",
+          "direction": "West",
+          "county": "Placer",
+          "route": "I-80",
+          "routeSuffix": "",
+          "postmilePrefix": "",
+          "postmile": "69.59",
+          "alignment": "",
+          "milepost": "171.01"
+        },
+        "inService": "True",
+        "message": {
+          "messageTimestamp": {
+            "messageDate": "2026-12-28",
+            "messageTime": "06:48:40"
+          },
+          "display": "1 Page (Normal)",
+          "displayTime": "3",
+          "phase1": {
+            "phase1Font": "Not Reported",
+            "phase1Line1": "WATCH FOR",
+            "phase1Line2": "SNOW REMOVAL",
+            "phase1Line3": "EQUIPMENT"
+          },
+          "phase2": {
+            "phase2Font": "Not Reported",
+            "phase2Line1": "",
+            "phase2Line2": "",
+            "phase2Line3": ""
+          }
+        }
+      }
+    },
+    {
+      "cms": {
+        "index": "1242",
+        "recordTimestamp": {
+          "recordDate": "2026-12-28",
+          "recordTime": "13:56:30"
+        },
+        "location": {
+          "district": "3",
+          "locationName": "028 - Gold Run (EB)",
+          "nearbyPlace": "Gold Run",
+          "longitude": "-120.863267",
+          "latitude": "39.172441",
+          "elevation": "3267",
+          "direction": "East",
+          "county": "Placer",
+          "route": "I-80",
+          "routeSuffix": "",
+          "postmilePrefix": "",
+          "postmile": "41.03",
+          "alignment": "",
+          "milepost": "142.5"
+        },
+        "inService": "True",
+        "message": {
+          "messageTimestamp": {
+            "messageDate": "2026-12-27",
+            "messageTime": "22:22:21"
+          },
+          "display": "Blank",
+          "displayTime": "Not Reported",
+          "phase1": {
+            "phase1Font": "Not Reported",
+            "phase1Line1": "",
+            "phase1Line2": "",
+            "phase1Line3": ""
+          },
+          "phase2": {
+            "phase2Font": "Not Reported",
+            "phase2Line1": "",
+            "phase2Line2": "",
+            "phase2Line3": ""
+          }
+        }
+      }
+    },
+    {
+      "cms": {
+        "index": "1243",
+        "recordTimestamp": {
+          "recordDate": "2026-12-28",
+          "recordTime": "13:56:30"
+        },
+        "location": {
+          "district": "3",
+          "locationName": "029 - Gold Run (WB)",
+          "nearbyPlace": "Gold Run",
+          "longitude": "-120.843565",
+          "latitude": "39.187404",
+          "elevation": "3198",
+          "direction": "West",
+          "county": "Placer",
+          "route": "I-80",
+          "routeSuffix": "",
+          "postmilePrefix": "",
+          "postmile": "42.53",
+          "alignment": "",
+          "milepost": "143.97"
+        },
+        "inService": "True",
+        "message": {
+          "messageTimestamp": {
+            "messageDate": "2026-12-27",
+            "messageTime": "08:53:38"
+          },
+          "display": "Blank",
+          "displayTime": "Not Reported",
+          "phase1": {
+            "phase1Font": "Not Reported",
+            "phase1Line1": "",
+            "phase1Line2": "",
+            "phase1Line3": ""
+          },
+          "phase2": {
+            "phase2Font": "Not Reported",
+            "phase2Line1": "",
+            "phase2Line2": "",
+            "phase2Line3": ""
+          }
+        }
+      }
+    },
+    {
+      "cms": {
+        "index": "1247",
+        "recordTimestamp": {
+          "recordDate": "2026-12-28",
+          "recordTime": "13:56:30"
+        },
+        "location": {
+          "district": "3",
+          "locationName": "031 - E.O. Blue Canyon",
+          "nearbyPlace": "Emigrant Gap",
+          "longitude": "-120.697825",
+          "latitude": "39.287078",
+          "elevation": "5364",
+          "direction": "West",
+          "county": "Placer",
+          "route": "I-80",
+          "routeSuffix": "",
+          "postmilePrefix": "",
+          "postmile": "53.75",
+          "alignment": "",
+          "milepost": "155.22"
+        },
+        "inService": "True",
+        "message": {
+          "messageTimestamp": {
+            "messageDate": "2026-12-28",
+            "messageTime": "06:03:08"
+          },
+          "display": "Blank",
+          "displayTime": "Not Reported",
+          "phase1": {
+            "phase1Font": "Not Reported",
+            "phase1Line1": "",
+            "phase1Line2": "",
+            "phase1Line3": ""
+          },
+          "phase2": {
+            "phase2Font": "Not Reported",
+            "phase2Line1": "",
+            "phase2Line2": "",
+            "phase2Line3": ""
+          }
+        }
+      }
+    },
+    {
+      "cms": {
+        "index": "1245",
+        "recordTimestamp": {
+          "recordDate": "2026-12-28",
+          "recordTime": "13:56:30"
+        },
+        "location": {
+          "district": "3",
+          "locationName": "032 - W.O. Blue Canyon",
+          "nearbyPlace": "Emigrant Gap",
+          "longitude": "-120.711446",
+          "latitude": "39.280869",
+          "elevation": "5259",
+          "direction": "West",
+          "county": "Placer",
+          "route": "I-80",
+          "routeSuffix": "",
+          "postmilePrefix": "",
+          "postmile": "52.91",
+          "alignment": "L",
+          "milepost": "154.34"
+        },
+        "inService": "True",
+        "message": {
+          "messageTimestamp": {
+            "messageDate": "2026-12-28",
+            "messageTime": "13:46:27"
+          },
+          "display": "1 Page (Normal)",
+          "displayTime": "3",
+          "phase1": {
+            "phase1Font": "Not Reported",
+            "phase1Line1": "STEEP DOWNGRADE",
+            "phase1Line2": "REDUCE SPEED",
+            "phase1Line3": ""
+          },
+          "phase2": {
+            "phase2Font": "Not Reported",
+            "phase2Line1": "",
+            "phase2Line2": "",
+            "phase2Line3": ""
+          }
+        }
+      }
+    },
+    {
+      "cms": {
+        "index": "1239",
+        "recordTimestamp": {
+          "recordDate": "2026-12-28",
+          "recordTime": "13:56:30"
+        },
+        "location": {
+          "district": "3",
+          "locationName": "033 - Prosser Village Rd",
+          "nearbyPlace": "Truckee",
+          "longitude": "-120.147641",
+          "latitude": "39.354560",
+          "elevation": "5875",
+          "direction": "West",
+          "county": "Nevada",
+          "route": "I-80",
+          "routeSuffix": "",
+          "postmilePrefix": "",
+          "postmile": "18.2",
+          "alignment": "",
+          "milepost": "188.78"
+        },
+        "inService": "True",
+        "message": {
+          "messageTimestamp": {
+            "messageDate": "2026-12-27",
+            "messageTime": "11:55:38"
+          },
+          "display": "Blank",
+          "displayTime": "Not Reported",
+          "phase1": {
+            "phase1Font": "Not Reported",
+            "phase1Line1": "",
+            "phase1Line2": "",
+            "phase1Line3": ""
+          },
+          "phase2": {
+            "phase2Font": "Not Reported",
+            "phase2Line1": "",
+            "phase2Line2": "",
+            "phase2Line3": ""
+          }
+        }
+      }
+    },
+    {
+      "cms": {
+        "index": "1237",
+        "recordTimestamp": {
+          "recordDate": "2026-12-28",
+          "recordTime": "13:56:30"
+        },
+        "location": {
+          "district": "3",
+          "locationName": "034 - Donner Park",
+          "nearbyPlace": "Truckee",
+          "longitude": "-120.224141",
+          "latitude": "39.323878",
+          "elevation": "5918",
+          "direction": "East",
+          "county": "Nevada",
+          "route": "I-80",
+          "routeSuffix": "",
+          "postmilePrefix": "",
+          "postmile": "13.3",
+          "alignment": "L",
+          "milepost": "183.87"
+        },
+        "inService": "True",
+        "message": {
+          "messageTimestamp": {
+            "messageDate": "2026-12-28",
+            "messageTime": "09:30:48"
+          },
+          "display": "1 Page (Normal)",
+          "displayTime": "3",
+          "phase1": {
+            "phase1Font": "Not Reported",
+            "phase1Line1": "WATCH FOR",
+            "phase1Line2": "SNOW REMOVAL",
+            "phase1Line3": "EQUIPMENT"
+          },
+          "phase2": {
+            "phase2Font": "Not Reported",
+            "phase2Line1": "",
+            "phase2Line2": "",
+            "phase2Line3": ""
+          }
+        }
+      }
+    },
+    {
+      "cms": {
+        "index": "1156",
+        "recordTimestamp": {
+          "recordDate": "2026-12-28",
+          "recordTime": "13:56:30"
+        },
+        "location": {
+          "district": "3",
+          "locationName": "037 - Eagle Lakes Rd",
+          "nearbyPlace": "20/80 Jct",
+          "longitude": "-120.571701",
+          "latitude": "39.327833",
+          "elevation": "5479",
+          "direction": "West",
+          "county": "Nevada",
+          "route": "I-80",
+          "routeSuffix": "",
+          "postmilePrefix": "R",
+          "postmile": "61.54",
+          "alignment": "",
+          "milepost": "163.04"
+        },
+        "inService": "True",
+        "message": {
+          "messageTimestamp": {
+            "messageDate": "2026-12-27",
+            "messageTime": "21:35:38"
+          },
+          "display": "Blank",
+          "displayTime": "Not Reported",
+          "phase1": {
+            "phase1Font": "Not Reported",
+            "phase1Line1": "",
+            "phase1Line2": "",
+            "phase1Line3": ""
+          },
+          "phase2": {
+            "phase2Font": "Not Reported",
+            "phase2Line1": "",
+            "phase2Line2": "",
+            "phase2Line3": ""
+          }
+        }
+      }
+    },
+    {
+      "cms": {
+        "index": "1158",
+        "recordTimestamp": {
+          "recordDate": "2026-12-28",
+          "recordTime": "13:56:30"
+        },
+        "location": {
+          "district": "3",
+          "locationName": "038 - Cisco Grove",
+          "nearbyPlace": "20/80 Jct",
+          "longitude": "-120.543524",
+          "latitude": "39.309878",
+          "elevation": "5666",
+          "direction": "West",
+          "county": "Placer",
+          "route": "I-80",
+          "routeSuffix": "",
+          "postmilePrefix": "R",
+          "postmile": "63.54",
+          "alignment": "",
+          "milepost": "164.88"
+        },
+        "inService": "False",
+        "message": {
+          "messageTimestamp": {
+            "messageDate": "2026-12-21",
+            "messageTime": "15:24:33"
+          },
+          "display": "Blank",
+          "displayTime": "Not Reported",
+          "phase1": {
+            "phase1Font": "Not Reported",
+            "phase1Line1": "",
+            "phase1Line2": "",
+            "phase1Line3": ""
+          },
+          "phase2": {
+            "phase2Font": "Not Reported",
+            "phase2Line1": "",
+            "phase2Line2": "",
+            "phase2Line3": ""
+          }
+        }
+      }
+    },
+    {
+      "cms": {
+        "index": "1262",
+        "recordTimestamp": {
+          "recordDate": "2026-12-28",
+          "recordTime": "13:56:30"
+        },
+        "location": {
+          "district": "3",
+          "locationName": "040 - Bryte Bend",
+          "nearbyPlace": "Sacramento",
+          "longitude": "-121.543845",
+          "latitude": "38.604379",
+          "elevation": "19",
+          "direction": "East",
+          "county": "Sacramento",
+          "route": "I-80",
+          "routeSuffix": "",
+          "postmilePrefix": "M",
+          "postmile": "0.47",
+          "alignment": "",
+          "milepost": "84.39"
+        },
+        "inService": "True",
+        "message": {
+          "messageTimestamp": {
+            "messageDate": "2026-12-23",
+            "messageTime": "21:32:08"
+          },
+          "display": "2 Pages (Extended)",
+          "displayTime": "Not Reported",
+          "phase1": {
+            "phase1Font": "Not Reported",
+            "phase1Line1": "DONT DUI",
+            "phase1Line2": "",
+            "phase1Line3": ""
+          },
+          "phase2": {
+            "phase2Font": "Not Reported",
+            "phase2Line1": "4 DUI DEATHS",
+            "phase2Line2": "EVERY DAY IN CA",
+            "phase2Line3": ""
+          }
+        }
+      }
+    },
+    {
+      "cms": {
+        "index": "1263",
+        "recordTimestamp": {
+          "recordDate": "2026-12-28",
+          "recordTime": "13:56:30"
+        },
+        "location": {
+          "district": "3",
+          "locationName": "041 - Truxel Rd",
+          "nearbyPlace": "Sacramento",
+          "longitude": "-121.488537",
+          "latitude": "38.639555",
+          "elevation": "13",
+          "direction": "West",
+          "county": "Sacramento",
+          "route": "I-80",
+          "routeSuffix": "",
+          "postmilePrefix": "M",
+          "postmile": "4.39",
+          "alignment": "",
+          "milepost": "88.27"
+        },
+        "inService": "True",
+        "message": {
+          "messageTimestamp": {
+            "messageDate": "2026-12-09",
+            "messageTime": "13:53:57"
+          },
+          "display": "Blank",
+          "displayTime": "Not Reported",
+          "phase1": {
+            "phase1Font": "Not Reported",
+            "phase1Line1": "",
+            "phase1Line2": "",
+            "phase1Line3": ""
+          },
+          "phase2": {
+            "phase2Font": "Not Reported",
+            "phase2Line1": "",
+            "phase2Line2": "",
+            "phase2Line3": ""
+          }
+        }
+      }
+    },
+    {
+      "cms": {
+        "index": "1168",
+        "recordTimestamp": {
+          "recordDate": "2026-12-28",
+          "recordTime": "13:56:30"
+        },
+        "location": {
+          "district": "3",
+          "locationName": "048 - Castle Peak Rd",
+          "nearbyPlace": "Donner Summit",
+          "longitude": "-120.355597",
+          "latitude": "39.334701",
+          "elevation": "7165",
+          "direction": "East",
+          "county": "Nevada",
+          "route": "I-80",
+          "routeSuffix": "",
+          "postmilePrefix": "R",
+          "postmile": "4.65",
+          "alignment": "",
+          "milepost": "175.78"
+        },
+        "inService": "False",
+        "message": {
+          "messageTimestamp": {
+            "messageDate": "2026-12-21",
+            "messageTime": "19:49:56"
+          },
+          "display": "Blank",
+          "displayTime": "5",
+          "phase1": {
+            "phase1Font": "Not Reported",
+            "phase1Line1": "",
+            "phase1Line2": "",
+            "phase1Line3": ""
+          },
+          "phase2": {
+            "phase2Font": "Not Reported",
+            "phase2Line1": "",
+            "phase2Line2": "",
+            "phase2Line3": ""
+          }
+        }
+      }
+    },
+    {
+      "cms": {
+        "index": "1169",
+        "recordTimestamp": {
+          "recordDate": "2026-12-28",
+          "recordTime": "13:56:30"
+        },
+        "location": {
+          "district": "3",
+          "locationName": "051 - Rocklin Rd",
+          "nearbyPlace": "Rocklin",
+          "longitude": "-121.228078",
+          "latitude": "38.784236",
+          "elevation": "262",
+          "direction": "West",
+          "county": "Placer",
+          "route": "I-80",
+          "routeSuffix": "",
+          "postmilePrefix": "",
+          "postmile": "5.66",
+          "alignment": "",
+          "milepost": "107.18"
+        },
+        "inService": "True",
+        "message": {
+          "messageTimestamp": {
+            "messageDate": "2026-12-28",
+            "messageTime": "13:56:24"
+          },
+          "display": "1 Page (Normal)",
+          "displayTime": "3",
+          "phase1": {
+            "phase1Font": "Not Reported",
+            "phase1Line1": "DOUGLAS 4 MIN",
+            "phase1Line2": "BUS 80 13 MIN",
+            "phase1Line3": "I-5 21 MIN"
+          },
+          "phase2": {
+            "phase2Font": "Not Reported",
+            "phase2Line1": "",
+            "phase2Line2": "",
+            "phase2Line3": ""
+          }
+        }
+      }
+    },
+    {
+      "cms": {
+        "index": "N/A",
+        "recordTimestamp": {
+          "recordDate": "2026-12-28",
+          "recordTime": "13:56:30"
+        },
+        "location": {
+          "district": "3",
+          "locationName": "160 - Chiles_Rd_YOL80_EB",
+          "nearbyPlace": "Davis",
+          "longitude": "-121.639262",
+          "latitude": "38.563109",
+          "elevation": "36",
+          "direction": "East",
+          "county": "Yolo",
+          "route": "I-80",
+          "routeSuffix": "",
+          "postmilePrefix": "R",
+          "postmile": "5.75",
+          "alignment": "",
+          "milepost": "77.38"
+        },
+        "inService": "True",
+        "message": {
+          "messageTimestamp": {
+            "messageDate": "2026-12-28",
+            "messageTime": "13:56:24"
+          },
+          "display": "1 Page (Normal)",
+          "displayTime": "3",
+          "phase1": {
+            "phase1Font": "Not Reported",
+            "phase1Line1": "MINUTES TO:",
+            "phase1Line2": "WEST SAC 6",
+            "phase1Line3": "DWTN SAC 10"
+          },
+          "phase2": {
+            "phase2Font": "Not Reported",
+            "phase2Line1": "",
+            "phase2Line2": "",
+            "phase2Line3": ""
+          }
+        }
+      }
+    },
+    {
+      "cms": {
+        "index": "5405",
+        "recordTimestamp": {
+          "recordDate": "2026-12-28",
+          "recordTime": "13:56:30"
+        },
+        "location": {
+          "district": "3",
+          "locationName": "161 - Enterprise_Blvd_YOL80_EB",
+          "nearbyPlace": "W. Sacramento",
+          "longitude": "-121.579294",
+          "latitude": "38.573775",
+          "elevation": "36",
+          "direction": "East",
+          "county": "Yolo",
+          "route": "I-80",
+          "routeSuffix": "",
+          "postmilePrefix": "R",
+          "postmile": "9.08",
+          "alignment": "",
+          "milepost": "81.29"
+        },
+        "inService": "True",
+        "message": {
+          "messageTimestamp": {
+            "messageDate": "2026-12-27",
+            "messageTime": "11:47:24"
+          },
+          "display": "Blank",
+          "displayTime": "Not Reported",
+          "phase1": {
+            "phase1Font": "Not Reported",
+            "phase1Line1": "",
+            "phase1Line2": "",
+            "phase1Line3": ""
+          },
+          "phase2": {
+            "phase2Font": "Not Reported",
+            "phase2Line1": "",
+            "phase2Line2": "",
+            "phase2Line3": ""
+          }
+        }
+      }
+    },
+    {
+      "cms": {
+        "index": "5389",
+        "recordTimestamp": {
+          "recordDate": "2026-12-28",
+          "recordTime": "13:56:30"
+        },
+        "location": {
+          "district": "3",
+          "locationName": "165 - Crystal_Springs_PLA80_EB",
+          "nearbyPlace": "Crystal Springs",
+          "longitude": "-120.786597",
+          "latitude": "39.208887",
+          "elevation": "4051",
+          "direction": "East",
+          "county": "Placer",
+          "route": "I-80",
+          "routeSuffix": "",
+          "postmilePrefix": "",
+          "postmile": "46.28",
+          "alignment": "",
+          "milepost": "147.78"
+        },
+        "inService": "True",
+        "message": {
+          "messageTimestamp": {
+            "messageDate": "2026-12-28",
+            "messageTime": "13:56:25"
+          },
+          "display": "1 Page (Normal)",
+          "displayTime": "3",
+          "phase1": {
+            "phase1Font": "Not Reported",
+            "phase1Line1": "MINUTES TO:",
+            "phase1Line2": "20 JCT 13",
+            "phase1Line3": "TRUCKEE 35"
+          },
+          "phase2": {
+            "phase2Font": "Not Reported",
+            "phase2Line1": "",
+            "phase2Line2": "",
+            "phase2Line3": ""
+          }
+        }
+      }
+    },
+    {
+      "cms": {
+        "index": "1284",
+        "recordTimestamp": {
+          "recordDate": "2026-12-28",
+          "recordTime": "13:56:30"
+        },
+        "location": {
+          "district": "3",
+          "locationName": "EMS - VM003 / Truckee HAR AM1610 - Donner_Pass_Rd_JWO / EB (Daktronics VMS)",
+          "nearbyPlace": "Truckee",
+          "longitude": "-120.229948",
+          "latitude": "39.324617",
+          "elevation": "5817",
+          "direction": "East",
+          "county": "Nevada",
+          "route": "I-80",
+          "routeSuffix": "",
+          "postmilePrefix": "M",
+          "postmile": "12.43",
+          "alignment": "",
+          "milepost": "183.57"
+        },
+        "inService": "True",
+        "message": {
+          "messageTimestamp": {
+            "messageDate": "2026-12-23",
+            "messageTime": "01:21:04"
+          },
+          "display": "1 Page (Normal)",
+          "displayTime": "3",
+          "phase1": {
+            "phase1Font": "Not Reported",
+            "phase1Line1": "DON'T DUI",
+            "phase1Line2": "",
+            "phase1Line3": ""
+          },
+          "phase2": {
+            "phase2Font": "Not Reported",
+            "phase2Line1": "",
+            "phase2Line2": "",
+            "phase2Line3": ""
+          }
+        }
+      }
+    },
+    {
+      "cms": {
+        "index": "1281",
+        "recordTimestamp": {
+          "recordDate": "2026-12-28",
+          "recordTime": "13:56:30"
+        },
+        "location": {
+          "district": "3",
+          "locationName": "EMS - VM004 / Kingvale HAR AM1610 - Soda Springs / WB (Skyline VMS)",
+          "nearbyPlace": "Truckee",
+          "longitude": "-120.398805",
+          "latitude": "39.324156",
+          "elevation": "5587",
+          "direction": "West",
+          "county": "Nevada",
+          "route": "I-80",
+          "routeSuffix": "",
+          "postmilePrefix": "",
+          "postmile": "2.16",
+          "alignment": "",
+          "milepost": "2"
+        },
+        "inService": "True",
+        "message": {
+          "messageTimestamp": {
+            "messageDate": "2026-12-08",
+            "messageTime": "09:34:43"
+          },
+          "display": "Blank",
+          "displayTime": "Not Reported",
+          "phase1": {
+            "phase1Font": "Not Reported",
+            "phase1Line1": "",
+            "phase1Line2": "",
+            "phase1Line3": ""
+          },
+          "phase2": {
+            "phase2Font": "Not Reported",
+            "phase2Line1": "",
+            "phase2Line2": "",
+            "phase2Line3": ""
+          }
+        }
+      }
+    },
+    {
+      "cms": {
+        "index": "1282",
+        "recordTimestamp": {
+          "recordDate": "2026-12-28",
+          "recordTime": "13:56:30"
+        },
+        "location": {
+          "district": "3",
+          "locationName": "EMS - VM005 / Donner Sum HAR AM1610 - Soda Springs / EB (Skyline VMS)",
+          "nearbyPlace": "Truckee",
+          "longitude": "-120.387952",
+          "latitude": "39.327199",
+          "elevation": "5587",
+          "direction": "East",
+          "county": "Nevada",
+          "route": "I-80",
+          "routeSuffix": "",
+          "postmilePrefix": "",
+          "postmile": "2.74",
+          "alignment": "",
+          "milepost": "173.88"
+        },
+        "inService": "True",
+        "message": {
+          "messageTimestamp": {
+            "messageDate": "2026-12-25",
+            "messageTime": "08:34:06"
+          },
+          "display": "1 Page (Normal)",
+          "displayTime": "3",
+          "phase1": {
+            "phase1Font": "Not Reported",
+            "phase1Line1": "REST AREA",
+            "phase1Line2": "CLOSED",
+            "phase1Line3": ""
+          },
+          "phase2": {
+            "phase2Font": "Not Reported",
+            "phase2Line1": "",
+            "phase2Line2": "",
+            "phase2Line3": ""
+          }
+        }
+      }
+    },
+    {
+      "cms": {
+        "index": "1299",
+        "recordTimestamp": {
+          "recordDate": "2026-12-28",
+          "recordTime": "13:56:30"
+        },
+        "location": {
+          "district": "3",
+          "locationName": "EMS - VM006 / Gold Run HAR AM1670 - Dutch Flat / WB (Skyline VMS)",
+          "nearbyPlace": "Gold Run Rest Area",
+          "longitude": "-120.836041",
+          "latitude": "39.188968",
+          "elevation": "3800",
+          "direction": "West",
+          "county": "Placer",
+          "route": "I-80",
+          "routeSuffix": "",
+          "postmilePrefix": "",
+          "postmile": "42.9",
+          "alignment": "",
+          "milepost": "144.44"
+        },
+        "inService": "True",
+        "message": {
+          "messageTimestamp": {
+            "messageDate": "2026-10-12",
+            "messageTime": "18:05:51"
+          },
+          "display": "Blank",
+          "displayTime": "Not Reported",
+          "phase1": {
+            "phase1Font": "Not Reported",
+            "phase1Line1": "",
+            "phase1Line2": "",
+            "phase1Line3": ""
+          },
+          "phase2": {
+            "phase2Font": "Not Reported",
+            "phase2Line1": "",
+            "phase2Line2": "",
+            "phase2Line3": ""
+          }
+        }
+      }
+    },
+    {
+      "cms": {
+        "index": "1340",
+        "recordTimestamp": {
+          "recordDate": "2026-12-28",
+          "recordTime": "13:56:30"
+        },
+        "location": {
+          "district": "3",
+          "locationName": "EMS - VM007 / High Winds , Fog- Reed Ave (Skyline VMS)",
+          "nearbyPlace": "Ikea - W. Sac",
+          "longitude": "-121.552682",
+          "latitude": "38.590778",
+          "elevation": "81",
+          "direction": "East",
+          "county": "Yolo",
+          "route": "I-80",
+          "routeSuffix": "",
+          "postmilePrefix": "R",
+          "postmile": "11.13",
+          "alignment": "",
+          "milepost": "83.34"
+        },
+        "inService": "True",
+        "message": {
+          "messageTimestamp": {
+            "messageDate": "2026-12-09",
+            "messageTime": "10:55:39"
+          },
+          "display": "Blank",
+          "displayTime": "Not Reported",
+          "phase1": {
+            "phase1Font": "Not Reported",
+            "phase1Line1": "",
+            "phase1Line2": "",
+            "phase1Line3": ""
+          },
+          "phase2": {
+            "phase2Font": "Not Reported",
+            "phase2Line1": "",
+            "phase2Line2": "",
+            "phase2Line3": ""
+          }
+        }
+      }
+    }
+  ]
+}

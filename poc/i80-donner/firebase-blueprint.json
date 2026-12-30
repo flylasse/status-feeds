@@ -1,0 +1,60 @@
+{
+  "entities": {
+    "FeedOutput": {
+      "title": "Feed Output",
+      "description": "Latest published status and commentary JSON document written exclusively by the backend service.",
+      "type": "object",
+      "properties": {
+        "feedId": {
+          "type": "string",
+          "description": "Feed identifier slug.",
+          "maxLength": 64,
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "output": {
+          "type": "object",
+          "description": "Latest normalized feed output payload returned by GET /i80-donner."
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "ISO 8601 timestamp when the output was persisted.",
+          "maxLength": 64
+        }
+      },
+      "required": ["feedId", "output", "updatedAt"]
+    },
+    "FeedState": {
+      "title": "Feed State",
+      "description": "Internal rolling 48-hour change history, last snapshot, and change-gating state written exclusively by the backend service.",
+      "type": "object",
+      "properties": {
+        "feedId": {
+          "type": "string",
+          "description": "Feed identifier slug.",
+          "maxLength": 64,
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "state": {
+          "type": "object",
+          "description": "Internal state used across scheduled refreshes (never exposed publicly)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "ISO 8601 timestamp when the state was persisted.",
+          "maxLength": 64
+        }
+      },
+      "required": ["feedId", "state", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/feeds/{feedId}": {
+      "schema": "FeedOutput",
+      "description": "Latest published output per feed (server-only via firebase-admin; served publicly through GET /i80-donner)."
+    },
+    "/feed_state/{feedId}": {
+      "schema": "FeedState",
+      "description": "Internal rolling history and rate-limit state per feed (server-only via firebase-admin)."
+    }
+  }
+}

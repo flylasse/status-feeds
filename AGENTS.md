@@ -9,9 +9,9 @@ status-feeds is developed with Simon Martinelli's **AI Unified Process (AIUP)**,
 - **The specification in `docs/` is the single source of truth.** Change it first, then the code. No application code is written until the use cases it implements are `**Status:** Approved`.
 - **Only the Operator approves.** Never set a specification to Approved without their word.
 - **Follow the skill.** Where a skill prescribes a format, an order or a step, do that. If it can't be followed, do the closest faithful thing and say so in the pull request.
-- **One step at a time:** requirements, entity model, use case diagram, use case specifications, stack, tests, code. Each step waits for the Operator's review of the one before.
+- **One step at a time:** requirements, entity model, use case diagram, use case specifications, stack, tests, code. Each step waits for the Operator's review of the one before. The Operator asked for one exception: the first draft goes as far as the use cases, so that it can be trimmed as a whole.
 
-**Now:** the requirements are a draft waiting for review (`docs/requirements_review.md`). Nothing after them has started.
+**Now:** requirements, entity model and use cases are drafts. The Operator made the first cuts on December 28, 2026, and has approved nothing yet. Start with `docs/review.md`; `docs/decisions.md` has what was decided and why, and `docs/first_release_plan.md` what comes next. No stack, tests or code yet.
 
 ## 2. Where the skills are
 
