@@ -16,10 +16,16 @@ export function buildStateChanges({
 
   if (previousSnapshot) {
     // EB / WB road status & chain-level transitions
+    const statusSource = current.status_source ?? "caltrans_signs";
+    const isFallback = statusSource.endsWith("_fallback");
     for (const dir of ["eastbound", "westbound"]) {
       const prev = previousSnapshot.directions?.[dir];
       const curr = current.directions?.[dir];
       if (!prev || !curr) continue;
+      if (prev.status === "UNKNOWN" || curr.status === "UNKNOWN") continue;
+      if (isFallback && prev.status === curr.status && curr.chain_level === null && prev.chain_level) {
+        continue;
+      }
       if (prev.status !== curr.status || prev.chain_level !== curr.chain_level) {
         const label = dir === "eastbound" ? "I-80 EB" : "I-80 WB";
         const from = prev.chain_level ? `${prev.status} (${prev.chain_level})` : prev.status;
@@ -27,7 +33,7 @@ export function buildStateChanges({
         changes.push({
           occurred_at: nowIso,
           category: "Status",
-          source_name: "caltrans_signs",
+          source_name: statusSource,
           summary: `${label}: ${from} -> ${to}`,
         });
       }
@@ -129,14 +135,20 @@ export function buildStateChanges({
     baseline_notes: baselineNotes,
     snapshot: {
       directions: {
-        eastbound: {
-          status: current.directions.eastbound.status,
-          chain_level: current.directions.eastbound.chain_level,
-        },
-        westbound: {
-          status: current.directions.westbound.status,
-          chain_level: current.directions.westbound.chain_level,
-        },
+        eastbound:
+          current.directions.eastbound.status === "UNKNOWN" && previousSnapshot?.directions?.eastbound
+            ? previousSnapshot.directions.eastbound
+            : {
+                status: current.directions.eastbound.status,
+                chain_level: current.directions.eastbound.chain_level,
+              },
+        westbound:
+          current.directions.westbound.status === "UNKNOWN" && previousSnapshot?.directions?.westbound
+            ? previousSnapshot.directions.westbound
+            : {
+                status: current.directions.westbound.status,
+                chain_level: current.directions.westbound.chain_level,
+              },
       },
       alerts: (current.alerts ?? []).map((a) => ({ id: a.id, event: a.event })),
       chp_incident_ids: (current.chp_incidents ?? []).map((i) => i.id),

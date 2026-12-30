@@ -5,15 +5,19 @@ import { buildStateChanges } from "./history.js";
 import { getJson, getText } from "./http.js";
 import { buildOutlook } from "./outlook.js";
 import { plainText, problemWith, SCHEMA, SYSTEM } from "./prompt.js";
-import { parseCms } from "./sources/caltrans-cms.js";
+import { inferDirectionsFromCms, parseCms } from "./sources/caltrans-cms.js";
 import { parseLcs } from "./sources/caltrans-lcs.js";
 import { parseSigns } from "./sources/caltrans-signs.js";
-import { mentionsMainlineClosure, parseRoadText } from "./sources/caltrans-text.js";
+import {
+  inferDirectionsFromRoadText,
+  mentionsMainlineClosure,
+  parseRoadText,
+} from "./sources/caltrans-text.js";
 import { parseCdec } from "./sources/cdec.js";
-import { mentionsChpClosureOrHold, parseChp } from "./sources/chp.js";
+import { inferDirectionsFromChp, mentionsChpClosureOrHold, parseChp } from "./sources/chp.js";
 import { extractAfdHighlights, parseAlerts, parseForecast, parseGridpoints } from "./sources/nws.js";
 import { readX } from "./sources/x.js";
-import { minutesBetween, pacificDay, toPacificIso } from "./time.js";
+import { minutesBetween, pacificDay, pacificShortLabel, toPacificIso } from "./time.js";
 
 function isoDateOffset(now, daysOffset) {
   return pacificDay(new Date(now.getTime() + daysOffset * 86400000));
@@ -116,7 +120,23 @@ export async function run({ env = {}, previous = null, now = new Date() } = {}) 
   const lcs = keepIfFresh(lcsNow, prevState.lcs);
   const roadText = keepIfFresh(roadTextNow, prevState.road_text);
 
-  const directions = buildDirections(signs, roadText, lcs, chp);
+  const { directions, statusSource, statusSourceAsOf } = buildDirections({
+    signs,
+    signsNow,
+    roadText,
+    lcs,
+    chp,
+    cms,
+    now,
+  });
+  const quality = assessDataQuality({
+    sources,
+    signs,
+    statusSource,
+    statusSourceAsOf,
+    directions,
+    now,
+  });
   const alerts = alertsRes?.alerts ?? [];
   const outlook = buildOutlook({ alerts, gridpoints, plannedClosures: lcs?.planned ?? [] });
 
@@ -125,6 +145,7 @@ export async function run({ env = {}, previous = null, now = new Date() } = {}) 
     previousChanges: prevState.changes ?? [],
     current: {
       directions,
+      status_source: statusSource,
       recent_sign_changes: signs?.recent_sign_changes ?? [],
       alerts,
       chp_incidents: chp?.incidents ?? [],
@@ -139,6 +160,9 @@ export async function run({ env = {}, previous = null, now = new Date() } = {}) 
   const facts = {
     corridor: "I-80 over Donner Pass (Applegate to Nevada state line)",
     now: toPacificIso(now),
+    status_source: statusSource,
+    data_quality: quality.level,
+    data_quality_note: quality.note,
     directions,
     caltrans_cms: cms?.messages ?? [],
     caltrans_travel_times: cms?.travel_times ?? [],
@@ -155,7 +179,14 @@ export async function run({ env = {}, previous = null, now = new Date() } = {}) 
     x_posts: xState?.posts?.slice(0, 10) ?? [],
   };
 
-  const majorKey = JSON.stringify([directions, roadText?.notices, alerts.map((a) => a.id), lcs?.active]);
+  const majorKey = JSON.stringify([
+    directions,
+    statusSource,
+    quality.level,
+    roadText?.notices,
+    alerts.map((a) => a.id),
+    lcs?.active,
+  ]);
   const minorKey = JSON.stringify([
     chp?.updates?.slice(0, 8),
     chp?.incidents?.map((i) => i.id),
@@ -184,6 +215,8 @@ export async function run({ env = {}, previous = null, now = new Date() } = {}) 
       stateChanges: history.changes,
       baselineNotes: history.baseline_notes,
       outlook,
+      dataQuality: quality,
+      statusSource,
       now,
       settings,
     },
@@ -192,12 +225,22 @@ export async function run({ env = {}, previous = null, now = new Date() } = {}) 
   const status = WORST_FIRST.find((s) =>
     [directions.eastbound.status, directions.westbound.status].includes(s),
   );
+  const latestOkAsOf =
+    sources
+      .filter((s) => s.ok && s.as_of)
+      .map((s) => s.as_of)
+      .sort()
+      .at(-1) ?? null;
 
   const output = {
     feed: "i80-donner",
     title: "I-80 Donner Pass",
     status,
     status_decided_by: "fact_rules",
+    status_source: statusSource,
+    data_quality: quality.level,
+    data_quality_note: quality.note,
+    failed_sources: quality.failedSources,
     headline: text.headline,
     summary: text.summary,
     text_written_by: text.by,
@@ -207,7 +250,7 @@ export async function run({ env = {}, previous = null, now = new Date() } = {}) 
       past_48h: text.commentary_past_48h,
       outlook: text.commentary_outlook,
     },
-    data_time: signs?.as_of ?? null,
+    data_time: statusSourceAsOf ?? signs?.as_of ?? roadText?.as_of ?? chp?.as_of ?? latestOkAsOf,
     checked_at: toPacificIso(now),
     directions,
     state_changes: history.changes,
@@ -244,30 +287,135 @@ export async function run({ env = {}, previous = null, now = new Date() } = {}) 
 // Worked out when the Feed Address is read, so a dead job always looks Stale.
 export function view(output, now = new Date(), staleMinutes = 20) {
   const age = output.data_time ? Math.max(0, minutesBetween(output.data_time, now)) : null;
+  const checkedAge = output.checked_at ? Math.max(0, minutesBetween(output.checked_at, now)) : age;
+  let stale;
+  if (checkedAge === null || checkedAge > staleMinutes) {
+    stale = true;
+  } else if (!output.data_quality || output.data_quality === "good") {
+    stale = age === null || age > staleMinutes;
+  } else {
+    stale = false;
+  }
   return {
     ...output,
     age_minutes: age,
-    stale: age === null || age > staleMinutes,
+    checked_age_minutes: checkedAge,
+    stale,
   };
 }
 
-function buildDirections(signs, roadText, lcs, chp) {
-  const unknown = {
-    status: "UNKNOWN",
-    chain_level: null,
-    from: null,
-    to: null,
-    trucks: null,
-    last_changed_at: null,
-    text: "No recent sign data",
-  };
+const UNKNOWN_DIRECTION = {
+  status: "UNKNOWN",
+  chain_level: null,
+  from: null,
+  to: null,
+  trucks: null,
+  last_changed_at: null,
+  text: "No recent road status data",
+};
+
+const FALLBACK_STRICTER = { CLOSED: 4, HELD: 3, ESCORT: 2, CHECK: 1, CHAINS: 1, OPEN: 0, UNKNOWN: -1 };
+
+function buildDirections({ signs, signsNow, roadText, lcs, chp, cms, now }) {
   const textClosures = (roadText?.notices ?? []).filter(mentionsMainlineClosure);
   const lcsClosures = (lcs?.active ?? []).filter((c) => c.mainline_full);
   const chpClosures = mentionsChpClosureOrHold(chp);
 
   const directions = {};
+  let statusSource;
+  let statusSourceAsOf = null;
+
+  if (signs) {
+    statusSource = signsNow ? "caltrans_signs" : "caltrans_signs_cached";
+    statusSourceAsOf = signs.as_of ?? null;
+    for (const dir of ["eastbound", "westbound"]) {
+      directions[dir] = { ...(signs.directions?.[dir] ?? UNKNOWN_DIRECTION) };
+    }
+  } else {
+    const rt = inferDirectionsFromRoadText(roadText);
+    const chpFb = inferDirectionsFromChp(chp, { now });
+    const cmsFb = inferDirectionsFromCms(cms);
+    const chosenSources = [];
+
+    for (const dir of ["eastbound", "westbound"]) {
+      const rtDir = rt?.directions?.[dir] ?? null;
+      const chpDir = chpFb?.directions?.[dir] ?? null;
+      const cmsDir = cmsFb?.directions?.[dir] ?? null;
+      const lcsDir = lcsClosures.some((c) => c.direction === "both" || c.direction === dir)
+        ? {
+            status: "CLOSED",
+            chain_level: null,
+            from: null,
+            to: null,
+            trucks: null,
+            last_changed_at: lcs?.as_of ?? null,
+            text: "Caltrans LCS: active full closure (signs unavailable)",
+          }
+        : null;
+
+      let chosen = null;
+      let src = null;
+      let srcAsOf = null;
+
+      if (rtDir) {
+        chosen = { ...rtDir };
+        src = "caltrans_road_text_fallback";
+        srcAsOf = rt.as_of ?? null;
+        if (
+          chpDir &&
+          rtDir.status === "OPEN" &&
+          (FALLBACK_STRICTER[chpDir.status] ?? -1) > 0
+        ) {
+          chosen = { ...chpDir, trucks: chpDir.trucks ?? rtDir.trucks };
+          src = "chp_cad_fallback";
+          srcAsOf = chpFb.as_of ?? null;
+        } else if (
+          chpDir &&
+          ["CLOSED", "HELD", "ESCORT"].includes(chpDir.status) &&
+          (FALLBACK_STRICTER[chpDir.status] ?? -1) > (FALLBACK_STRICTER[rtDir.status] ?? -1)
+        ) {
+          chosen = { ...chpDir, trucks: chpDir.trucks ?? rtDir.trucks };
+          src = "chp_cad_fallback";
+          srcAsOf = chpFb.as_of ?? null;
+        }
+      } else if (chpDir) {
+        chosen = { ...chpDir };
+        src = "chp_cad_fallback";
+        srcAsOf = chpFb.as_of ?? null;
+      } else if (cmsDir) {
+        chosen = { ...cmsDir };
+        src = "caltrans_cms_fallback";
+        srcAsOf = cmsFb.as_of ?? null;
+      }
+
+      if (lcsDir && (!chosen || chosen.status !== "CLOSED")) {
+        chosen = lcsDir;
+        src = "caltrans_lcs_fallback";
+        srcAsOf = lcs?.as_of ?? null;
+      }
+
+      directions[dir] = chosen ?? { ...UNKNOWN_DIRECTION };
+      if (src) chosenSources.push({ src, asOf: srcAsOf });
+    }
+
+    if (!chosenSources.length) {
+      statusSource = "none";
+      statusSourceAsOf = null;
+    } else {
+      const rank = {
+        caltrans_lcs_fallback: 1,
+        caltrans_road_text_fallback: 2,
+        chp_cad_fallback: 3,
+        caltrans_cms_fallback: 4,
+      };
+      const primary = [...chosenSources].sort((a, b) => (rank[a.src] ?? 9) - (rank[b.src] ?? 9))[0];
+      statusSource = primary.src;
+      statusSourceAsOf = primary.asOf;
+    }
+  }
+
   for (const dir of ["eastbound", "westbound"]) {
-    const entry = { ...(signs?.directions?.[dir] ?? unknown) };
+    const entry = directions[dir];
     const otherWord = dir === "eastbound" ? /\bwestbound\b/i : /\beastbound\b/i;
     const thisWord = new RegExp(`\\b${dir}\\b`, "i");
 
@@ -284,11 +432,57 @@ function buildDirections(signs, roadText, lcs, chp) {
 
     if (reasons.length && !["CLOSED", "HELD"].includes(entry.status)) {
       entry.status = "CHECK";
-      entry.text = `${reasons[0]}; signs: ${entry.text}`;
+      entry.text = `${reasons[0]}; ${signs ? "signs" : "fallback"}: ${entry.text}`;
     }
-    directions[dir] = entry;
   }
-  return directions;
+
+  return { directions, statusSource, statusSourceAsOf };
+}
+
+function assessDataQuality({ sources, signs, statusSource, statusSourceAsOf, directions, now }) {
+  const enabledSources = sources.filter((s) => !(s.name === "x" && s.error === "off, no key"));
+  const failedSources = enabledSources.filter((s) => !s.ok).map((s) => s.name);
+  const okEnabled = enabledSources.length - failedSources.length;
+  const caltransNames = ["caltrans_signs", "caltrans_cms", "caltrans_lcs", "caltrans_road_text"];
+  const failedCaltrans = failedSources.filter((n) => caltransNames.includes(n));
+  const bothUnknown =
+    directions.eastbound.status === "UNKNOWN" && directions.westbound.status === "UNKNOWN";
+
+  if (bothUnknown || okEnabled < Math.ceil(enabledSources.length / 2)) {
+    const groups = [];
+    if (failedCaltrans.length) groups.push("Caltrans");
+    if (failedSources.includes("chp_cad")) groups.push("CHP");
+    if (failedSources.some((n) => n.startsWith("nws_"))) groups.push("NWS");
+    const note =
+      groups.includes("Caltrans") && groups.includes("CHP")
+        ? "Poor data: Caltrans and CHP unavailable; weather only"
+        : bothUnknown
+          ? "Poor data: Caltrans unreachable and CHP has no active I-80 road status; weather only"
+          : `Poor data: ${okEnabled}/${enabledSources.length} sources answered (${groups.join(", ") || "multiple"} unavailable)`;
+    return { level: "poor", note, failedSources };
+  }
+
+  if (statusSource !== "caltrans_signs" || failedSources.length > 0) {
+    let note;
+    if (statusSource === "chp_cad_fallback") {
+      const when = statusSourceAsOf ? ` (${pacificShortLabel(statusSourceAsOf)})` : "";
+      note = `Caltrans unreachable (${failedCaltrans.length}/4 failed); road status from CHP log${when}`;
+    } else if (statusSource === "caltrans_signs_cached") {
+      const age = signs?.as_of ? minutesBetween(signs.as_of, now) : null;
+      note = `Caltrans signs unreachable; using cached signs${age !== null ? ` (${age}m old)` : ""}`;
+    } else if (statusSource === "caltrans_road_text_fallback") {
+      note = "Caltrans signs unreachable; road status from Caltrans road page";
+    } else if (statusSource === "caltrans_cms_fallback") {
+      note = "Caltrans signs unreachable; road status from Caltrans CMS";
+    } else if (statusSource === "caltrans_lcs_fallback") {
+      note = "Caltrans signs unreachable; road status from Caltrans LCS";
+    } else {
+      note = `Partial data: ${failedSources.join(", ")} unavailable`;
+    }
+    return { level: "degraded", note, failedSources };
+  }
+
+  return { level: "good", note: null, failedSources };
 }
 
 async function writeText({ env, settings, state, facts, majorKey, minorKey, now, extra }) {

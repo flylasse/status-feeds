@@ -245,3 +245,130 @@ test("Mock Claude answer is accepted when valid and rejected when contradicting 
   assert.equal(output.text_written_by, "rules");
   assert.equal(output.status, "OPEN");
 });
+
+test("All 4 Caltrans failures fall back cleanly to CHP CAD and report degraded quality", async () => {
+  const chpXml = `<?xml version="1.0" ?>\r\n<State><Center ID = "SAHB">\r\n` +
+    `<Dispatch ID = "TKCC">\r\n` +
+    `<Log ID = "261229TK0022"><LogTime>"Dec 29 2026  5:51AM"</LogTime><LogType>"CHAINS-Chain Control"</LogType>` +
+    `<Location>"10475 Pioneer Trl"</Location><LocationDesc>""</LocationDesc><Area>"Truckee"</Area><LATLON>""</LATLON>` +
+    `<LogDetails>` +
+    `<details><DetailTime>"Dec 29 2026  1:24PM"</DetailTime><IncidentDetail>"[28] ^80 EB TRUCKS BEING TURNED AT APPLEGATE"</IncidentDetail></details>` +
+    `<details><DetailTime>"Dec 29 2026  5:51AM"</DetailTime><IncidentDetail>"[4] ^80 WB R2 TRUCKEE TO DRUM FOREBAY"</IncidentDetail></details>` +
+    `</LogDetails></Log>\r\n` +
+    `<Log ID = "261229TK0019"><LogTime>"Dec 29 2026  7:40AM"</LogTime><LogType>"SNOW Information"</LogType>` +
+    `<Location>"Eb Jwo Blue Canyon"</Location><LocationDesc>""</LocationDesc><Area>"Gold Run"</Area><LATLON>""</LATLON>` +
+    `<LogDetails>` +
+    `<details><DetailTime>"Dec 29 2026 10:14AM"</DetailTime><IncidentDetail>"[6] 70-S1 MOVING CHAIN CONTROL EB UP TO CISCO"</IncidentDetail></details>` +
+    `</LogDetails></Log>\r\n` +
+    `</Dispatch></Center></State>`;
+
+  const failCaltrans = async () => {
+    throw new TypeError("fetch failed");
+  };
+  installSampleFetch({
+    "ccStatusD03.json": failCaltrans,
+    "cmsStatusD03.json": failCaltrans,
+    "lcsStatusD03.json": failCaltrans,
+    "roadnumber=80": failCaltrans,
+    "sa.xml": async () => new Response(chpXml, { status: 200 }),
+  });
+
+  const now = new Date("2026-12-29T21:00:00-08:00");
+  const { output } = await run({ env: {}, previous: null, now });
+
+  assert.equal(output.status, "CHAINS");
+  assert.equal(output.status_source, "chp_cad_fallback");
+  assert.equal(output.data_quality, "degraded");
+  assert.match(output.data_quality_note, /Caltrans unreachable \(4\/4 failed\)/);
+  assert.match(output.data_quality_note, /CHP log/);
+  assert.deepEqual(
+    output.failed_sources.sort(),
+    ["caltrans_cms", "caltrans_lcs", "caltrans_road_text", "caltrans_signs"],
+  );
+  assert.equal(output.directions.eastbound.status, "CHAINS");
+  assert.equal(output.directions.westbound.status, "CHAINS");
+  assert.equal(output.directions.westbound.chain_level, "R-2");
+  assert.match(output.commentary.now, /Caltrans unavailable/);
+
+  const v = view(output, now, 20);
+  assert.equal(v.checked_age_minutes, 0);
+  assert.equal(v.stale, false);
+});
+
+test("Both Caltrans and CHP failing reports UNKNOWN with poor data quality", async () => {
+  const fail = async () => {
+    throw new TypeError("fetch failed");
+  };
+  installSampleFetch({
+    "ccStatusD03.json": fail,
+    "cmsStatusD03.json": fail,
+    "lcsStatusD03.json": fail,
+    "roadnumber=80": fail,
+    "sa.xml": fail,
+  });
+
+  const now = new Date("2026-12-29T21:00:00-08:00");
+  const { output } = await run({ env: {}, previous: null, now });
+
+  assert.equal(output.status, "UNKNOWN");
+  assert.equal(output.status_source, "none");
+  assert.equal(output.data_quality, "poor");
+  assert.match(output.data_quality_note, /Caltrans and CHP unavailable/);
+  assert.match(output.headline, /poor data/i);
+
+  const v = view(output, now, 20);
+  assert.equal(v.checked_age_minutes, 0);
+  assert.equal(v.stale, false);
+});
+
+test("State Changes skip UNKNOWN outage churn and fallback chain_level drops", () => {
+  const now = new Date("2026-12-29T21:00:00-08:00");
+  const prevSnap = {
+    directions: {
+      eastbound: { status: "CHAINS", chain_level: "R-2" },
+      westbound: { status: "CHAINS", chain_level: "R-2" },
+    },
+    alerts: [],
+    chp_incident_ids: [],
+    travel_times: {},
+  };
+
+  const duringOutage = buildStateChanges({
+    previousSnapshot: prevSnap,
+    previousChanges: [],
+    current: {
+      directions: {
+        eastbound: { status: "UNKNOWN", chain_level: null },
+        westbound: { status: "UNKNOWN", chain_level: null },
+      },
+      status_source: "none",
+      alerts: [],
+      chp_incidents: [],
+      recent_sign_changes: [],
+      cdec: null,
+    },
+    now,
+    historyWindowHours: 48,
+  });
+  assert.equal(duringOutage.changes.length, 0);
+  assert.deepEqual(duringOutage.snapshot.directions.eastbound, { status: "CHAINS", chain_level: "R-2" });
+
+  const fallbackPartial = buildStateChanges({
+    previousSnapshot: prevSnap,
+    previousChanges: [],
+    current: {
+      directions: {
+        eastbound: { status: "CHAINS", chain_level: null },
+        westbound: { status: "CHAINS", chain_level: "R-2" },
+      },
+      status_source: "chp_cad_fallback",
+      alerts: [],
+      chp_incidents: [],
+      recent_sign_changes: [],
+      cdec: null,
+    },
+    now,
+    historyWindowHours: 48,
+  });
+  assert.equal(fallbackPartial.changes.length, 0);
+});

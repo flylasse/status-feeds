@@ -91,7 +91,7 @@ CLI scripts, tests, and the reliability probe require **Node 22+ and zero instal
 
 ```bash
 cd poc/i80-donner
-npm test                                    # 19/19 unit + replay tests
+npm test                                    # 26/26 unit + replay tests
 npm run sample                              # offline Dec 28, 2026 Blizzard Warning card preview
 npm run once -- --card                      # live fetch, compact card preview (alias: --widget)
 npm run once -- --state .state.json --card  # live fetch keeping 48h state transitions
@@ -168,13 +168,28 @@ Checked live at ~`18:45 PT` on December 28, 2026:
 - **Mountain travel times:** `Crystal Springs → 20 JCT` (`16 min`) and `Crystal Springs → TRUCKEE` (`38 min`), up smoothly from `14` / `35 min` earlier without firing noisy state changes.
 - **Test 1 egress finding:** Earlier during initial rollouts, 4 of 6 Cloud Run `us-east1` refreshes hit a 10s `UND_ERR_CONNECT_TIMEOUT` against Caltrans's `149.136.20.0/24` subnet (`cwwp2.dot.ca.gov` & `roads.dot.ca.gov`), while CHP, all 6 NWS endpoints, and CDEC succeeded every time. Extending `Keep Time` carryover across all 4 Caltrans sources keeps brief blips from blanking out data, and [`scripts/probe-sources.js`](./scripts/probe-sources.js) lets you compare residential IP reachability against Cloud Run.
 
+## Multi-Source Fallback & Data Quality
+
+When primary Caltrans Chain Control signs (`caltrans_signs`) time out or fail past `Keep Time`, the POC automatically moves down a deterministic fallback chain instead of collapsing to `UNKNOWN · STALE`:
+
+1. **`caltrans_signs`** (live authoritative signs — `data_quality: "good"` when all enabled sources answer)
+2. **`caltrans_signs_cached`** (last good signs within `KEEP_MINUTES`, default `60m`)
+3. **`caltrans_road_text_fallback`** (`roads.dot.ca.gov` narrative chain controls / closures; truck-only semi closures stay in `trucks`)
+4. **`chp_cad_fallback`** (`media.chp.ca.gov/sa_xml/sa.xml` `CHAINS`, `CLOSURE`, `1013`, and I-80 `SNOW Information` logs, replayed chronologically so `NEG CHAIN CONTROL` / `REOPENED` clear older notices)
+5. **`caltrans_cms_fallback`** / **`caltrans_lcs_fallback`** (overhead boards posting `CHAINS REQUIRED`/`CLOSED`, or active mainline full LCS closures)
+6. **`none`** (both Caltrans and CHP unavailable or silent — reports `UNKNOWN` with `data_quality: "poor"`)
+
+Even if `caltrans_road_text` reports no chain controls, a stricter active CHP fallback (`CHAINS`, `HELD`, `CLOSED`, `CHECK`) overrides it. `stale` now tracks whether the refresh check itself stopped (`checked_age_minutes > staleMinutes`, or primary sign age when `data_quality === "good"`), while `data_quality` honestly flags `"degraded"` (`PARTIAL` banner) or `"poor"` (`POOR DATA` banner).
+
 ## Output Fields
 
 The JSON published at `/i80-donner` is consumer-agnostic so any app can pick the elements it needs:
 
 | Field | Purpose |
 |---|---|
-| `status` | Worst of eastbound/westbound from Caltrans CC signs (`Fact Rules`) |
+| `status` | Worst of eastbound/westbound from the best available road source (`Fact Rules`) |
+| `status_source` | Which source backed `status` (`caltrans_signs`, `caltrans_signs_cached`, `caltrans_road_text_fallback`, `chp_cad_fallback`, `caltrans_cms_fallback`, `caltrans_lcs_fallback`, or `none`) |
+| `data_quality`, `data_quality_note`, `failed_sources` | Explicit `"good"`, `"degraded"`, or `"poor"` rating, human-readable explanation, and list of failed enabled sources |
 | `headline` | Single-line summary (≤ 65 chars target) |
 | `summary` | Combined Now / Past 48h / Next few days text (prompt asks ≤ 320 chars, hard cap 480) |
 | `commentary.now` | Current Caltrans + CHP view (≤ 130 chars target) |
@@ -186,6 +201,6 @@ The JSON published at `/i80-donner` is consumer-agnostic so any app can pick the
 | `state_changes`, `baseline_notes`, `recent_snow` | Rolling 48h transitions plus official sign-change and CDEC snow deltas |
 | `active_notices` | Underlying filtered notices: `caltrans_cms`, `caltrans_travel_times`, `caltrans_road_text`, `caltrans_closures`, `chp_incidents`, `chp_updates`, `nws_afd_highlights` |
 | `sources` | Per-source `ok`, `as_of`, and `error` (with `err.cause` detail) |
-| `age_minutes`, `stale` | Computed on read from Caltrans' `data_time` so stopped runs never look fresh |
+| `age_minutes`, `checked_age_minutes`, `stale` | Computed on read so stopped runs look `stale` and active degraded runs show `Checked Xm ago` |
 
 See **[`HANDOFF.md`](./HANDOFF.md)** for the strategic write-up on how this approach compares to heavier dashboard apps like Signalboard.

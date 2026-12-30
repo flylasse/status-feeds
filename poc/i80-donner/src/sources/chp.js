@@ -2,9 +2,14 @@
 // Fixes live XML quirks found Dec 28, 2026: spaces around `=` in attributes, CRLF endings,
 // and holds/ETOs logged inside SLIDE / 1183 / 1125 incidents (not just CHAINS/CLOSURE logs).
 import { CORRIDOR } from "../config.js";
-import { hour24, monthNumber, pacificToIso } from "../time.js";
+import { hoursBetween, hour24, monthNumber, pacificToIso } from "../time.js";
 
 const LOG_TYPES = /CHAINS|CLOSURE|1013/i;
+const SNOW_LOG = /^SNOW Information/i;
+const OTHER_HIGHWAY =
+  /\b(?:SR|HWY|US)-?\s?(?:20|28|49|50|88|89|267)\b|\b(?:CARSON|EMERALD BAY|ECHO SUMMIT|DONNER PASS RD)\b/i;
+const SNOW_CONTROL_DETAIL =
+  /\b(chain(?:s| control)?|r-?[0123]\b|trucks?|semi'?s?|holding traffic|traffic hold|closed|closure|escort|eto\b)\b/i;
 const ROUTINE = /^(MZP|SNOFL|SNOW Information|CHAINS|CZP)/i;
 const TRUCK_SCALE = /\bscales?\b|\bCVEF\b/i;
 const HOLD_OR_CLOSURE_TEXT =
@@ -58,7 +63,7 @@ export function scrubText(text) {
     .replace(/\[Shared\]/gi, "")
     .replace(/\[Notification\]\s*/gi, "")
     .replace(/\b\d{3}[-. ]\d{3}[-. ]\d{4}\b/g, "")
-    .replace(/\b(?:A\d{2}-\d{2,3}|\d+-\d{2,3})\b/g, "")
+    .replace(/\b(?:A\d{2}-\d{2,3}|\d{1,3}-[A-Z]\d{1,3}|\d+-\d{2,3})\b/g, "")
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -115,6 +120,35 @@ export function parseChp(xml) {
               time: d.time || logTime,
               log_type: type.replace(/^\w+-/, ""),
               text: d.text.replace(/^\^\s*/, ""),
+            });
+          }
+        }
+      }
+
+      if (SNOW_LOG.test(type) && inMountainCorridor(area, where, latLon)) {
+        const isI80SnowLog =
+          !OTHER_HIGHWAY.test(where) &&
+          (CORRIDOR.i80Mention.test(where) ||
+            (/\b(?:eb|wb|eastbound|westbound)\b/i.test(where) && CORRIDOR.mountainPlaces.test(where)));
+        const dirHint = /\b(eb|eastbound)\b/i.test(where)
+          ? "EB"
+          : /\b(wb|westbound)\b/i.test(where)
+            ? "WB"
+            : null;
+        for (const d of details) {
+          if (VALLEY_NOISE.test(d.text) || OTHER_HIGHWAY.test(d.text) || TRUCK_SCALE.test(d.text)) {
+            continue;
+          }
+          if ((isI80SnowLog || CORRIDOR.i80Mention.test(d.text)) && SNOW_CONTROL_DETAIL.test(d.text)) {
+            let cleaned = d.text.replace(/^\^\s*/, "");
+            if (isI80SnowLog && dirHint && !/\b(eb|wb|eastbound|westbound)\b/i.test(cleaned)) {
+              cleaned = `I-80 ${dirHint} ${cleaned}`;
+            }
+            updates.push({
+              road: "i80",
+              time: d.time || logTime,
+              log_type: "Snow Information",
+              text: cleaned,
             });
           }
         }
@@ -196,4 +230,205 @@ export function mentionsChpClosureOrHold(chp) {
     }
   }
   return results;
+}
+
+const CHP_CLEAR_CHAINS =
+  /\b(neg(?:ative)?\s+chain\s+control|chains?\s+(?:lifted|dropped|removed|off)|r-?0\b)/i;
+const CHP_REOPEN = /\b(open now|reopened|all lanes open|cleared|released)\b/i;
+const CHP_TRUCK_ONLY =
+  /\b(trucks?|semi'?s?|tractor[- ]?semitrailers?|big rigs?|commercial)\b/i;
+const CHP_CLOSED =
+  /\b(full closure|all lanes (?:blocked|closed)|road(?:way)? (?:is )?closed|closed (?:both|eb|wb|eastbound|westbound)|gates closed|(?:\^?80|i-?80).*?\bclosed\b)\b/i;
+const CHP_HOLD_OR_ESCORT = /\b(holding traffic|traffic hold|escort(?:ing)?)\b/i;
+const CHP_CHAIN_LVL = /\bR-?([123])\b/i;
+const CHP_CHAIN_WORDS = /\b(chain control|chains? required)\b/i;
+const CHP_TRUCK_RESTR =
+  /\b(trucks?\s+(?:being\s+)?turned|trucks?\s+at\s+(?:maximum|max|minimum|min)|semi'?s?\s+screened|turning\s+single\s+drive|trucks?\s+held)\b/i;
+
+function targetDirs(text) {
+  const hasEb = /\b(eb|eastbound|e\/b|both directions|both ways|eb\s*(?:and|&|\/)\s*wb)\b/i.test(text);
+  const hasWb = /\b(wb|westbound|w\/b|both directions|both ways|eb\s*(?:and|&|\/)\s*wb)\b/i.test(text);
+  if (hasEb && !hasWb) return ["eastbound"];
+  if (hasWb && !hasEb) return ["westbound"];
+  return ["eastbound", "westbound"];
+}
+
+function conciseTruckNote(raw) {
+  return String(raw ?? "")
+    .replace(/^\^\s*/, "")
+    .replace(/^(?:I-?\s?80|80)\s+(?:(?:EB|WB|EASTBOUND|WESTBOUND)\s+)?/i, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+}
+
+function conciseChpEvidence(raw) {
+  const clean = String(raw ?? "")
+    .replace(/^\^\s*/, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  return clean.length > 72 ? `${clean.slice(0, 71).trimEnd()}…` : clean;
+}
+
+export function inferDirectionsFromChp(chp, { now = new Date(), maxAgeHours = 24 } = {}) {
+  const updates = (chp?.updates ?? []).filter((u) => {
+    if (!u?.text) return false;
+    if (!u.time) return true;
+    const ageH = hoursBetween(u.time, now);
+    return ageH !== null && ageH <= maxAgeHours && ageH >= -1;
+  });
+
+  const chronological = [...updates].sort((a, b) =>
+    String(a.time ?? "").localeCompare(String(b.time ?? "")),
+  );
+
+  const state = {
+    eastbound: { status: null, chain_level: null, trucks: [], last_changed_at: null, evidence: null },
+    westbound: { status: null, chain_level: null, trucks: [], last_changed_at: null, evidence: null },
+  };
+  let newestMatchedTime = null;
+  const markTime = (t) => {
+    if (t && (!newestMatchedTime || t > newestMatchedTime)) newestMatchedTime = t;
+  };
+
+  for (const u of chronological) {
+    const text = String(u.text ?? "").trim();
+    if (!text || TRUCK_SCALE.test(text)) continue;
+    const dirs = targetDirs(text);
+    const isTruckOnly = CHP_TRUCK_ONLY.test(text) && !/\ball (?:lanes|traffic|vehicles)\b/i.test(text);
+    const time = u.time || null;
+
+    if (CHP_CLEAR_CHAINS.test(text)) {
+      for (const d of dirs) {
+        const s = state[d];
+        s.chain_level = null;
+        s.status = "CHECK";
+        s.evidence = text;
+        if (time) s.last_changed_at = time;
+      }
+      markTime(time);
+      continue;
+    }
+
+    if (CHP_REOPEN.test(text)) {
+      for (const d of dirs) {
+        const s = state[d];
+        if (["CLOSED", "HELD", "ESCORT"].includes(s.status)) {
+          s.status = s.chain_level ? "CHAINS" : "CHECK";
+          s.evidence = text;
+          if (time) s.last_changed_at = time;
+        }
+      }
+      markTime(time);
+      continue;
+    }
+
+    if (!isTruckOnly && CHP_CLOSED.test(text)) {
+      for (const d of dirs) {
+        const s = state[d];
+        s.status = "CLOSED";
+        s.evidence = text;
+        if (time) s.last_changed_at = time;
+      }
+      markTime(time);
+      continue;
+    }
+
+    if (!isTruckOnly && CHP_HOLD_OR_ESCORT.test(text)) {
+      const nextStatus = /\bescort/i.test(text) ? "ESCORT" : "HELD";
+      for (const d of dirs) {
+        const s = state[d];
+        s.status = nextStatus;
+        s.evidence = text;
+        if (time) s.last_changed_at = time;
+      }
+      markTime(time);
+      continue;
+    }
+
+    const lvlMatch = CHP_CHAIN_LVL.exec(text);
+    if (lvlMatch || CHP_CHAIN_WORDS.test(text)) {
+      for (const d of dirs) {
+        const s = state[d];
+        if (lvlMatch) s.chain_level = `R-${lvlMatch[1]}`;
+        if (!s.status || s.status === "CHECK" || s.status === "CHAINS") {
+          s.status = "CHAINS";
+        }
+        s.evidence = text;
+        if (time) s.last_changed_at = time;
+      }
+      markTime(time);
+      continue;
+    }
+
+    if (CHP_TRUCK_RESTR.test(text)) {
+      const note = conciseTruckNote(text);
+      for (const d of dirs) {
+        const s = state[d];
+        if (note && !s.trucks.includes(note)) {
+          s.trucks.push(note);
+          if (s.trucks.length > 2) s.trucks.shift();
+        }
+        if (!s.status) {
+          s.status = "CHECK";
+          s.evidence = text;
+        }
+        if (time) s.last_changed_at = time;
+      }
+      markTime(time);
+    }
+  }
+
+  for (const h of mentionsChpClosureOrHold(chp)) {
+    const isFresh =
+      !h.time || (() => {
+        const ageH = hoursBetween(h.time, now);
+        return ageH !== null && ageH <= maxAgeHours && ageH >= -1;
+      })();
+    if (!isFresh) continue;
+    const nextStatus = /\b(closed|closure)\b/i.test(h.text) ? "CLOSED" : "HELD";
+    for (const d of h.directions) {
+      const s = state[d];
+      if (s.status !== "CLOSED") {
+        s.status = nextStatus;
+        s.evidence = h.text;
+        if (h.time) s.last_changed_at = h.time;
+        markTime(h.time);
+      }
+    }
+  }
+
+  const buildEntry = (d) => {
+    const s = state[d];
+    if (!s.status) return null;
+    const ev = conciseChpEvidence(s.evidence);
+    let text;
+    if (s.status === "CHAINS") {
+      const lvl = s.chain_level ? `${s.chain_level} chains` : "chains active";
+      text = `CHP log: ${lvl} (${ev})`;
+    } else if (s.status === "CLOSED") {
+      text = `CHP log: closure (${ev})`;
+    } else if (s.status === "HELD" || s.status === "ESCORT") {
+      text = `CHP log: ${s.status.toLowerCase()} (${ev})`;
+    } else {
+      text = `CHP log: ${ev}`;
+    }
+    return {
+      status: s.status,
+      chain_level: s.chain_level,
+      from: null,
+      to: null,
+      trucks: s.trucks.length ? s.trucks.join("; ") : null,
+      last_changed_at: s.last_changed_at,
+      text,
+    };
+  };
+
+  const eastbound = buildEntry("eastbound");
+  const westbound = buildEntry("westbound");
+  if (!eastbound && !westbound) return null;
+  return {
+    as_of: newestMatchedTime || chp?.as_of || null,
+    directions: { eastbound, westbound },
+  };
 }

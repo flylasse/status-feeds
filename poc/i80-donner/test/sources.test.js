@@ -1,11 +1,15 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { parseCms } from "../src/sources/caltrans-cms.js";
+import { inferDirectionsFromCms, parseCms } from "../src/sources/caltrans-cms.js";
 import { parseLcs } from "../src/sources/caltrans-lcs.js";
 import { parseSigns } from "../src/sources/caltrans-signs.js";
-import { mentionsMainlineClosure, parseRoadText } from "../src/sources/caltrans-text.js";
+import {
+  inferDirectionsFromRoadText,
+  mentionsMainlineClosure,
+  parseRoadText,
+} from "../src/sources/caltrans-text.js";
 import { parseCdec } from "../src/sources/cdec.js";
-import { mentionsChpClosureOrHold, parseChp } from "../src/sources/chp.js";
+import { inferDirectionsFromChp, mentionsChpClosureOrHold, parseChp } from "../src/sources/chp.js";
 import { extractAfdHighlights, parseAlerts, parseGridpoints } from "../src/sources/nws.js";
 import { buildOutlook } from "../src/outlook.js";
 
@@ -266,4 +270,108 @@ test("Caltrans road text identifies mainline closures and ignores brake-check/re
   assert.equal(mentionsMainlineClosure(parsed.notices[0]), false);
   assert.equal(mentionsMainlineClosure("I-80 is closed from Colfax to Truckee"), true);
   assert.equal(mentionsMainlineClosure("Donner Summit Rest Area closed for snow removal"), false);
+  assert.equal(
+    mentionsMainlineClosure("Is closed eastbound to all tractor-semitrailer combinations at Applegate"),
+    false,
+  );
+});
+
+test("CHP SNOW Information extracts I-80 chain moves, scrubs unit IDs, and infers directions chronologically", () => {
+  const xml = `<?xml version="1.0" ?>\r\n<State><Center ID = "SAHB">\r\n` +
+    `<Dispatch ID = "TKCC">\r\n` +
+    `<Log ID = "261229TK0019"><LogTime>"Dec 29 2026  6:03AM"</LogTime><LogType>"SNOW Information"</LogType>` +
+    `<Location>"Eb Jwo Blue Canyon"</Location><LocationDesc>""</LocationDesc><Area>"Gold Run"</Area><LATLON>""</LATLON>` +
+    `<LogDetails>` +
+    `<details><DetailTime>"Dec 29 2026 10:14AM"</DetailTime><IncidentDetail>"[6] 70-S1 MOVING CHAIN CONTROL EB UP TO CISCO"</IncidentDetail></details>` +
+    `<details><DetailTime>"Dec 29 2026  7:40AM"</DetailTime><IncidentDetail>"[5] 70-R13 CHAIN CONTROL MOVED TO NYACK"</IncidentDetail></details>` +
+    `</LogDetails></Log>\r\n` +
+    `<Log ID = "261229TK0123"><LogTime>"Dec 29 2026  8:00AM"</LogTime><LogType>"SNOW Information"</LogType>` +
+    `<Location>"51121 Donner Pass Rd"</Location><LocationDesc>""</LocationDesc><Area>"Truckee"</Area><LATLON>""</LATLON>` +
+    `<LogDetails><details><DetailTime>"Dec 29 2026  8:05AM"</DetailTime><IncidentDetail>"[1] Chains required local road"</IncidentDetail></details></LogDetails></Log>\r\n` +
+    `<Log ID = "261229TK0020"><LogTime>"Dec 29 2026  8:00AM"</LogTime><LogType>"SNOW Information"</LogType>` +
+    `<Location>"2243 Cornelian Dr"</Location><LocationDesc>""</LocationDesc><Area>"South Lake"</Area><LATLON>""</LATLON>` +
+    `<LogDetails><details><DetailTime>"Dec 29 2026  8:05AM"</DetailTime><IncidentDetail>"[1] SR89 chains"</IncidentDetail></details></LogDetails></Log>\r\n` +
+    `<Log ID = "261229TK0022"><LogTime>"Dec 29 2026  5:51AM"</LogTime><LogType>"CHAINS-Chain Control"</LogType>` +
+    `<Location>"10475 Pioneer Trl"</Location><LocationDesc>""</LocationDesc><Area>"Truckee"</Area><LATLON>""</LATLON>` +
+    `<LogDetails>` +
+    `<details><DetailTime>"Dec 29 2026  1:24PM"</DetailTime><IncidentDetail>"[28] ^80 EB TRUCKS BEING TURNED AT APPLEGATE"</IncidentDetail></details>` +
+    `<details><DetailTime>"Dec 29 2026  1:24PM"</DetailTime><IncidentDetail>"[27] ^80 WB TRUCKS BEING TURNED AT STATELINE"</IncidentDetail></details>` +
+    `<details><DetailTime>"Dec 29 2026  5:51AM"</DetailTime><IncidentDetail>"[4] ^80 WB R2 TRUCKEE TO DRUM FOREBAY"</IncidentDetail></details>` +
+    `</LogDetails></Log>\r\n` +
+    `</Dispatch></Center></State>`;
+
+  const parsed = parseChp(xml);
+  assert.equal(parsed.incidents.length, 0);
+  assert.ok(parsed.updates.some((u) => u.text === "MOVING CHAIN CONTROL EB UP TO CISCO"));
+  assert.ok(parsed.updates.some((u) => u.text === "I-80 EB CHAIN CONTROL MOVED TO NYACK"));
+  assert.equal(parsed.updates.some((u) => /70-S1|70-R13/.test(u.text)), false);
+  assert.equal(parsed.updates.some((u) => /local road|SR89/i.test(u.text)), false);
+
+  const fb = inferDirectionsFromChp(parsed, { now: new Date("2026-12-29T21:00:00-08:00") });
+  assert.equal(fb.directions.eastbound.status, "CHAINS");
+  assert.match(fb.directions.eastbound.trucks, /trucks being turned at applegate/);
+  assert.equal(fb.directions.westbound.status, "CHAINS");
+  assert.equal(fb.directions.westbound.chain_level, "R-2");
+  assert.match(fb.directions.westbound.trucks, /trucks being turned at stateline/);
+
+  const cleared = inferDirectionsFromChp(
+    {
+      as_of: "2026-12-29T18:00:00-08:00",
+      updates: [
+        { time: "2026-12-29T05:51:00-08:00", text: "80 WB R2 TRUCKEE TO DRUM FOREBAY" },
+        { time: "2026-12-29T18:00:00-08:00", text: "80 WB NEG CHAIN CONTROL" },
+      ],
+      incidents: [],
+    },
+    { now: new Date("2026-12-29T21:00:00-08:00") },
+  );
+  assert.equal(cleared.directions.westbound.status, "CHECK");
+  assert.equal(cleared.directions.westbound.chain_level, null);
+  assert.equal(cleared.directions.eastbound, null);
+});
+
+test("Caltrans road text fallback parses wrapped R-2 chains and isolates tractor-semitrailer closures", () => {
+  const roadText = {
+    as_of: "2026-12-29T21:40:00-08:00",
+    notices: [
+      "For Eastbound Traffic:",
+      "Is closed eastbound to all tractor-semitrailer combinations at Applegate",
+      "(Placer Co) - Due to snow",
+      "Chains are required on all vehicles except 4-wheel-drive vehicles with snow",
+      "tires on all 4 wheels from 2.1 mi east of Baxter (Placer Co) to the Nevada State",
+      "Line",
+      "For Westbound Traffic:",
+      "Is closed westbound to all tractor-semitrailer combinations at Truckee",
+      "(Nevada Co) - Due to snow",
+      "Westbound trucks are being screened at Mogul - Drivers must have maximum chains",
+    ],
+  };
+
+  const fb = inferDirectionsFromRoadText(roadText);
+  assert.equal(fb.directions.eastbound.status, "CHAINS");
+  assert.equal(fb.directions.eastbound.chain_level, "R-2");
+  assert.match(fb.directions.eastbound.trucks, /tractor-semitrailers closed at Applegate/);
+  assert.equal(fb.directions.westbound.status, "OPEN");
+  assert.match(fb.directions.westbound.trucks, /tractor-semitrailers closed at Truckee/);
+});
+
+test("Caltrans CMS fallback infers CHAINS/CLOSED and returns null on advisory-only messages", () => {
+  assert.equal(
+    inferDirectionsFromCms({
+      as_of: "2026-12-29T20:00:00-08:00",
+      messages: [{ directions: ["eastbound"], text: "WINTER STORM ADVISORY", updated_at: "2026-12-29T20:00:00-08:00" }],
+    }),
+    null,
+  );
+
+  const fb = inferDirectionsFromCms({
+    as_of: "2026-12-29T20:00:00-08:00",
+    messages: [
+      { directions: ["eastbound"], text: "R2 CHAINS REQUIRED AT KINGVALE", updated_at: "2026-12-29T20:00:00-08:00" },
+      { directions: ["westbound"], text: "I-80 CLOSED AT TRUCKEE", updated_at: "2026-12-29T20:00:00-08:00" },
+    ],
+  });
+  assert.equal(fb.directions.eastbound.status, "CHAINS");
+  assert.equal(fb.directions.eastbound.chain_level, "R-2");
+  assert.equal(fb.directions.westbound.status, "CLOSED");
 });

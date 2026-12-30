@@ -32,7 +32,22 @@ const STATUS_COLOR = {
 };
 
 function renderPreview(out) {
-  const accent = out.stale ? "#64748b" : STATUS_COLOR[out.status] ?? "#94a3b8";
+  const isPoor = out.data_quality === "poor";
+  const isDegraded = out.data_quality === "degraded";
+  const accent = out.stale ? "#64748b" : isPoor ? "#ef4444" : STATUS_COLOR[out.status] ?? "#94a3b8";
+  const badgeSuffix = out.stale
+    ? " · STALE"
+    : isPoor
+      ? " · POOR DATA"
+      : isDegraded
+        ? " · PARTIAL"
+        : "";
+  const bannerText = isPoor || isDegraded
+    ? out.data_quality_note
+    : out.stale
+      ? "Feed update overdue"
+      : null;
+  const bannerClass = isPoor ? "banner poor" : isDegraded ? "banner degraded" : "banner stale";
   const rows = (out.outlook?.windows ?? [])
     .slice(0, 4)
     .map(
@@ -41,8 +56,17 @@ function renderPreview(out) {
     )
     .join("");
   const overallRisk = String(out.outlook?.overall_risk ?? "unknown").replace(/_/g, " ");
-  const okCount = Array.isArray(out.sources) ? out.sources.filter((s) => s.ok).length : 0;
-  const totalCount = Array.isArray(out.sources) ? out.sources.length : 0;
+  const enabledSources = Array.isArray(out.sources)
+    ? out.sources.filter((s) => !(s.name === "x" && s.error === "off, no key"))
+    : [];
+  const okCount = enabledSources.filter((s) => s.ok).length;
+  const totalCount = enabledSources.length;
+  const checkedAge = out.checked_age_minutes ?? out.age_minutes;
+  const ageLabel = checkedAge !== null && checkedAge !== undefined ? `Checked ${checkedAge}m ago` : "Checked ?";
+  const dirLabel = (d) => {
+    if (!d?.status) return "UNKNOWN";
+    return d.chain_level ? `${d.status} (${d.chain_level})` : d.status;
+  };
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -52,13 +76,17 @@ function renderPreview(out) {
 <style>
   body { margin: 0; padding: 24px; background: #0f172a; color: #e2e8f0; font-family: system-ui, -apple-system, sans-serif; display: flex; flex-direction: column; gap: 20px; align-items: center; }
   .widget { width: 340px; max-width: calc(100vw - 32px); background: #1e293b; border: 1px solid ${accent}66; border-radius: 22px; padding: 14px 16px; box-shadow: 0 12px 32px rgba(0,0,0,.45); }
-  .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
   .title { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #94a3b8; font-weight: 700; }
-  .badge { font-size: 11px; font-weight: 800; color: #0f172a; background: ${accent}; padding: 2px 8px; border-radius: 999px; }
-  .headline { font-size: 15px; font-weight: 700; margin-bottom: 10px; line-height: 1.25; }
+  .badge { font-size: 11px; font-weight: 800; color: #0f172a; background: ${accent}; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .headline { font-size: 15px; font-weight: 700; margin-bottom: 8px; line-height: 1.25; }
+  .banner { font-size: 11.5px; line-height: 1.3; padding: 6px 9px; border-radius: 10px; margin-bottom: 8px; }
+  .banner.degraded { background: #78350f66; border: 1px solid #f59e0b66; color: #fde68a; }
+  .banner.poor { background: #7f1d1d66; border: 1px solid #ef444466; color: #fecaca; }
+  .banner.stale { background: #33415599; border: 1px solid #64748b88; color: #cbd5e1; }
   .section { margin-top: 8px; padding-top: 8px; border-top: 1px solid #334155; font-size: 12.5px; line-height: 1.35; color: #cbd5e1; }
   .label { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #64748b; display: block; margin-bottom: 2px; }
-  .meta { margin-top: 10px; font-size: 11px; color: #64748b; display: flex; justify-content: space-between; }
+  .meta { margin-top: 10px; font-size: 11px; color: #64748b; display: flex; justify-content: space-between; gap: 8px; }
   .day { display: grid; grid-template-columns: 78px 1fr auto; gap: 8px; font-size: 11.5px; padding: 3px 0; color: #cbd5e1; }
   .pill { font-size: 10px; color: #93c5fd; background: #0f172a; padding: 1px 6px; border-radius: 6px; }
   a { color: #38bdf8; }
@@ -66,17 +94,18 @@ function renderPreview(out) {
 </head>
 <body>
   <div class="widget">
-    <div class="head"><span class="title">I-80 Donner Pass · 4×2</span><span class="badge">${esc(out.status)}${out.stale ? " · STALE" : ""}</span></div>
+    <div class="head"><span class="title">I-80 Donner Pass · 4×2</span><span class="badge">${esc(out.status)}${badgeSuffix}</span></div>
     <div class="headline">${esc(out.headline)}</div>
+    ${bannerText ? `<div class="${bannerClass}">${esc(bannerText)}</div>` : ""}
     <div class="section"><span class="label">Now (Caltrans / CHP)</span>${esc(out.commentary?.now)}</div>
     <div class="section"><span class="label">Past 48h</span>${esc(out.commentary?.past_48h)}</div>
     <div class="section"><span class="label">Next Few Days (Expected)</span>${esc(out.commentary?.outlook)}</div>
-    <div class="meta"><span>Age: ${esc(out.age_minutes ?? "?")}m · ${esc(out.text_written_by)}</span><a href="/i80-donner">JSON</a></div>
+    <div class="meta"><span>${esc(ageLabel)} · ${esc(out.text_written_by)}</span><a href="/i80-donner">JSON</a></div>
   </div>
   <div class="widget">
     <div class="head"><span class="title">I-80 Forecast Risk · 4×3</span><span class="badge">${esc(overallRisk)}</span></div>
     ${rows}
-    <div class="meta"><span>EB ${esc(out.directions?.eastbound?.status)} · WB ${esc(out.directions?.westbound?.status)}</span><span>${okCount}/${totalCount} sources ok</span></div>
+    <div class="meta"><span>EB ${esc(dirLabel(out.directions?.eastbound))} · WB ${esc(dirLabel(out.directions?.westbound))}</span><span>${okCount}/${totalCount} sources ok</span></div>
   </div>
 </body>
 </html>`;

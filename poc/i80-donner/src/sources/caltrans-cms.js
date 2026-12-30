@@ -140,3 +140,62 @@ export function parseCms(text) {
     travel_times,
   };
 }
+
+const CMS_TRUCK_ONLY = /\b(TRUCKS?|SEMI'?S?|TRACTOR[- ]?SEMITRAILERS?|BIG RIGS?|COMMERCIAL)\b/i;
+const CMS_CLOSED = /\b(?:I-?\s?80|HWY\s*80|ROAD)\b.*\bCLOSED\b|\bCLOSED\s+(?:AT|FROM|TO)\b/i;
+const CMS_HELD = /\b(TRAFFIC HELD|HOLDING TRAFFIC|TRAFFIC HOLD)\b/i;
+const CMS_CHAINS = /\bCHAINS?\s+REQ(?:UIRED)?\b|\bR-?([123])\b/i;
+const CMS_SEVERITY = { CLOSED: 3, HELD: 2, CHAINS: 1 };
+
+export function inferDirectionsFromCms(cms) {
+  if (!cms?.messages?.length) return null;
+  const directions = { eastbound: null, westbound: null };
+
+  for (const dir of ["eastbound", "westbound"]) {
+    let best = null;
+    for (const msg of cms.messages) {
+      if (msg.directions?.length && !msg.directions.includes(dir)) continue;
+      const text = String(msg.text ?? "").trim();
+      if (!text) continue;
+      const isTruckOnly = CMS_TRUCK_ONLY.test(text) && !/\bALL (?:VEHICLES|TRAFFIC|LANES)\b/i.test(text);
+
+      let status = null;
+      let chainLevel = null;
+      if (!isTruckOnly && CMS_CLOSED.test(text)) {
+        status = "CLOSED";
+      } else if (!isTruckOnly && CMS_HELD.test(text)) {
+        status = "HELD";
+      } else {
+        const cm = CMS_CHAINS.exec(text);
+        if (cm) {
+          status = "CHAINS";
+          if (cm[1]) chainLevel = `R-${cm[1]}`;
+        }
+      }
+      if (!status) continue;
+
+      if (
+        !best ||
+        CMS_SEVERITY[status] > CMS_SEVERITY[best.status] ||
+        (status === best.status && chainLevel && (!best.chain_level || chainLevel > best.chain_level))
+      ) {
+        best = {
+          status,
+          chain_level: chainLevel,
+          from: null,
+          to: null,
+          trucks: null,
+          last_changed_at: msg.updated_at ?? null,
+          text: `Caltrans CMS: ${text}`,
+        };
+      }
+    }
+    directions[dir] = best;
+  }
+
+  if (!directions.eastbound && !directions.westbound) return null;
+  return {
+    as_of: cms.as_of ?? null,
+    directions,
+  };
+}

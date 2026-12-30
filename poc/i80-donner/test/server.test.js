@@ -173,3 +173,76 @@ test("server routes enforce OIDC auth, serve JSON, and skip refresh after POC cu
     assert.equal(calls, 1);
   });
 });
+
+test("preview HTML renders PARTIAL and POOR DATA badges, banners, and Checked age without stack names", async () => {
+  const store = createMemoryStore();
+  const now = new Date("2026-12-29T21:00:00-08:00");
+  await store.save("i80-donner", {
+    output: {
+      feed: "i80-donner",
+      title: "I-80 Donner Pass",
+      status: "CHAINS",
+      data_quality: "degraded",
+      data_quality_note: "Caltrans unreachable (4/4 failed); road status from CHP log (Dec 29, 1:24 PM)",
+      headline: "I-80 chains both ways",
+      text_written_by: "rules",
+      commentary: { now: "CHP fallback.", past_48h: "No changes.", outlook: "Snow." },
+      data_time: "2026-12-29T13:24:00-08:00",
+      checked_at: now.toISOString(),
+      directions: {
+        eastbound: { status: "CHAINS", chain_level: null },
+        westbound: { status: "CHAINS", chain_level: "R-2" },
+      },
+      outlook: { overall_risk: "HIGH_CLOSURE_RISK", windows: [] },
+      sources: [
+        { name: "caltrans_signs", ok: false },
+        { name: "chp_cad", ok: true },
+        { name: "x", ok: false, error: "off, no key" },
+      ],
+    },
+    state: {},
+  });
+
+  const { handler } = createRequestHandler({
+    env: {},
+    store,
+    nowFn: () => now,
+  });
+
+  await withServer(handler, async (base) => {
+    const htmlPartial = await (await fetch(`${base}/`)).text();
+    assert.match(htmlPartial, /CHAINS · PARTIAL/);
+    assert.match(htmlPartial, /Caltrans unreachable \(4\/4 failed\)/);
+    assert.match(htmlPartial, /Checked 0m ago/);
+    assert.match(htmlPartial, /WB CHAINS \(R-2\)/);
+    assert.match(htmlPartial, /1\/2 sources ok/);
+    assert.doesNotMatch(htmlPartial, /Cloud Run|Firestore/i);
+
+    await store.save("i80-donner", {
+      output: {
+        feed: "i80-donner",
+        title: "I-80 Donner Pass",
+        status: "UNKNOWN",
+        data_quality: "poor",
+        data_quality_note: "Poor data: Caltrans and CHP unavailable; weather only",
+        headline: "I-80 status unconfirmed (poor data)",
+        text_written_by: "rules",
+        commentary: { now: "Unavailable.", past_48h: "None.", outlook: "Snow." },
+        data_time: now.toISOString(),
+        checked_at: now.toISOString(),
+        directions: {
+          eastbound: { status: "UNKNOWN", chain_level: null },
+          westbound: { status: "UNKNOWN", chain_level: null },
+        },
+        outlook: { overall_risk: "HIGH_CLOSURE_RISK", windows: [] },
+        sources: [{ name: "caltrans_signs", ok: false }, { name: "chp_cad", ok: false }],
+      },
+      state: {},
+    });
+
+    const htmlPoor = await (await fetch(`${base}/`)).text();
+    assert.match(htmlPoor, /UNKNOWN · POOR DATA/);
+    assert.match(htmlPoor, /Poor data: Caltrans and CHP unavailable; weather only/);
+    assert.doesNotMatch(htmlPoor, /Cloud Run|Firestore/i);
+  });
+});
